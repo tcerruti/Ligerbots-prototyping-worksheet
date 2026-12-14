@@ -1,0 +1,4049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRC Team 2877 — LigerBots Robot Design Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="dynamic-page-style">
+@page { size: letter portrait; margin: 0.3in; }
+</style>
+<style>
+:root {
+  /* Official LigerBots Identity Standards */
+  --liger-orange: #E7731F;
+  --liger-orange-dark: #C85E12;
+  --liger-orange-soft: #FFF7ED;
+  --liger-blue: #0066B3;
+  --liger-blue-dark: #004E8C;
+  --liger-blue-soft: #EFF6FF;
+  --liger-black: #231F20;
+  --draft-navy: #1B2A4A;
+
+  /* Technical Drafting & Status Colors */
+  --constraint-red: #DC2626;
+  --slate-900: #0F172A;
+  --slate-700: #334155;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50: #F8FAFC;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #E2E8F0;
+  color: var(--liger-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================================================================= */
+/* TOP NAVIGATION / CONTEXT-AWARE TOOLBAR (SCREEN-ONLY)                      */
+/* ========================================================================= */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--liger-black);
+  border-bottom: 3px solid var(--liger-orange);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 3px 12px rgba(35, 31, 32, 0.28);
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.toolbar-badge {
+  background: var(--liger-orange);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+}
+
+.tab-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #D4D4D8;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5.5px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tab-btn.active {
+  background: var(--liger-orange);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.segmented {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 2.5px;
+  gap: 2px;
+}
+
+.segmented button {
+  background: transparent;
+  border: none;
+  color: #D4D4D8;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4.5px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.segmented button:hover {
+  color: #FFFFFF;
+}
+
+.segmented button.active {
+  background: #FFFFFF;
+  color: var(--liger-black);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.segmented.light-seg {
+  background: var(--slate-200);
+}
+.segmented.light-seg button {
+  color: var(--slate-700);
+}
+.segmented.light-seg button.active {
+  background: var(--liger-blue);
+  color: #FFFFFF;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--liger-orange);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background: var(--liger-orange-dark);
+}
+
+.btn-blue {
+  background: var(--liger-blue);
+  color: #FFFFFF;
+}
+.btn-blue:hover {
+  background: var(--liger-blue-dark);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #F4F4F5;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--liger-black);
+  border: 1px solid var(--slate-300);
+}
+.btn-outline:hover {
+  background: var(--slate-100);
+}
+
+.btn-danger-outline {
+  background: #FFFFFF;
+  color: var(--constraint-red);
+  border: 1px solid #FCA5A5;
+}
+.btn-danger-outline:hover {
+  background: #FEF2F2;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+/* ========================================================================= */
+/* TOAST NOTIFICATION                                                        */
+/* ========================================================================= */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 999;
+  background: var(--liger-black);
+  color: #FFFFFF;
+  border-left: 4px solid var(--liger-orange);
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================================================= */
+/* TAB 1: SEASON SETUP DASHBOARD                                             */
+/* ========================================================================= */
+.setup-container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 18px 16px 44px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .setup-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.setup-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.setup-col-right {
+  position: sticky;
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-300);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 11px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--slate-200);
+  gap: 8px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--draft-navy);
+  border-left: 3.5px solid var(--liger-orange);
+  padding-left: 8px;
+}
+
+.card-title.blue-accent {
+  border-left-color: var(--liger-blue);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px 10px;
+}
+
+@media (max-width: 640px) {
+  .form-grid-2, .form-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field.span-2 {
+  grid-column: span 2;
+}
+
+.field label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--slate-700);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--liger-black);
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input[type="number"] {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--liger-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.12);
+}
+
+.perim-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.perim-badge.exceeded {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #FCA5A5;
+}
+
+.logo-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.logo-thumb {
+  width: 48px;
+  height: 44px;
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--slate-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-thumb img,
+.logo-thumb svg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Constraint Display & Styling Table + Obstacles Table */
+.style-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.style-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate-500);
+  padding: 5px 6px;
+  border-bottom: 1.5px solid var(--slate-200);
+}
+
+.style-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--slate-100);
+  vertical-align: middle;
+}
+
+.style-table tr:last-child td {
+  border-bottom: none;
+}
+
+.style-table input[type="color"] {
+  width: 30px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid var(--slate-300);
+  border-radius: 4px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.style-table select,
+.style-table input[type="text"],
+.style-table input[type="number"] {
+  padding: 4px 6px;
+  border: 1px solid var(--slate-300);
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  color: var(--liger-black);
+  background: #FFFFFF;
+  outline: none;
+}
+
+.style-table input[type="number"] {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  width: 66px;
+  text-align: center;
+}
+
+.style-table input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--liger-orange);
+  cursor: pointer;
+}
+
+.btn-icon-del {
+  background: transparent;
+  border: none;
+  color: var(--slate-400);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.btn-icon-del:hover {
+  color: var(--constraint-red);
+  background: #FEE2E2;
+}
+
+.gp-item-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--slate-50);
+}
+.gp-item-card:last-child {
+  margin-bottom: 0;
+}
+.gp-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gp-item-dims {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--slate-200);
+  font-size: 11px;
+}
+.gp-dim-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gp-dim-pair label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--slate-700);
+  text-transform: uppercase;
+}
+.gp-dim-pair input[type="number"] {
+  width: 62px;
+  padding: 3px 5px;
+  border: 1px solid var(--slate-300);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.gp-dim-pair select {
+  padding: 3px 6px;
+  border: 1px solid var(--slate-300);
+  border-radius: 5px;
+  font-size: 11.5px;
+  background: #FFFFFF;
+}
+
+.url-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.url-input-row input {
+  flex: 1;
+}
+
+.slack-url-box {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--slate-700);
+  margin-bottom: 9px;
+  outline: none;
+}
+
+.slack-hint {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: var(--slate-700);
+  line-height: 1.45;
+}
+
+/* Live Preview Grid in Setup Tab */
+.preview-views-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.preview-views-grid .preview-top {
+  grid-column: span 2;
+}
+
+.preview-view-card {
+  border: 1.5px solid var(--draft-navy);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.preview-summary-box {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-300);
+  border-left: 3.5px solid var(--liger-orange);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--liger-black);
+}
+
+/* ========================================================================= */
+/* TAB 2: PRINTABLE DESIGN WORKSHEET + VERSION B INTERACTIVE CONTROL BAR     */
+/* ========================================================================= */
+.workspace {
+  padding: 14px 14px 36px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+/* Non-Printing Version B Interactive Control Bar */
+.verb-control-bar {
+  width: 100%;
+  max-width: 11in;
+  background: #FFFFFF;
+  border: 1.5px solid var(--liger-blue);
+  border-left: 5px solid var(--liger-blue);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 102, 179, 0.12);
+}
+
+.verb-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.verb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--draft-navy);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.verb-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--liger-blue);
+  cursor: pointer;
+}
+
+.zoom-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--liger-blue-soft);
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.zoom-control label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--draft-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.zoom-control input[type="range"] {
+  width: 115px;
+  accent-color: var(--liger-blue);
+  cursor: pointer;
+}
+
+.zoom-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--liger-blue-dark);
+  white-space: nowrap;
+}
+
+.verb-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--slate-600, #475569);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Printable Sheet */
+.sheet {
+  background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(35, 31, 32, 0.18), 0 1px 4px rgba(35, 31, 32, 0.08);
+  padding: 0.3in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.sheet.mode-portrait {
+  width: 8.5in;
+  height: 11in;
+}
+
+.sheet.mode-landscape {
+  width: 11in;
+  height: 8.5in;
+}
+
+/* ========================================================================= */
+/* TITLE BLOCK HEADER                                                        */
+/* ========================================================================= */
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px solid var(--draft-navy);
+  border-left: 5px solid var(--liger-orange);
+  padding: 2px 0 4px 9px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.sheet.version-b .sheet-header {
+  border-left-color: var(--liger-blue);
+}
+
+.header-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.logo-box {
+  width: 46px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-box img,
+.logo-box svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.team-title {
+  margin: 0;
+  font-size: 12.5pt;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--liger-orange);
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.team-subtitle {
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--liger-blue);
+  margin-top: 1px;
+  line-height: 1.15;
+}
+
+.doc-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.doc-badge {
+  display: inline-block;
+  background: var(--liger-orange);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 6.2pt;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.sheet.version-b .doc-badge {
+  background: var(--liger-blue);
+}
+
+.doc-version-label {
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--draft-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.header-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.meta-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.meta-inline label {
+  font-size: 6.7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--draft-navy);
+  white-space: nowrap;
+}
+
+/* Crisp Drafted Inputs */
+.draft-input {
+  border: none;
+  border-bottom: 1px solid var(--slate-400);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 8.2pt;
+  font-weight: 500;
+  color: var(--liger-black);
+  padding: 1px 3px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.draft-input:hover {
+  background-color: var(--slate-50);
+}
+
+.draft-input:focus {
+  border-bottom-color: var(--liger-orange);
+  background-color: var(--liger-orange-soft);
+}
+
+.sheet.version-b .draft-input:focus {
+  border-bottom-color: var(--liger-blue);
+  background-color: var(--liger-blue-soft);
+}
+
+.draft-input.mono {
+  font-family: var(--font-mono);
+  font-size: 7.6pt;
+  font-weight: 600;
+}
+
+.draft-input.num {
+  text-align: center;
+}
+
+/* Student Metadata Row */
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr 2fr;
+  border: 1px solid var(--slate-400);
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.meta-cell {
+  padding: 2px 6px 2.5px 6px;
+  border-right: 1px solid var(--slate-400);
+  display: flex;
+  flex-direction: column;
+}
+.meta-cell:last-child {
+  border-right: none;
+}
+
+.field-label {
+  font-size: 6.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-700);
+  margin-bottom: 1px;
+}
+
+.meta-cell .draft-input {
+  border-bottom: none;
+  padding: 0;
+  width: 100%;
+  font-size: 8.2pt;
+}
+
+/* ========================================================================= */
+/* READ-ONLY CONSTRAINTS / PART GRID SCALE SUMMARY STRIP                     */
+/* ========================================================================= */
+.constraints-summary {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-300);
+  border-left: 3.5px solid var(--liger-orange);
+  padding: 2.5px 8px;
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-weight: 600;
+  color: var(--liger-black);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+}
+
+.sheet.version-b .constraints-summary {
+  border-left-color: var(--liger-blue);
+  background: var(--liger-blue-soft);
+}
+
+.summary-over {
+  color: var(--constraint-red);
+  font-weight: 800;
+}
+
+/* ========================================================================= */
+/* DYNAMIC SINGLE-LINE LEGEND BAR                                            */
+/* ========================================================================= */
+.legend-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-300);
+  border-left: 3.5px solid var(--draft-navy);
+  padding: 2px 7px;
+  font-size: 6.3pt;
+  color: var(--draft-navy);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.swatch-line {
+  display: inline-block;
+  width: 11px;
+  height: 0;
+  flex-shrink: 0;
+}
+
+.swatch-fill {
+  display: inline-block;
+  width: 9px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.swatch-notch {
+  display: inline-block;
+  width: 8px;
+  height: 6px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  flex-shrink: 0;
+}
+
+.scale-readout {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  font-weight: 700;
+  color: var(--draft-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ========================================================================= */
+/* MAIN ADAPTIVE GRID (PORTRAIT vs LANDSCAPE)                                */
+/* ========================================================================= */
+.sheet-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  gap: 4.5px;
+}
+
+/* Portrait: Summary + Legend -> 2x2 Equal Quadrant Grid -> Full-Width BOM */
+.sheet.mode-portrait .sheet-body {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr 1fr auto;
+  grid-template-areas:
+    "summary summary"
+    "legend legend"
+    "view-top notes"
+    "view-front view-side"
+    "bom bom";
+}
+
+/* Landscape: Summary -> Top 2-Col (Notes + BOM) -> Legend -> Bottom 3 Equal Views */
+.sheet.mode-landscape .sheet-body {
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "summary summary summary summary summary summary summary summary summary summary summary summary"
+    "notes notes notes notes bom bom bom bom bom bom bom bom"
+    "legend legend legend legend legend legend legend legend legend legend legend legend"
+    "view-top view-top view-top view-top view-front view-front view-front view-front view-side view-side view-side view-side";
+}
+
+.area-summary { grid-area: summary; }
+.area-legend { grid-area: legend; }
+.area-view-top { grid-area: view-top; min-height: 0; }
+.area-view-front { grid-area: view-front; min-height: 0; }
+.area-view-side { grid-area: view-side; min-height: 0; }
+.area-notes { grid-area: notes; min-height: 0; }
+.area-bom { grid-area: bom; min-height: 0; }
+
+/* ========================================================================= */
+/* ORTHOGRAPHIC VIEW BOXES & DRAGGABLE GAME PIECES                           */
+/* ========================================================================= */
+.view-box {
+  border: 1.5px solid var(--draft-navy);
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.view-header {
+  background: #F4F4F5;
+  border-bottom: 1px solid #A1A1AA;
+  padding: 2px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.2pt;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--draft-navy);
+  flex-shrink: 0;
+}
+
+.view-axis {
+  font-family: var(--font-mono);
+  font-size: 6.7pt;
+  color: var(--liger-blue);
+  font-weight: 700;
+}
+
+.view-svg-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.view-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gp-draggable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.gp-draggable:active,
+.gp-draggable.is-dragging {
+  cursor: grabbing;
+}
+
+.gp-drag-halo {
+  fill: transparent;
+  stroke: transparent;
+  stroke-dasharray: 3,2;
+  stroke-width: 1;
+  transition: stroke 0.12s ease, fill 0.12s ease;
+}
+
+.gp-draggable:hover .gp-drag-halo,
+.gp-draggable.is-dragging .gp-drag-halo {
+  stroke: var(--liger-orange);
+  fill: rgba(231, 115, 31, 0.06);
+}
+
+/* ========================================================================= */
+/* HOW IT WORKS & DESIGN NOTES                                               */
+/* ========================================================================= */
+.notes-box {
+  border: 1.5px solid var(--draft-navy);
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.notes-textarea {
+  flex: 1 1 0;
+  width: 100%;
+  border: none;
+  resize: none;
+  outline: none;
+  padding: 4px 7px;
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  line-height: 17px;
+  color: var(--liger-black);
+  background-color: #FFFFFF;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 16px,
+    #CBD5E1 16px,
+    #CBD5E1 17px
+  );
+  background-attachment: local;
+}
+
+.notes-textarea:focus {
+  background-color: #FFFBF7;
+}
+
+/* ========================================================================= */
+/* PARTS MANIFEST TABLE (BOM)                                                */
+/* ========================================================================= */
+.bom-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 2.5px 0;
+  font-size: 7.3pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--draft-navy);
+  border-left: 3.5px solid var(--liger-orange);
+  padding-left: 6px;
+}
+
+.sheet.version-b .section-heading {
+  border-left-color: var(--liger-blue);
+}
+
+.bom-heading-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-add-row {
+  background: var(--liger-blue);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  padding: 1.5px 6px;
+  font-family: var(--font-sans);
+  font-size: 6.7pt;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-add-row:hover {
+  background: var(--liger-blue-dark);
+}
+
+.btn-remove-row {
+  background: transparent;
+  border: none;
+  color: var(--slate-400);
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 3px;
+}
+.btn-remove-row:hover {
+  color: var(--constraint-red);
+}
+
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+}
+
+.bom-table th {
+  background: var(--draft-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: left;
+  padding: 2.5px 5px;
+  border: 1px solid var(--draft-navy);
+  font-size: 6.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bom-table td {
+  border: 1px solid var(--slate-400);
+  padding: 1px 4px;
+  height: 18px;
+}
+
+.sheet.mode-landscape .bom-table td {
+  height: 16.5px;
+}
+
+.bom-table tbody tr:nth-child(even) td {
+  background: var(--slate-50);
+}
+
+.bom-table td input,
+.bom-table td select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  color: var(--liger-black);
+  outline: none;
+  padding: 0 2px;
+}
+
+.bom-table td input.mono-num {
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.bom-row-total {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 600;
+  text-align: center;
+  color: var(--slate-700);
+}
+
+.bom-table tfoot td {
+  background: #F4F4F5;
+  font-weight: 700;
+  color: var(--draft-navy);
+  border-top: 1.5px solid var(--draft-navy);
+  padding: 2.5px 6px;
+  font-size: 7.2pt;
+}
+
+.weight-status {
+  font-family: var(--font-mono);
+  font-size: 6.7pt;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 5px;
+}
+
+.weight-ok {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.weight-over {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* ========================================================================= */
+/* FOOTER                                                                    */
+/* ========================================================================= */
+.sheet-footer {
+  flex-shrink: 0;
+  margin-top: 4px;
+  padding-top: 3.5px;
+  border-top: 1.5px solid var(--draft-navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7pt;
+  color: var(--slate-700);
+  gap: 8px;
+}
+
+.footer-weight-summary {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--draft-navy);
+}
+
+/* ========================================================================= */
+/* PRINT STYLES (STRICT 1-PAGE FIT)                                          */
+/* ========================================================================= */
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .toolbar,
+  .setup-container,
+  .verb-control-bar,
+  .toast,
+  .gp-drag-halo {
+    display: none !important;
+  }
+
+  #worksheetView {
+    display: block !important;
+  }
+
+  .workspace {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .sheet.mode-portrait {
+    width: 7.9in !important;
+    height: 10.4in !important;
+  }
+
+  .sheet.mode-landscape {
+    width: 10.4in !important;
+    height: 7.9in !important;
+  }
+
+  .draft-input:focus,
+  .notes-textarea:focus {
+    background-color: transparent !important;
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none !important;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- TOP NAVIGATION / CONTEXT-AWARE TOOLBAR (SCREEN-ONLY)                    -->
+<!-- ======================================================================= -->
+<header class="toolbar no-print">
+  <div class="toolbar-left">
+    <span class="toolbar-badge" id="toolbarTeamBadge">FRC 2877</span>
+    <div class="tab-switcher" role="tablist" aria-label="Workspace Tabs">
+      <button type="button" id="tabBtnSetup" class="tab-btn active" role="tab" aria-selected="true">
+        &#9881;&#65039; Season Setup
+      </button>
+      <button type="button" id="tabBtnWorksheet" class="tab-btn" role="tab" aria-selected="false">
+        &#128208; Design Worksheet
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTEXT-AWARE RIGHT CONTROLS -->
+  <div class="toolbar-right">
+    <!-- Shown ONLY in Season Setup -->
+    <div id="setupToolbarControls" class="toolbar-right">
+      <button type="button" id="btnCopyLinkSetupTop" class="btn btn-blue">&#128279; Copy Pre-Configured Team Link</button>
+      <button type="button" id="btnResetSeasonTop" class="btn btn-ghost">&#8634; Reset Setup Defaults</button>
+    </div>
+
+    <!-- Shown ONLY in Design Worksheet -->
+    <div id="worksheetToolbarControls" class="toolbar-right hidden">
+      <div class="segmented" role="group" aria-label="Worksheet Version">
+        <button type="button" id="btnVerA" class="active">Version A: Robot Constraints</button>
+        <button type="button" id="btnVerB">Version B: Part Grid</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Page Orientation">
+        <button type="button" id="btnPortrait" class="active">Portrait</button>
+        <button type="button" id="btnLandscape">Landscape</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Measurement Units">
+        <button type="button" id="btnUnitImp" class="active">Imperial (in/lb)</button>
+        <button type="button" id="btnUnitMet">Metric (cm/kg)</button>
+      </div>
+      <button type="button" id="btnResetStudent" class="btn btn-ghost">&#8634; Reset Student Fields</button>
+      <button type="button" id="btnCopyLinkWs" class="btn btn-blue">&#128279; Copy Team Link</button>
+      <button type="button" id="btnPrint" class="btn btn-primary" title="Tip: Enable 'Background graphics' &amp; 100% scale in your print dialog">&#128424;&#65039; Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================================= -->
+<!-- TAB 1: SEASON SETUP (RULES, UNITS, STYLING & OBSTACLES DASHBOARD)       -->
+<!-- ======================================================================= -->
+<section id="setupView" class="setup-container no-print">
+  <!-- LEFT COLUMN: CONFIGURATION CARDS -->
+  <div class="setup-col-left">
+
+    <!-- Card 1: Team Branding & Logo -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. Team Branding &amp; Logo</h2>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="sTeamName">Team Name</label>
+          <input id="sTeamName" type="text" value="LIGERBOTS">
+        </div>
+        <div class="field">
+          <label for="sTeamNum">Team #</label>
+          <input id="sTeamNum" type="text" value="2877">
+        </div>
+        <div class="field span-2">
+          <label for="sTeamDesc">Team Description</label>
+          <input id="sTeamDesc" type="text" value="FIRST® Robotics Team 2877 • Newton North &amp; South High Schools">
+        </div>
+      </div>
+      <div class="logo-upload-row">
+        <div class="logo-thumb" id="setupLogoPreview"></div>
+        <input type="file" id="logoFileInput" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="hidden">
+        <button type="button" id="btnUploadLogo" class="btn btn-outline btn-sm">Upload Alternate Logo</button>
+        <button type="button" id="btnResetLogo" class="btn btn-outline btn-sm hidden">Reset Default Logo</button>
+      </div>
+    </div>
+
+    <!-- Card 2: Robot Dimensions & Limits -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">2. Robot Dimensions &amp; Limits</h2>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div class="segmented light-seg" role="group" aria-label="Setup Unit Toggle">
+            <button type="button" id="setupUnitImp" class="active">Imperial (in / lb)</button>
+            <button type="button" id="setupUnitMet">Metric (cm / kg)</button>
+          </div>
+          <span id="setupPerimBadge" class="perim-badge">2(L+W) = 110" &#10003;</span>
+        </div>
+      </div>
+      <div class="form-grid-4">
+        <div class="field">
+          <label for="sLength">Frame L (Y, <span class="u-len">in</span>)</label>
+          <input id="sLength" type="number" step="0.5" min="1" value="27.5">
+        </div>
+        <div class="field">
+          <label for="sWidth">Frame W (X, <span class="u-len">in</span>)</label>
+          <input id="sWidth" type="number" step="0.5" min="1" value="27.5">
+        </div>
+        <div class="field">
+          <label for="sMaxPerim">Max Perim (<span class="u-len">in</span>)</label>
+          <input id="sMaxPerim" type="number" step="1" min="10" value="110">
+        </div>
+        <div class="field">
+          <label for="sBumper">Bumper (<span class="u-len">in</span>)</label>
+          <input id="sBumper" type="number" step="0.25" min="0" value="3.25">
+        </div>
+        <div class="field">
+          <label for="sExt">Horiz Ext (<span class="u-len">in</span>)</label>
+          <input id="sExt" type="number" step="0.5" min="0" value="12">
+        </div>
+        <div class="field">
+          <label for="sExtAxis">Ext. Axis</label>
+          <select id="sExtAxis">
+            <option value="all" selected>All Sides</option>
+            <option value="y">Front &amp; Back</option>
+            <option value="x">Left &amp; Right</option>
+            <option value="front">Front Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sStartH">Start H (<span class="u-len">in</span>)</label>
+          <input id="sStartH" type="number" step="1" min="1" value="30">
+        </div>
+        <div class="field">
+          <label for="sMaxH">Max Exp H (<span class="u-len">in</span>)</label>
+          <input id="sMaxH" type="number" step="1" min="1" value="42">
+        </div>
+        <div class="field">
+          <label for="sClearance">Clearance (<span class="u-len">in</span>)</label>
+          <input id="sClearance" type="number" step="0.25" min="0" value="2.0">
+        </div>
+        <div class="field">
+          <label for="sWeightLimit">Robot Wt (<span class="u-wt">lb</span>)</label>
+          <input id="sWeightLimit" type="number" step="1" min="1" value="125">
+        </div>
+        <div class="field">
+          <label for="sWeightBudget">Budget (<span class="u-wt">lb</span>)</label>
+          <input id="sWeightBudget" type="number" step="0.5" min="0" value="15">
+        </div>
+        <div class="field">
+          <label for="sScale">Base Grid (<span class="u-len">in</span>/sq)</label>
+          <input id="sScale" type="number" step="0.5" min="0.5" value="2">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Constraint Display & Styling Table -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title blue-accent">3. Constraint Display &amp; Styling</h2>
+      </div>
+      <table class="style-table">
+        <thead>
+          <tr>
+            <th style="width: 7%; text-align: center;">Show</th>
+            <th style="width: 44%;">Constraint Layer</th>
+            <th style="width: 14%; text-align: center;">Color</th>
+            <th style="width: 35%;">Line Style</th>
+          </tr>
+        </thead>
+        <tbody id="layersTbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Card 4: Field Obstacles & Reference Heights -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">4. Field Obstacles &amp; Reference Heights</h2>
+        <button type="button" id="btnAddObstacle" class="btn btn-blue btn-sm">+ Add Obstacle / Height</button>
+      </div>
+      <table class="style-table">
+        <thead>
+          <tr>
+            <th style="width: 7%; text-align: center;">Show</th>
+            <th style="width: 34%;">Obstacle / Target Name</th>
+            <th style="width: 16%; text-align: center;">Height (<span class="u-len">in</span>)</th>
+            <th style="width: 12%; text-align: center;">Color</th>
+            <th style="width: 22%;">Line Style</th>
+            <th style="width: 9%; text-align: center;"></th>
+          </tr>
+        </thead>
+        <tbody id="obstaclesTbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Card 5: Multi-Game Piece Reference Manager -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title blue-accent">5. Multi-Game Piece Reference Manager</h2>
+        <button type="button" id="btnAddGamePiece" class="btn btn-blue btn-sm">+ Add Game Piece</button>
+      </div>
+      <div id="gamePiecesList"></div>
+    </div>
+
+    <!-- Card 6: GitHub & Team Sharing Card -->
+    <div class="card" style="border-color: var(--liger-blue); background: var(--liger-blue-soft);">
+      <div class="card-header" style="border-bottom-color: #BFDBFE;">
+        <h2 class="card-title blue-accent">6. GitHub &amp; Team Sharing</h2>
+      </div>
+      <div class="form-grid-2" style="margin-bottom: 10px;">
+        <div class="field span-2">
+          <label for="sGithubRepo">GitHub Repository URL</label>
+          <div class="url-input-row">
+            <input id="sGithubRepo" type="text" placeholder="https://github.com/LigerBots/frc-design-worksheet">
+            <button type="button" id="btnOpenRepo" class="btn btn-outline btn-sm">Open Repo &#8599;</button>
+          </div>
+        </div>
+        <div class="field span-2">
+          <label for="sGithubPages">Hosted Worksheet URL (GitHub Pages)</label>
+          <div class="url-input-row">
+            <input id="sGithubPages" type="text" placeholder="https://ligerbots.github.io/frc-design-worksheet/">
+            <button type="button" id="btnOpenPages" class="btn btn-outline btn-sm">Open Live Site &#8599;</button>
+          </div>
+        </div>
+      </div>
+      <p class="slack-hint">
+        Configure your season's FRC rules, unit system, layer styles, game pieces, and field obstacles above, then copy this link and pin it in Slack. Opening a shared link loads these settings directly into the Design Worksheet.
+      </p>
+      <input id="shareUrlPreview" type="text" class="slack-url-box" readonly>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="btnCopyLinkSetup" class="btn btn-blue">&#128279; Copy Pre-Configured Team Link</button>
+        <button type="button" id="btnGoWorksheet" class="btn btn-primary">Open Design Worksheet &rarr;</button>
+        <button type="button" id="btnResetSeason" class="btn btn-danger-outline">Reset Season Defaults</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN: STICKY LIVE ORTHOGRAPHIC PREVIEW -->
+  <div class="setup-col-right">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title blue-accent">Live Orthographic Preview</h2>
+        <span id="previewScaleTag" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--slate-500);">1 sq = 2 in</span>
+      </div>
+      <div class="preview-views-grid">
+        <div class="preview-view-card preview-top">
+          <div class="view-header">
+            <span>TOP VIEW (Plan)</span>
+            <span class="view-axis">Z-Axis &bull; FRONT &uarr;</span>
+          </div>
+          <svg id="prevSvgTop" class="view-svg" viewBox="0 0 360 220" style="height: 215px;"></svg>
+        </div>
+        <div class="preview-view-card">
+          <div class="view-header">
+            <span>FRONT / BACK</span>
+            <span class="view-axis">X-Axis</span>
+          </div>
+          <svg id="prevSvgFront" class="view-svg" viewBox="0 0 360 220" style="height: 165px;"></svg>
+        </div>
+        <div class="preview-view-card">
+          <div class="view-header">
+            <span>SIDE VIEW</span>
+            <span class="view-axis">Y-Axis</span>
+          </div>
+          <svg id="prevSvgSide" class="view-svg" viewBox="0 0 360 220" style="height: 165px;"></svg>
+        </div>
+      </div>
+      <div style="margin-top: 10px;">
+        <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 4px;">Printable Constraints Summary Preview:</div>
+        <div id="setupSummaryPreview" class="preview-summary-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- TAB 2: PRINTABLE DESIGN WORKSHEET                                       -->
+<!-- ======================================================================= -->
+<main id="worksheetView" class="workspace hidden">
+
+  <!-- NON-PRINTING VERSION B INTERACTIVE CONTROL BAR -->
+  <div id="verBControlBar" class="verb-control-bar no-print hidden">
+    <div class="verb-controls-group">
+      <label class="verb-check">
+        <input id="verBShowPieces" type="checkbox" checked>
+        Show Game Pieces
+      </label>
+
+      <div class="zoom-control">
+        <label for="verBZoomSlider">Zoom</label>
+        <input id="verBZoomSlider" type="range" min="1.0" max="4.0" step="0.25" value="1.0">
+        <span id="verBZoomReadout" class="zoom-readout">1.0&times; (1 sq = 2.0 in)</span>
+      </div>
+
+      <label class="verb-check" title="Dragging a game piece in one view updates its matching axes in the other two views">
+        <input id="verBLinkViews" type="checkbox" checked>
+        Link Views (3D Sync)
+      </label>
+
+      <button type="button" id="btnVerBResetPos" class="btn btn-outline btn-sm">&#8634; Reset Positions</button>
+    </div>
+
+    <div class="verb-hint">
+      &#128070; Drag game pieces on any grid with mouse or touch to position &bull; Zoom slider scales grid &amp; pieces together
+    </div>
+  </div>
+
+  <!-- PRINTABLE SHEET -->
+  <section id="worksheet" class="sheet mode-portrait version-a">
+
+    <!-- 1. OFFICIAL LIGERBOTS TITLE BLOCK HEADER -->
+    <div class="sheet-header">
+      <div class="header-brand-wrap">
+        <div class="logo-box" id="sheetLogoContainer" title="LigerBots — FIRST® Robotics Team 2877"></div>
+        <div class="header-titles">
+          <h1 class="team-title" id="sheetTeamName">LIGERBOTS</h1>
+          <div class="team-subtitle" id="sheetTeamDesc">FIRST&reg; Robotics Team 2877 &bull; Newton North &amp; South High Schools</div>
+          <div class="doc-badge-row">
+            <span class="doc-badge">FRC ROBOT DESIGN WORKSHEET</span>
+            <span class="doc-version-label" id="docVersionLabel">Version A: Full Robot Layout &amp; Constraints</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="meta-inline">
+          <label for="inpTeamNum">Team #</label>
+          <input id="inpTeamNum" type="text" class="draft-input mono num" style="width: 44px;" value="2877">
+        </span>
+        <span class="meta-inline">
+          <label for="inpDate">Date</label>
+          <input id="inpDate" type="text" class="draft-input mono" style="width: 64px;" placeholder="MM/DD/YY">
+        </span>
+        <span class="meta-inline">
+          <label for="inpRev">Rev</label>
+          <input id="inpRev" type="text" class="draft-input mono num" style="width: 24px;" value="A">
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. STUDENT & PART METADATA -->
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <label class="field-label" for="inpStudent">Student Name</label>
+        <input id="inpStudent" type="text" class="draft-input" placeholder="Enter student name...">
+      </div>
+      <div class="meta-cell">
+        <label class="field-label" for="inpPart">Part / Subsystem</label>
+        <input id="inpPart" type="text" class="draft-input" placeholder="e.g., Over-Bumper Intake">
+      </div>
+      <div class="meta-cell">
+        <label class="field-label" for="inpTask">Task / Function</label>
+        <input id="inpTask" type="text" class="draft-input" placeholder="What game piece or mechanism task does this perform?">
+      </div>
+    </div>
+
+    <!-- 3. MAIN ADAPTIVE BODY -->
+    <div class="sheet-body">
+
+      <!-- READ-ONLY CONSTRAINTS SUMMARY (VER A) / PART GRID SCALE STRIP (VER B) -->
+      <div class="area-summary" id="areaSummaryWrap">
+        <div id="sheetConstraintsSummary" class="constraints-summary"></div>
+      </div>
+
+      <!-- DYNAMIC SINGLE-LINE LEGEND BAR -->
+      <div class="area-legend legend-bar">
+        <div class="legend-items" id="dynamicLegendItems"></div>
+        <div class="scale-readout" id="legendScaleReadout">Scale: 1 sq = 2 in</div>
+      </div>
+
+      <!-- TOP VIEW (Z-AXIS) -->
+      <div class="area-view-top view-box">
+        <div class="view-header">
+          <span>TOP VIEW (Z-AXIS)</span>
+          <span class="view-axis">Plan &bull; FRONT &uarr;</span>
+        </div>
+        <div class="view-svg-wrap">
+          <svg id="svgTop" class="view-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top View Orthographic Grid"></svg>
+        </div>
+      </div>
+
+      <!-- FRONT / BACK VIEW (X-AXIS) -->
+      <div class="area-view-front view-box">
+        <div class="view-header">
+          <span>FRONT / BACK VIEW (X-AXIS)</span>
+          <span class="view-axis">Width &times; Height</span>
+        </div>
+        <div class="view-svg-wrap">
+          <svg id="svgFront" class="view-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Front/Back View Orthographic Grid"></svg>
+        </div>
+      </div>
+
+      <!-- SIDE VIEW (Y-AXIS) -->
+      <div class="area-view-side view-box">
+        <div class="view-header">
+          <span>SIDE VIEW (Y-AXIS)</span>
+          <span class="view-axis">Length &times; Height</span>
+        </div>
+        <div class="view-svg-wrap">
+          <svg id="svgSide" class="view-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Side View Orthographic Grid"></svg>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS & DESIGN NOTES -->
+      <div class="area-notes notes-box">
+        <div class="view-header">
+          <span>HOW IT WORKS &amp; DESIGN NOTES</span>
+          <span class="view-axis">Actuation / Interfaces</span>
+        </div>
+        <textarea id="inpNotes" class="notes-textarea" placeholder="Describe mechanism operation, motor/pneumatic actuation, sensors, mounting points, and key tolerances..."></textarea>
+      </div>
+
+      <!-- PARTS MANIFEST TABLE (BOM) -->
+      <div class="area-bom bom-wrap">
+        <div class="section-heading">
+          <span>Parts Manifest (Bill of Materials)</span>
+          <span class="bom-heading-right">
+            <span id="bomBudgetLabel" style="font-family: var(--font-mono); font-size: 6.7pt; font-weight: 600; color: var(--slate-500);">Budget: 15 lb / Robot: 125 lb</span>
+            <button type="button" id="btnAddBomRow" class="btn-add-row no-print">+ Add Row</button>
+          </span>
+        </div>
+        <table class="bom-table">
+          <thead>
+            <tr>
+              <th style="width: 34%;">Part Description</th>
+              <th style="width: 8%; text-align: center;">Qty</th>
+              <th style="width: 14%;">Std / Custom</th>
+              <th style="width: 19%;">Mfg Method</th>
+              <th style="width: 12%; text-align: center;">Unit Wt (<span class="u-wt">lb</span>)</th>
+              <th style="width: 11%; text-align: center;">Total (<span class="u-wt">lb</span>)</th>
+              <th class="no-print" style="width: 2%; text-align: center;"></th>
+            </tr>
+          </thead>
+          <tbody id="bomTbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5" style="text-align: right;">
+                Total Estimated Assembly Weight:
+                <span id="weightStatusBadge" class="weight-status weight-ok">OK</span>
+              </td>
+              <td style="text-align: center; font-family: var(--font-mono);" id="bomTotalWeight">0.00 lb</td>
+              <td class="no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </div><!-- /.sheet-body -->
+
+    <!-- FOOTER -->
+    <footer class="sheet-footer">
+      <span id="footerTeamText"><strong>LIGERBOTS</strong> &bull; FRC Team 2877</span>
+      <span class="footer-weight-summary" id="footerWeightSummary">Est. Wt: 0.00 lb / Budget: 15 lb (Robot: 125 lb)</span>
+      <span>Lead / Mentor Sign-Off: _____________________ &nbsp; Date: __________</span>
+    </footer>
+
+  </section>
+</main>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // CONSTANTS & STORAGE KEYS (v7)
+  // =========================================================================
+  const STORAGE_KEY = 'ligerbots_frc_worksheet_v7';
+  const STORAGE_LOGO_KEY = 'ligerbots_frc_logo_v7';
+  const IN_TO_CM = 2.54;
+  const LB_TO_KG = 0.45359237;
+
+  // =========================================================================
+  // DEFAULT LIGERBOTS ROARING LIGER VECTOR SVG LOGO
+  // =========================================================================
+  const DEFAULT_LIGER_SVG = `
+    <svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LigerBots Roaring Liger Logo">
+      <path fill="#231F20" d="
+        M 68,6 L 73,20
+        C 92,10 116,9 135,14
+        C 146,16 156,9 167,8
+        C 178,7 183,15 178,26
+        L 174,33
+        C 185,43 193,53 198,61
+        C 206,68 212,75 215,80
+        C 210,79 205,77 201,75
+        C 208,86 214,98 220,111
+        C 214,109 202,101 190,94
+        C 196,110 202,126 207,139
+        C 200,133 190,121 180,112
+        C 180,127 182,140 185,150
+        C 177,140 170,130 163,122
+        C 167,138 166,154 160,167
+        C 159,159 158,151 155,146
+        C 155,152 154,158 152,162
+        L 150,147
+        C 134,159 112,169 94,167
+        C 84,165 78,172 82,184
+        C 74,174 68,160 64,149
+        C 57,156 54,171 52,185
+        C 48,167 45,142 39,124
+        C 32,134 25,146 18,156
+        C 23,142 27,129 27,118
+        C 22,122 17,127 14,129
+        C 18,120 22,108 24,99
+        C 21,101 18,104 16,105
+        C 19,97 22,88 23,81
+        C 19,83 16,86 14,89
+        C 16,80 20,72 27,69
+        C 32,63 31,54 22,52
+        C 30,50 35,43 43,32
+        C 49,24 54,14 68,6 Z
+      "/>
+      <path fill="#FFFFFF" d="M 80,18 C 76,26 75,37 82,42 C 81,34 83,24 87,16 Z"/>
+      <path fill="#FFFFFF" d="M 94,14 C 91,24 92,36 101,42 C 99,32 101,21 106,13 Z"/>
+      <path fill="#FFFFFF" d="M 114,13 C 110,22 111,33 118,39 C 118,30 121,21 128,14 Z"/>
+      <path fill="#FFFFFF" d="M 55,55 L 69,59 C 65,64 56,64 55,55 Z"/>
+      <path fill="#FFFFFF" d="M 134,50 L 120,58 C 127,60 135,58 134,50 Z"/>
+      <path fill="#FFFFFF" d="M 81,71 C 89,68 98,68 105,71 C 103,80 96,83 92,83 C 87,83 82,78 81,71 Z"/>
+      <path fill="#FFFFFF" d="
+        M 73,93 C 87,94 102,91 118,90 L 114,104 L 114,115
+        C 109,110 106,104 105,96 L 103,101 L 100,96 L 98,102 L 94,96 L 91,102 L 88,97 L 85,103 L 82,97
+        C 81,105 81,111 82,116 C 76,112 73,104 73,93 Z
+      "/>
+      <path fill="#FFFFFF" d="
+        M 86,129 L 93,142 L 95,139 L 97,142 L 99,140 L 101,142 L 103,140 L 104,128
+        L 111,139 C 107,145 97,148 89,145 C 86,141 85,135 86,129 Z
+      "/>
+      <path fill="#FFFFFF" d="M 153,61 C 172,49 194,50 211,76 C 194,65 174,58 153,61 Z"/>
+      <path fill="#FFFFFF" d="M 159,78 C 181,71 201,73 216,107 C 198,94 179,84 159,78 Z"/>
+      <path fill="#FFFFFF" d="M 158,92 C 177,92 192,102 203,134 C 188,117 174,102 158,92 Z"/>
+      <path fill="#FFFFFF" d="M 48,74 C 36,72 26,75 18,84 C 24,74 34,69 48,74 Z"/>
+      <path fill="#FFFFFF" d="M 49,87 C 37,86 28,91 20,101 C 26,88 36,83 49,87 Z"/>
+      <path fill="#FFFFFF" d="M 55,100 C 41,102 29,113 18,125 C 24,108 36,96 55,100 Z"/>
+    </svg>
+  `;
+
+  // =========================================================================
+  // PRE-POPULATED CANONICAL DEFAULTS (LENGTHS IN INCHES, WEIGHTS IN LB)
+  // =========================================================================
+  const DEFAULT_CONFIG = {
+    teamName: 'LIGERBOTS',
+    teamNum: '2877',
+    teamDesc: 'FIRST® Robotics Team 2877 • Newton North & South High Schools',
+    units: 'imperial',       // 'imperial' | 'metric'
+    version: 'a',            // 'a' | 'b'
+    orientation: 'portrait', // 'portrait' | 'landscape'
+    L: 27.5,
+    W: 27.5,
+    maxPerim: 110,
+    bumper: 3.25,
+    clearance: 2.0,
+    ext: 12,
+    extAxis: 'all',          // 'all' | 'y' | 'x' | 'front'
+    startH: 30,
+    maxH: 42,
+    weightLimit: 125,
+    weightBudget: 15,
+    scaleImp: 2,             // 2 in/sq
+    scaleMet: 5,             // 5 cm/sq
+    turretRadius: 14,        // 14" radius (28" diam)
+    githubRepo: 'https://github.com/LigerBots/frc-design-worksheet',
+    githubPages: 'https://ligerbots.github.io/frc-design-worksheet/',
+    layers: {
+      frame:     { label: 'Frame Perimeter',                 show: true,  color: '#111827', style: 'solid' },
+      bumper:    { label: 'Bumper Zone',                     show: true,  color: '#0066B3', style: 'solid' },
+      ext:       { label: 'Horizontal Extension Limit',      show: true,  color: '#DC2626', style: 'dashed' },
+      startH:    { label: 'Starting Height',                 show: true,  color: '#E7731F', style: 'dashed' },
+      maxH:      { label: 'Max Vertical Expansion',          show: true,  color: '#DC2626', style: 'dotted' },
+      clearance: { label: 'Ground Clearance',                show: true,  color: '#64748B', style: 'dotted' },
+      spin:      { label: 'Circumscribed Spin Circle',       show: false, color: '#7C3AED', style: 'dashed' },
+      turret:    { label: 'Turret / Mechanism Sweep Circle', show: false, color: '#059669', style: 'dashed' },
+      notch:     { label: 'Alignment Notches',               show: true,  color: '#0066B3', style: 'solid', noStyle: true }
+    },
+    obstacles: [
+      { id: 'obs1', name: 'Under-Stage / Trench', height: 28, show: true,  color: '#0D9488', style: 'dashed' },
+      { id: 'obs2', name: 'Mid Scoring Target',   height: 48, show: false, color: '#2563EB', style: 'dashed' },
+      { id: 'obs3', name: 'Low Bump / Cable',     height: 4,  show: false, color: '#9333EA', style: 'dotted' }
+    ],
+    gamePieces: [
+      {
+        id: 'gp_coral', name: 'Coral Pipe', shape: 'pipe', show: true, color: '#0066B3',
+        length: 11.875, extR: 2.25, intR: 2.0, orient: 'horizontal-x',
+        diam: 10, w: 10, d: 10, h: 10, od: 14, idiam: 10, thick: 2
+      },
+      {
+        id: 'gp_algae', name: 'Algae Ball', shape: 'sphere', show: false, color: '#0D9488',
+        diam: 16.25,
+        length: 12, extR: 2.25, intR: 2.0, orient: 'vertical-z',
+        w: 10, d: 10, h: 10, od: 14, idiam: 10, thick: 2
+      }
+    ]
+  };
+
+  function makeEmptyBomRows(count) {
+    const rows = [];
+    for (let i = 0; i < count; i++) {
+      rows.push({ desc: '', qty: '', type: '', mfg: '', wtLb: '' });
+    }
+    return rows;
+  }
+
+  const DEFAULT_VERB = {
+    showPieces: true,
+    zoom: 1.0,
+    linkViews: true,
+    positions: {} // { [gpId]: { x, y, z, ind: { top:{u,v}, front:{u,v}, side:{u,v} } } } (in inches from view center)
+  };
+
+  const DEFAULT_STUDENT = {
+    teamNum: '2877',
+    date: '',
+    rev: 'A',
+    student: '',
+    part: '',
+    task: '',
+    notes: '',
+    bom: makeEmptyBomRows(6)
+  };
+
+  // =========================================================================
+  // RUNTIME STATE & DEFENSIVE MERGING
+  // =========================================================================
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function safeNum(val, fallback, minVal) {
+    const n = parseFloat(val);
+    if (!Number.isFinite(n)) return fallback;
+    if (typeof minVal === 'number' && n < minVal) return minVal;
+    return n;
+  }
+
+  function mergeConfig(raw) {
+    const cfg = deepClone(DEFAULT_CONFIG);
+    if (!raw || typeof raw !== 'object') return cfg;
+
+    if (typeof raw.teamName === 'string' && raw.teamName.trim()) cfg.teamName = raw.teamName;
+    if (typeof raw.teamNum === 'string') cfg.teamNum = raw.teamNum;
+    if (typeof raw.teamDesc === 'string') cfg.teamDesc = raw.teamDesc;
+    if (raw.units === 'imperial' || raw.units === 'metric') cfg.units = raw.units;
+    if (raw.version === 'a' || raw.version === 'b') cfg.version = raw.version;
+    if (raw.orientation === 'portrait' || raw.orientation === 'landscape') cfg.orientation = raw.orientation;
+    if (['all', 'y', 'x', 'front'].includes(raw.extAxis)) cfg.extAxis = raw.extAxis;
+
+    cfg.L = safeNum(raw.L, cfg.L, 1);
+    cfg.W = safeNum(raw.W, cfg.W, 1);
+    cfg.maxPerim = safeNum(raw.maxPerim, cfg.maxPerim, 10);
+    cfg.bumper = safeNum(raw.bumper, cfg.bumper, 0);
+    cfg.clearance = safeNum(raw.clearance, cfg.clearance, 0);
+    cfg.ext = safeNum(raw.ext, cfg.ext, 0);
+    cfg.startH = safeNum(raw.startH, cfg.startH, 1);
+    cfg.maxH = safeNum(raw.maxH, cfg.maxH, 1);
+    cfg.weightLimit = safeNum(raw.weightLimit, cfg.weightLimit, 1);
+    cfg.weightBudget = safeNum(raw.weightBudget, cfg.weightBudget, 0);
+    cfg.scaleImp = safeNum(raw.scaleImp, cfg.scaleImp, 0.25);
+    cfg.scaleMet = safeNum(raw.scaleMet, cfg.scaleMet, 0.5);
+    cfg.turretRadius = safeNum(raw.turretRadius, cfg.turretRadius, 1);
+
+    if (typeof raw.githubRepo === 'string') cfg.githubRepo = raw.githubRepo;
+    if (typeof raw.githubPages === 'string') cfg.githubPages = raw.githubPages;
+
+    if (raw.layers && typeof raw.layers === 'object') {
+      Object.keys(cfg.layers).forEach(k => {
+        if (raw.layers[k] && typeof raw.layers[k] === 'object') {
+          cfg.layers[k].show = Boolean(raw.layers[k].show);
+          if (typeof raw.layers[k].color === 'string') cfg.layers[k].color = raw.layers[k].color;
+          if (['solid', 'dashed', 'dotted'].includes(raw.layers[k].style)) cfg.layers[k].style = raw.layers[k].style;
+        }
+      });
+    }
+
+    if (Array.isArray(raw.obstacles)) {
+      cfg.obstacles = raw.obstacles.filter(o => o && typeof o === 'object').map((o, i) => ({
+        id: typeof o.id === 'string' ? o.id : ('obs_' + i),
+        name: typeof o.name === 'string' ? o.name : 'Obstacle',
+        height: safeNum(o.height, 24, 0),
+        show: Boolean(o.show),
+        color: typeof o.color === 'string' ? o.color : '#0D9488',
+        style: ['solid', 'dashed', 'dotted'].includes(o.style) ? o.style : 'dashed'
+      }));
+    }
+
+    if (Array.isArray(raw.gamePieces)) {
+      cfg.gamePieces = raw.gamePieces.filter(g => g && typeof g === 'object').map((g, i) => ({
+        id: typeof g.id === 'string' ? g.id : ('gp_' + i),
+        name: typeof g.name === 'string' ? g.name : 'Game Piece',
+        shape: ['pipe', 'sphere', 'cube', 'ring'].includes(g.shape) ? g.shape : 'pipe',
+        show: Boolean(g.show),
+        color: typeof g.color === 'string' ? g.color : '#0066B3',
+        length: safeNum(g.length, 11.875, 0.25),
+        extR: safeNum(g.extR, 2.25, 0.2),
+        intR: safeNum(g.intR, 2.0, 0),
+        orient: ['vertical-z', 'horizontal-x', 'horizontal-y'].includes(g.orient) ? g.orient : 'horizontal-x',
+        diam: safeNum(g.diam, 10, 0.25),
+        w: safeNum(g.w, 10, 0.25),
+        d: safeNum(g.d, 10, 0.25),
+        h: safeNum(g.h, 10, 0.25),
+        od: safeNum(g.od, 14, 0.25),
+        idiam: safeNum(g.idiam, 10, 0),
+        thick: safeNum(g.thick, 2, 0.25)
+      }));
+    }
+
+    return cfg;
+  }
+
+  function mergeStudent(raw) {
+    const st = deepClone(DEFAULT_STUDENT);
+    if (!raw || typeof raw !== 'object') return st;
+    if (typeof raw.teamNum === 'string') st.teamNum = raw.teamNum;
+    if (typeof raw.date === 'string') st.date = raw.date;
+    if (typeof raw.rev === 'string') st.rev = raw.rev;
+    if (typeof raw.student === 'string') st.student = raw.student;
+    if (typeof raw.part === 'string') st.part = raw.part;
+    if (typeof raw.task === 'string') st.task = raw.task;
+    if (typeof raw.notes === 'string') st.notes = raw.notes;
+    if (Array.isArray(raw.bom) && raw.bom.length > 0) {
+      st.bom = raw.bom.slice(0, 12).map(r => ({
+        desc: r && typeof r.desc === 'string' ? r.desc : '',
+        qty: r && r.qty !== undefined && r.qty !== null ? String(r.qty) : '',
+        type: r && typeof r.type === 'string' ? r.type : '',
+        mfg: r && typeof r.mfg === 'string' ? r.mfg : '',
+        wtLb: r && r.wtLb !== undefined && r.wtLb !== null ? String(r.wtLb) : ''
+      }));
+    }
+    return st;
+  }
+
+  function mergeVerB(raw) {
+    const vb = deepClone(DEFAULT_VERB);
+    if (!raw || typeof raw !== 'object') return vb;
+    if (typeof raw.showPieces === 'boolean') vb.showPieces = raw.showPieces;
+    vb.zoom = Math.min(4.0, Math.max(1.0, safeNum(raw.zoom, 1.0, 1.0)));
+    if (typeof raw.linkViews === 'boolean') vb.linkViews = raw.linkViews;
+    if (raw.positions && typeof raw.positions === 'object') {
+      vb.positions = deepClone(raw.positions);
+    }
+    return vb;
+  }
+
+  const state = {
+    activeTab: 'setup', // 'setup' | 'worksheet'
+    config: deepClone(DEFAULT_CONFIG),
+    student: deepClone(DEFAULT_STUDENT),
+    verB: deepClone(DEFAULT_VERB),
+    customLogoDataUrl: null
+  };
+
+  // =========================================================================
+  // UNIT CONVERSION & FORMATTING HELPERS
+  // =========================================================================
+  const isMetric = () => state.config.units === 'metric';
+  const toDispLen = (inVal) => isMetric() ? inVal * IN_TO_CM : inVal;
+  const fromDispLen = (dispVal) => isMetric() ? dispVal / IN_TO_CM : dispVal;
+  const toDispWt = (lbVal) => isMetric() ? lbVal * LB_TO_KG : lbVal;
+  const fromDispWt = (dispVal) => isMetric() ? dispVal / LB_TO_KG : dispVal;
+
+  function roundClean(num, decimals = 1) {
+    const f = Math.pow(10, decimals);
+    return Math.round(num * f) / f;
+  }
+
+  function fmtNum(num, decimals = 1) {
+    const r = roundClean(num, decimals);
+    return Number.isInteger(r) ? String(r) : r.toFixed(decimals).replace(/\.0+$/, '');
+  }
+
+  function fmtLen(inVal, decimals = 1) {
+    const v = fmtNum(toDispLen(inVal), decimals);
+    return isMetric() ? `${v} cm` : `${v}"`;
+  }
+
+  function fmtWt(lbVal, decimals = 1) {
+    const v = fmtNum(toDispWt(lbVal), decimals);
+    return isMetric() ? `${v} kg` : `${v} lb`;
+  }
+
+  function escapeAttr(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function strokeDashAttr(style) {
+    if (style === 'dashed') return 'stroke-dasharray="5,3"';
+    if (style === 'dotted') return 'stroke-dasharray="2,2.5"';
+    return '';
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = (hex || '#0066B3').replace('#', '');
+    if (clean.length !== 6) return `rgba(0,102,179,${alpha})`;
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  // =========================================================================
+  // PERSISTENCE (DEFENSIVE TRY/CATCH)
+  // =========================================================================
+  function saveAll() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        config: state.config,
+        student: state.student,
+        verB: state.verB
+      }));
+    } catch (err) {
+      // Ignore storage quota or sandbox restrictions
+    }
+  }
+
+  function loadAll() {
+    let openedViaSharedLink = false;
+
+    try {
+      const savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+      if (savedLogo && savedLogo.startsWith('data:image/')) {
+        state.customLogoDataUrl = savedLogo;
+      }
+    } catch (err) {}
+
+    try {
+      const rawStr = localStorage.getItem(STORAGE_KEY);
+      if (rawStr) {
+        const parsed = JSON.parse(rawStr);
+        if (parsed && typeof parsed === 'object') {
+          state.config = mergeConfig(parsed.config);
+          state.student = mergeStudent(parsed.student);
+          state.verB = mergeVerB(parsed.verB);
+        }
+      }
+    } catch (err) {
+      state.config = deepClone(DEFAULT_CONFIG);
+      state.student = deepClone(DEFAULT_STUDENT);
+      state.verB = deepClone(DEFAULT_VERB);
+    }
+
+    // URL query parameters override Season Setup & open directly on Design Worksheet
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.has('units')) {
+        const u = qs.get('units');
+        if (u === 'metric' || u === 'imperial') state.config.units = u;
+      }
+      if (qs.has('cfg')) {
+        const decoded = decodeURIComponent(escape(atob(qs.get('cfg'))));
+        const parsedCfg = JSON.parse(decoded);
+        state.config = mergeConfig(parsedCfg);
+        state.student.teamNum = state.config.teamNum;
+        openedViaSharedLink = true;
+      }
+    } catch (err) {
+      // Ignore malformed share URLs
+    }
+
+    return openedViaSharedLink;
+  }
+
+  // =========================================================================
+  // TAB, VERSION, ORIENTATION & UNIT SWITCHERS (WITH CONTEXT-AWARE TOOLBAR)
+  // =========================================================================
+  function switchTab(tab) {
+    state.activeTab = tab === 'worksheet' ? 'worksheet' : 'setup';
+    const isSetup = state.activeTab === 'setup';
+
+    document.getElementById('setupView').classList.toggle('hidden', !isSetup);
+    document.getElementById('worksheetView').classList.toggle('hidden', isSetup);
+
+    // Context-aware top bar visibility
+    document.getElementById('setupToolbarControls').classList.toggle('hidden', !isSetup);
+    document.getElementById('worksheetToolbarControls').classList.toggle('hidden', isSetup);
+
+    const btnSetup = document.getElementById('tabBtnSetup');
+    const btnWs = document.getElementById('tabBtnWorksheet');
+    btnSetup.classList.toggle('active', isSetup);
+    btnSetup.setAttribute('aria-selected', String(isSetup));
+    btnWs.classList.toggle('active', !isSetup);
+    btnWs.setAttribute('aria-selected', String(!isSetup));
+
+    if (!isSetup) {
+      renderAllSafe();
+    }
+  }
+
+  function setVersion(ver) {
+    state.config.version = ver === 'b' ? 'b' : 'a';
+    const isA = state.config.version === 'a';
+
+    const sheet = document.getElementById('worksheet');
+    sheet.classList.toggle('version-a', isA);
+    sheet.classList.toggle('version-b', !isA);
+
+    document.getElementById('btnVerA').classList.toggle('active', isA);
+    document.getElementById('btnVerB').classList.toggle('active', !isA);
+
+    document.getElementById('docVersionLabel').textContent = isA
+      ? 'Version A: Full Robot Layout & Constraints'
+      : 'Version B: Part / Subsystem Design Grid';
+
+    // Show non-printing Version B control bar ONLY in Version B
+    document.getElementById('verBControlBar').classList.toggle('hidden', isA);
+
+    saveAll();
+    renderAllSafe();
+  }
+
+  function setOrientation(mode) {
+    state.config.orientation = mode === 'landscape' ? 'landscape' : 'portrait';
+    const isPort = state.config.orientation === 'portrait';
+
+    const sheet = document.getElementById('worksheet');
+    sheet.classList.toggle('mode-portrait', isPort);
+    sheet.classList.toggle('mode-landscape', !isPort);
+
+    document.getElementById('btnPortrait').classList.toggle('active', isPort);
+    document.getElementById('btnLandscape').classList.toggle('active', !isPort);
+
+    const pageStyle = document.getElementById('dynamic-page-style');
+    pageStyle.textContent = `@page { size: letter ${state.config.orientation}; margin: 0.3in; }`;
+
+    saveAll();
+    renderAllSafe();
+  }
+
+  function setUnits(unitMode, silent = false) {
+    state.config.units = unitMode === 'metric' ? 'metric' : 'imperial';
+    const met = isMetric();
+
+    document.getElementById('btnUnitImp').classList.toggle('active', !met);
+    document.getElementById('btnUnitMet').classList.toggle('active', met);
+    document.getElementById('setupUnitImp').classList.toggle('active', !met);
+    document.getElementById('setupUnitMet').classList.toggle('active', met);
+
+    document.querySelectorAll('.u-len').forEach(el => { el.textContent = met ? 'cm' : 'in'; });
+    document.querySelectorAll('.u-wt').forEach(el => { el.textContent = met ? 'kg' : 'lb'; });
+
+    syncSetupInputsFromConfig();
+    renderLayersTable();
+    renderObstaclesTable();
+    renderGamePiecesManager();
+    renderBOMTable();
+
+    saveAll();
+    renderAllSafe();
+
+    if (!silent) {
+      showToast(met ? 'Switched to Metric (cm / kg)' : 'Switched to Imperial (in / lb)');
+    }
+  }
+
+  // =========================================================================
+  // LOGO MANAGEMENT
+  // =========================================================================
+  function renderLogos() {
+    const html = state.customLogoDataUrl
+      ? `<img src="${state.customLogoDataUrl}" alt="Custom Team Logo">`
+      : DEFAULT_LIGER_SVG;
+    document.getElementById('setupLogoPreview').innerHTML = html;
+    document.getElementById('sheetLogoContainer').innerHTML = html;
+    document.getElementById('btnResetLogo').classList.toggle('hidden', !state.customLogoDataUrl);
+  }
+
+  function handleLogoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      state.customLogoDataUrl = e.target.result;
+      try { localStorage.setItem(STORAGE_LOGO_KEY, state.customLogoDataUrl); } catch (err) {}
+      renderLogos();
+      showToast('Alternate logo uploaded!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetDefaultLogo() {
+    state.customLogoDataUrl = null;
+    try { localStorage.removeItem(STORAGE_LOGO_KEY); } catch (err) {}
+    document.getElementById('logoFileInput').value = '';
+    renderLogos();
+    showToast('Restored default LigerBots logo.');
+  }
+
+  // =========================================================================
+  // SYNC SETUP, STUDENT & VERSION B INPUTS
+  // =========================================================================
+  function syncSetupInputsFromConfig() {
+    const c = state.config;
+    document.getElementById('sTeamName').value = c.teamName;
+    document.getElementById('sTeamNum').value = c.teamNum;
+    document.getElementById('sTeamDesc').value = c.teamDesc;
+
+    document.getElementById('sLength').value = roundClean(toDispLen(c.L), 2);
+    document.getElementById('sWidth').value = roundClean(toDispLen(c.W), 2);
+    document.getElementById('sMaxPerim').value = roundClean(toDispLen(c.maxPerim), 1);
+    document.getElementById('sBumper').value = roundClean(toDispLen(c.bumper), 2);
+    document.getElementById('sExt').value = roundClean(toDispLen(c.ext), 2);
+    document.getElementById('sExtAxis').value = c.extAxis;
+    document.getElementById('sStartH').value = roundClean(toDispLen(c.startH), 1);
+    document.getElementById('sMaxH').value = roundClean(toDispLen(c.maxH), 1);
+    document.getElementById('sClearance').value = roundClean(toDispLen(c.clearance), 2);
+    document.getElementById('sWeightLimit').value = roundClean(toDispWt(c.weightLimit), 1);
+    document.getElementById('sWeightBudget').value = roundClean(toDispWt(c.weightBudget), 1);
+    document.getElementById('sScale').value = isMetric() ? c.scaleMet : c.scaleImp;
+
+    document.getElementById('sGithubRepo').value = c.githubRepo || '';
+    document.getElementById('sGithubPages').value = c.githubPages || '';
+  }
+
+  function syncStudentInputsFromState() {
+    const s = state.student;
+    document.getElementById('inpTeamNum').value = s.teamNum;
+    document.getElementById('inpDate').value = s.date;
+    document.getElementById('inpRev').value = s.rev;
+    document.getElementById('inpStudent').value = s.student;
+    document.getElementById('inpPart').value = s.part;
+    document.getElementById('inpTask').value = s.task;
+    document.getElementById('inpNotes').value = s.notes;
+  }
+
+  function syncVerBControls() {
+    document.getElementById('verBShowPieces').checked = Boolean(state.verB.showPieces);
+    document.getElementById('verBZoomSlider').value = String(state.verB.zoom);
+    document.getElementById('verBLinkViews').checked = Boolean(state.verB.linkViews);
+  }
+
+  // =========================================================================
+  // SETUP TABLES: LAYERS, OBSTACLES, GAME PIECES
+  // =========================================================================
+  function renderLayersTable() {
+    const tbody = document.getElementById('layersTbody');
+    tbody.innerHTML = '';
+    const uLen = isMetric() ? 'cm' : 'in';
+
+    Object.keys(state.config.layers).forEach(key => {
+      const layer = state.config.layers[key];
+      const tr = document.createElement('tr');
+
+      const tdShow = document.createElement('td');
+      tdShow.style.textAlign = 'center';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = Boolean(layer.show);
+      chk.setAttribute('aria-label', 'Show ' + layer.label);
+      chk.addEventListener('change', () => {
+        layer.show = chk.checked;
+        saveAll();
+        renderAllSafe();
+      });
+      tdShow.appendChild(chk);
+
+      const tdLabel = document.createElement('td');
+      tdLabel.style.fontWeight = '600';
+      if (key === 'turret') {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;';
+        const spanLbl = document.createElement('span');
+        spanLbl.textContent = layer.label;
+        const rWrap = document.createElement('span');
+        rWrap.className = 'gp-dim-pair';
+        const rLbl = document.createElement('label');
+        rLbl.textContent = `R (${uLen})`;
+        const rInp = document.createElement('input');
+        rInp.type = 'number';
+        rInp.step = '0.5';
+        rInp.min = '1';
+        rInp.style.width = '54px';
+        rInp.value = roundClean(toDispLen(state.config.turretRadius), 1);
+        rInp.addEventListener('input', () => {
+          const v = parseFloat(rInp.value);
+          if (Number.isFinite(v) && v >= 1) {
+            state.config.turretRadius = fromDispLen(v);
+            saveAll();
+            renderAllSafe();
+          }
+        });
+        rWrap.appendChild(rLbl);
+        rWrap.appendChild(rInp);
+        wrap.appendChild(spanLbl);
+        wrap.appendChild(rWrap);
+        tdLabel.appendChild(wrap);
+      } else {
+        tdLabel.textContent = layer.label;
+      }
+
+      const tdColor = document.createElement('td');
+      tdColor.style.textAlign = 'center';
+      const col = document.createElement('input');
+      col.type = 'color';
+      col.value = layer.color;
+      col.setAttribute('aria-label', layer.label + ' Color');
+      col.addEventListener('input', () => {
+        layer.color = col.value;
+        saveAll();
+        renderAllSafe();
+      });
+      tdColor.appendChild(col);
+
+      const tdStyle = document.createElement('td');
+      if (layer.noStyle) {
+        tdStyle.innerHTML = '<span style="font-size: 11px; color: var(--slate-400);">Solid Triangle Marker</span>';
+      } else {
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label', layer.label + ' Line Style');
+        ['solid', 'dashed', 'dotted'].forEach(optVal => {
+          const opt = document.createElement('option');
+          opt.value = optVal;
+          opt.textContent = optVal.charAt(0).toUpperCase() + optVal.slice(1);
+          if (layer.style === optVal) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', () => {
+          layer.style = sel.value;
+          saveAll();
+          renderAllSafe();
+        });
+        tdStyle.appendChild(sel);
+      }
+
+      tr.appendChild(tdShow);
+      tr.appendChild(tdLabel);
+      tr.appendChild(tdColor);
+      tr.appendChild(tdStyle);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderObstaclesTable() {
+    const tbody = document.getElementById('obstaclesTbody');
+    tbody.innerHTML = '';
+
+    state.config.obstacles.forEach((obs, idx) => {
+      const tr = document.createElement('tr');
+
+      const tdShow = document.createElement('td');
+      tdShow.style.textAlign = 'center';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = Boolean(obs.show);
+      chk.addEventListener('change', () => {
+        obs.show = chk.checked;
+        saveAll();
+        renderAllSafe();
+      });
+      tdShow.appendChild(chk);
+
+      const tdName = document.createElement('td');
+      const inpName = document.createElement('input');
+      inpName.type = 'text';
+      inpName.style.width = '100%';
+      inpName.value = obs.name;
+      inpName.addEventListener('input', () => {
+        obs.name = inpName.value;
+        saveAll();
+        renderAllSafe();
+      });
+      tdName.appendChild(inpName);
+
+      const tdH = document.createElement('td');
+      tdH.style.textAlign = 'center';
+      const inpH = document.createElement('input');
+      inpH.type = 'number';
+      inpH.step = '0.5';
+      inpH.min = '0';
+      inpH.value = roundClean(toDispLen(obs.height), 1);
+      inpH.addEventListener('input', () => {
+        const v = parseFloat(inpH.value);
+        if (Number.isFinite(v) && v >= 0) {
+          obs.height = fromDispLen(v);
+          saveAll();
+          renderAllSafe();
+        }
+      });
+      tdH.appendChild(inpH);
+
+      const tdCol = document.createElement('td');
+      tdCol.style.textAlign = 'center';
+      const col = document.createElement('input');
+      col.type = 'color';
+      col.value = obs.color;
+      col.addEventListener('input', () => {
+        obs.color = col.value;
+        saveAll();
+        renderAllSafe();
+      });
+      tdCol.appendChild(col);
+
+      const tdStyle = document.createElement('td');
+      const sel = document.createElement('select');
+      ['dashed', 'dotted', 'solid'].forEach(optVal => {
+        const opt = document.createElement('option');
+        opt.value = optVal;
+        opt.textContent = optVal.charAt(0).toUpperCase() + optVal.slice(1);
+        if (obs.style === optVal) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => {
+        obs.style = sel.value;
+        saveAll();
+        renderAllSafe();
+      });
+      tdStyle.appendChild(sel);
+
+      const tdDel = document.createElement('td');
+      tdDel.style.textAlign = 'center';
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn-icon-del';
+      btnDel.innerHTML = '&times;';
+      btnDel.title = 'Remove obstacle';
+      btnDel.addEventListener('click', () => {
+        state.config.obstacles.splice(idx, 1);
+        renderObstaclesTable();
+        saveAll();
+        renderAllSafe();
+      });
+      tdDel.appendChild(btnDel);
+
+      tr.appendChild(tdShow);
+      tr.appendChild(tdName);
+      tr.appendChild(tdH);
+      tr.appendChild(tdCol);
+      tr.appendChild(tdStyle);
+      tr.appendChild(tdDel);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderGamePiecesManager() {
+    const container = document.getElementById('gamePiecesList');
+    container.innerHTML = '';
+    const uLen = isMetric() ? 'cm' : 'in';
+
+    if (!state.config.gamePieces.length) {
+      container.innerHTML = '<div style="font-size: 11.5px; color: var(--slate-500); padding: 4px 0;">No game pieces added. Click "+ Add Game Piece" to add scale references.</div>';
+      return;
+    }
+
+    state.config.gamePieces.forEach((gp, idx) => {
+      const card = document.createElement('div');
+      card.className = 'gp-item-card';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'gp-item-top';
+
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = Boolean(gp.show);
+      chk.style.cssText = 'width:15px;height:15px;accent-color:var(--liger-orange);cursor:pointer;';
+      chk.addEventListener('change', () => {
+        gp.show = chk.checked;
+        saveAll();
+        renderAllSafe();
+      });
+
+      const inpName = document.createElement('input');
+      inpName.type = 'text';
+      inpName.value = gp.name;
+      inpName.style.cssText = 'flex:1;min-width:110px;padding:4px 6px;border:1px solid var(--slate-300);border-radius:5px;font-size:12px;font-weight:600;';
+      inpName.addEventListener('input', () => {
+        gp.name = inpName.value;
+        saveAll();
+        renderAllSafe();
+      });
+
+      const selShape = document.createElement('select');
+      selShape.style.cssText = 'padding:4px 6px;border:1px solid var(--slate-300);border-radius:5px;font-size:11.5px;background:#fff;';
+      [
+        ['pipe', 'Pipe / Tube'],
+        ['sphere', 'Sphere / Ball'],
+        ['cube', 'Cube / Box'],
+        ['ring', 'Ring / Torus']
+      ].forEach(([val, txt]) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = txt;
+        if (gp.shape === val) opt.selected = true;
+        selShape.appendChild(opt);
+      });
+      selShape.addEventListener('change', () => {
+        gp.shape = selShape.value;
+        renderGamePiecesManager();
+        saveAll();
+        renderAllSafe();
+      });
+
+      const inpCol = document.createElement('input');
+      inpCol.type = 'color';
+      inpCol.value = gp.color || '#0066B3';
+      inpCol.style.cssText = 'width:30px;height:25px;padding:1px;border:1px solid var(--slate-300);border-radius:4px;cursor:pointer;';
+      inpCol.addEventListener('input', () => {
+        gp.color = inpCol.value;
+        saveAll();
+        renderAllSafe();
+      });
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn-icon-del';
+      btnDel.innerHTML = '&times;';
+      btnDel.title = 'Remove game piece';
+      btnDel.addEventListener('click', () => {
+        state.config.gamePieces.splice(idx, 1);
+        renderGamePiecesManager();
+        saveAll();
+        renderAllSafe();
+      });
+
+      topRow.appendChild(chk);
+      topRow.appendChild(inpName);
+      topRow.appendChild(selShape);
+      topRow.appendChild(inpCol);
+      topRow.appendChild(btnDel);
+
+      const dimsRow = document.createElement('div');
+      dimsRow.className = 'gp-item-dims';
+
+      const addNumField = (labelText, prop, stepVal, minVal, dec) => {
+        const wrap = document.createElement('span');
+        wrap.className = 'gp-dim-pair';
+        const lbl = document.createElement('label');
+        lbl.textContent = `${labelText} (${uLen})`;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = String(stepVal);
+        inp.min = String(minVal);
+        inp.value = roundClean(toDispLen(gp[prop]), dec);
+        inp.addEventListener('input', () => {
+          const v = parseFloat(inp.value);
+          if (Number.isFinite(v) && v >= minVal) {
+            gp[prop] = fromDispLen(v);
+            saveAll();
+            renderAllSafe();
+          }
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        dimsRow.appendChild(wrap);
+      };
+
+      if (gp.shape === 'pipe') {
+        addNumField('Length', 'length', 0.125, 0.25, 3);
+        addNumField('Ext R', 'extR', 0.125, 0.2, 3);
+        addNumField('Int R', 'intR', 0.125, 0, 3);
+
+        const wrapOri = document.createElement('span');
+        wrapOri.className = 'gp-dim-pair';
+        const lblOri = document.createElement('label');
+        lblOri.textContent = 'Orient';
+        const selOri = document.createElement('select');
+        [
+          ['vertical-z', 'Vertical (Z)'],
+          ['horizontal-x', 'Horizontal (X)'],
+          ['horizontal-y', 'Horizontal (Y)']
+        ].forEach(([val, txt]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = txt;
+          if (gp.orient === val) opt.selected = true;
+          selOri.appendChild(opt);
+        });
+        selOri.addEventListener('change', () => {
+          gp.orient = selOri.value;
+          saveAll();
+          renderAllSafe();
+        });
+        wrapOri.appendChild(lblOri);
+        wrapOri.appendChild(selOri);
+        dimsRow.appendChild(wrapOri);
+      } else if (gp.shape === 'sphere') {
+        addNumField('Diameter', 'diam', 0.25, 0.25, 2);
+      } else if (gp.shape === 'cube') {
+        addNumField('W (X)', 'w', 0.25, 0.25, 2);
+        addNumField('D (Y)', 'd', 0.25, 0.25, 2);
+        addNumField('H (Z)', 'h', 0.25, 0.25, 2);
+      } else if (gp.shape === 'ring') {
+        addNumField('OD', 'od', 0.25, 0.25, 2);
+        addNumField('ID', 'idiam', 0.25, 0, 2);
+        addNumField('Thick', 'thick', 0.25, 0.25, 2);
+      }
+
+      card.appendChild(topRow);
+      card.appendChild(dimsRow);
+      container.appendChild(card);
+    });
+  }
+
+  // =========================================================================
+  // INTERACTIVE PARTS MANIFEST (BOM)
+  // =========================================================================
+  function renderBOMTable() {
+    const tbody = document.getElementById('bomTbody');
+    tbody.innerHTML = '';
+
+    state.student.bom.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+
+      const tdDesc = document.createElement('td');
+      const inpDesc = document.createElement('input');
+      inpDesc.type = 'text';
+      inpDesc.value = row.desc || '';
+      inpDesc.addEventListener('input', () => {
+        row.desc = inpDesc.value;
+        saveAll();
+      });
+      tdDesc.appendChild(inpDesc);
+
+      const tdQty = document.createElement('td');
+      const inpQty = document.createElement('input');
+      inpQty.type = 'number';
+      inpQty.min = '0';
+      inpQty.step = '1';
+      inpQty.className = 'mono-num';
+      inpQty.value = row.qty || '';
+      inpQty.addEventListener('input', () => {
+        row.qty = inpQty.value;
+        updateWeightSafe();
+        saveAll();
+      });
+      tdQty.appendChild(inpQty);
+
+      const tdType = document.createElement('td');
+      const selType = document.createElement('select');
+      [['', ''], ['Std', 'Standard'], ['Custom', 'Custom']].forEach(([val, txt]) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = txt;
+        if (row.type === val) opt.selected = true;
+        selType.appendChild(opt);
+      });
+      selType.addEventListener('change', () => {
+        row.type = selType.value;
+        saveAll();
+      });
+      tdType.appendChild(selType);
+
+      const tdMfg = document.createElement('td');
+      const selMfg = document.createElement('select');
+      [
+        ['', ''],
+        ['Mill', 'Mill'],
+        ['CNC', 'CNC'],
+        ['3D Print', '3D Print'],
+        ['Laser', 'Laser'],
+        ['COTS', 'COTS'],
+        ['Hand', 'Hand']
+      ].forEach(([val, txt]) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = txt;
+        if (row.mfg === val) opt.selected = true;
+        selMfg.appendChild(opt);
+      });
+      selMfg.addEventListener('change', () => {
+        row.mfg = selMfg.value;
+        saveAll();
+      });
+      tdMfg.appendChild(selMfg);
+
+      const tdWt = document.createElement('td');
+      const inpWt = document.createElement('input');
+      inpWt.type = 'number';
+      inpWt.min = '0';
+      inpWt.step = '0.05';
+      inpWt.className = 'mono-num';
+      if (row.wtLb !== '' && Number.isFinite(parseFloat(row.wtLb))) {
+        inpWt.value = roundClean(toDispWt(parseFloat(row.wtLb)), 2);
+      }
+      inpWt.addEventListener('input', () => {
+        const v = parseFloat(inpWt.value);
+        if (inpWt.value.trim() === '' || !Number.isFinite(v)) {
+          row.wtLb = '';
+        } else {
+          row.wtLb = String(fromDispWt(v));
+        }
+        updateWeightSafe();
+        saveAll();
+      });
+      tdWt.appendChild(inpWt);
+
+      const tdTot = document.createElement('td');
+      tdTot.className = 'bom-row-total';
+      tdTot.dataset.rowIdx = String(idx);
+      tdTot.innerHTML = '&mdash;';
+
+      const tdDel = document.createElement('td');
+      tdDel.className = 'no-print';
+      tdDel.style.textAlign = 'center';
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn-remove-row';
+      btnDel.innerHTML = '&times;';
+      btnDel.title = 'Remove row';
+      btnDel.addEventListener('click', () => {
+        if (state.student.bom.length <= 1) return;
+        state.student.bom.splice(idx, 1);
+        renderBOMTable();
+        saveAll();
+      });
+      tdDel.appendChild(btnDel);
+
+      tr.appendChild(tdDesc);
+      tr.appendChild(tdQty);
+      tr.appendChild(tdType);
+      tr.appendChild(tdMfg);
+      tr.appendChild(tdWt);
+      tr.appendChild(tdTot);
+      tr.appendChild(tdDel);
+      tbody.appendChild(tr);
+    });
+
+    updateWeightSafe();
+  }
+
+  function updateWeightSafe() {
+    try {
+      const c = state.config;
+      const uWt = isMetric() ? 'kg' : 'lb';
+      let grandTotalLb = 0;
+
+      const totCells = document.querySelectorAll('.bom-row-total');
+      state.student.bom.forEach((row, idx) => {
+        const qtyVal = parseFloat(row.qty);
+        const wtLb = row.wtLb !== '' ? parseFloat(row.wtLb) : NaN;
+        const cell = totCells[idx];
+        if (Number.isFinite(qtyVal) && Number.isFinite(wtLb) && qtyVal > 0) {
+          const rowTotLb = qtyVal * wtLb;
+          grandTotalLb += rowTotLb;
+          if (cell) cell.textContent = toDispWt(rowTotLb).toFixed(2);
+        } else {
+          if (cell) cell.innerHTML = '&mdash;';
+        }
+      });
+
+      const dispGrand = toDispWt(grandTotalLb).toFixed(2);
+      document.getElementById('bomTotalWeight').textContent = `${dispGrand} ${uWt}`;
+
+      const badge = document.getElementById('weightStatusBadge');
+      const activeLimitLb = c.weightBudget > 0 ? c.weightBudget : c.weightLimit;
+
+      document.getElementById('bomBudgetLabel').textContent =
+        `Budget: ${fmtWt(c.weightBudget)} / Robot: ${fmtWt(c.weightLimit)}`;
+      document.getElementById('footerWeightSummary').textContent =
+        `Est. Wt: ${dispGrand} ${uWt} / Budget: ${fmtWt(c.weightBudget)} (Robot: ${fmtWt(c.weightLimit)})`;
+
+      if (grandTotalLb > activeLimitLb + 0.0001) {
+        const overDisp = toDispWt(grandTotalLb - activeLimitLb).toFixed(1);
+        badge.textContent = `OVER (+${overDisp} ${uWt})`;
+        badge.className = 'weight-status weight-over';
+      } else {
+        const leftDisp = toDispWt(activeLimitLb - grandTotalLb).toFixed(1);
+        badge.textContent = `OK (${leftDisp} ${uWt} left)`;
+        badge.className = 'weight-status weight-ok';
+      }
+    } catch (err) {
+      console.error('Weight update error:', err);
+    }
+  }
+
+  // =========================================================================
+  // SHARING URL BUILDER
+  // =========================================================================
+  function buildShareUrl() {
+    try {
+      const json = JSON.stringify(state.config);
+      const encoded = btoa(unescape(encodeURIComponent(json)));
+      const hosted = (state.config.githubPages || '').trim();
+      const base = hosted
+        ? hosted.split('?')[0].split('#')[0]
+        : window.location.href.split('?')[0].split('#')[0];
+      return `${base}?units=${state.config.units}&cfg=${encodeURIComponent(encoded)}`;
+    } catch (err) {
+      return window.location.href;
+    }
+  }
+
+  function copyTeamLink() {
+    const url = buildShareUrl();
+    document.getElementById('shareUrlPreview').value = url;
+
+    const temp = document.createElement('textarea');
+    temp.value = url;
+    temp.style.position = 'fixed';
+    temp.style.left = '-9999px';
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand('copy');
+      showToast('Pre-configured team link copied! Paste & pin in Slack.');
+    } catch (err) {
+      showToast('Select the URL in the GitHub & Team Sharing box to copy.');
+    }
+    document.body.removeChild(temp);
+  }
+
+  // =========================================================================
+  // COLLISION-FREE SVG LABEL ENGINE & ORTHOGRAPHIC RENDERER
+  // =========================================================================
+  function resolveLabelPositions(items, minGap, minY, maxY) {
+    if (!items.length) return [];
+    const sorted = items.map(it => ({ ...it, labelY: it.lineY })).sort((a, b) => a.lineY - b.lineY);
+
+    for (let i = 0; i < sorted.length; i++) {
+      if (i === 0) sorted[i].labelY = Math.max(minY, sorted[i].labelY);
+      else sorted[i].labelY = Math.max(sorted[i].labelY, sorted[i - 1].labelY + minGap);
+    }
+
+    if (sorted[sorted.length - 1].labelY > maxY) {
+      sorted[sorted.length - 1].labelY = maxY;
+      for (let i = sorted.length - 2; i >= 0; i--) {
+        sorted[i].labelY = Math.min(sorted[i].labelY, sorted[i + 1].labelY - minGap);
+      }
+    }
+
+    for (let i = 0; i < sorted.length; i++) {
+      sorted[i].labelY = Math.max(minY, Math.min(maxY, sorted[i].labelY));
+    }
+    return sorted;
+  }
+
+  function svgPillLabel(x, y, text, color, anchor = 'start', fontSize = 6.3) {
+    const padX = 3.2;
+    const approxCharW = fontSize * 0.62;
+    const w = text.length * approxCharW + padX * 2;
+    const h = fontSize + 4.0;
+    let rx = x;
+    if (anchor === 'middle') rx = x - w / 2;
+    else if (anchor === 'end') rx = x - w;
+
+    const ry = y - h / 2;
+    const textX = anchor === 'start' ? rx + padX : (anchor === 'end' ? rx + w - padX : x);
+
+    return `
+      <g>
+        <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5"
+          fill="rgba(255,255,255,0.94)" stroke="${color}" stroke-opacity="0.4" stroke-width="0.6"></rect>
+        <text x="${textX.toFixed(1)}" y="${(y + fontSize * 0.34).toFixed(1)}" text-anchor="${anchor}"
+          font-size="${fontSize}" font-family="JetBrains Mono, monospace" font-weight="700" fill="${color}">${escapeAttr(text)}</text>
+      </g>
+    `;
+  }
+
+  function computeEffectiveScale(c, vbW, vbH, gridPx) {
+    const L = c.layers;
+    const bumperPad = (L.bumper.show && c.bumper > 0) ? c.bumper * 2 : 0;
+    const extX = (L.ext.show && c.ext > 0 && (c.extAxis === 'all' || c.extAxis === 'x')) ? c.ext * 2 : 0;
+    const extY = (L.ext.show && c.ext > 0 && (c.extAxis === 'all' || c.extAxis === 'y')) ? c.ext * 2 : (L.ext.show && c.ext > 0 && c.extAxis === 'front' ? c.ext : 0);
+
+    let maxSpanIn = Math.max(c.W + Math.max(bumperPad, extX), c.L + Math.max(bumperPad, extY));
+    if (L.spin.show) maxSpanIn = Math.max(maxSpanIn, Math.hypot(c.L, c.W));
+    if (L.turret.show) maxSpanIn = Math.max(maxSpanIn, c.turretRadius * 2);
+
+    let maxElevIn = c.startH;
+    if (L.maxH.show) maxElevIn = Math.max(maxElevIn, c.maxH);
+    c.obstacles.forEach(obs => {
+      if (obs.show) maxElevIn = Math.max(maxElevIn, obs.height);
+    });
+
+    const userDispPerSq = isMetric() ? c.scaleMet : c.scaleImp;
+    const userInPerSq = fromDispLen(userDispPerSq);
+
+    const neededInPerSq = Math.max(
+      ((maxSpanIn + 14) / (vbW - 24)) * gridPx,
+      ((maxElevIn + 12) / (vbH - 36)) * gridPx
+    );
+
+    let finalDispPerSq = userDispPerSq;
+    let finalInPerSq = userInPerSq;
+    if (neededInPerSq > userInPerSq * 1.08) {
+      const neededDisp = toDispLen(neededInPerSq);
+      finalDispPerSq = isMetric() ? Math.ceil(neededDisp) : Math.ceil(neededDisp * 2) / 2;
+      finalInPerSq = fromDispLen(finalDispPerSq);
+    }
+
+    const unitTag = isMetric() ? 'cm' : 'in';
+    return {
+      inPerSq: finalInPerSq,
+      dispPerSq: finalDispPerSq,
+      label: `1 sq = ${fmtNum(finalDispPerSq, 1)} ${unitTag}`
+    };
+  }
+
+  function buildGridBase(idPrefix, vbW, vbH, gridPx) {
+    const majorPx = gridPx * 5;
+    const cx = vbW / 2;
+    const cy = vbH / 2;
+    const notchLayer = state.config.layers.notch;
+
+    const notch = notchLayer.show ? `
+      <polygon points="${cx},${vbH - 11} ${cx - 8},${vbH} ${cx + 8},${vbH}" fill="${notchLayer.color}"></polygon>
+      <rect x="${cx - 11}" y="${vbH - 2.5}" width="22" height="2.5" fill="${notchLayer.color}"></rect>
+    ` : '';
+
+    return {
+      defs: `
+        <defs>
+          <pattern id="g-min-${idPrefix}" width="${gridPx}" height="${gridPx}" patternUnits="userSpaceOnUse">
+            <path d="M ${gridPx} 0 L 0 0 0 ${gridPx}" fill="none" stroke="#E2E8F0" stroke-width="0.7"></path>
+          </pattern>
+          <pattern id="g-maj-${idPrefix}" width="${majorPx}" height="${majorPx}" patternUnits="userSpaceOnUse">
+            <rect width="${majorPx}" height="${majorPx}" fill="url(#g-min-${idPrefix})"></rect>
+            <path d="M ${majorPx} 0 L 0 0 0 ${majorPx}" fill="none" stroke="#CBD5E1" stroke-width="0.95"></path>
+          </pattern>
+        </defs>
+        <rect width="${vbW}" height="${vbH}" fill="url(#g-maj-${idPrefix})"></rect>
+        <line x1="${cx}" y1="0" x2="${cx}" y2="${vbH}" stroke="#94A3B8" stroke-width="0.65" stroke-dasharray="5,4"></line>
+      `,
+      notch,
+      cx,
+      cy
+    };
+  }
+
+  // Helper: Generate centered SVG geometry for any game piece at exact true scale (pxPerIn)
+  function buildGamePieceShapeCentered(gp, pxPerIn, viewType, maxClampPx) {
+    const color = gp.color || '#0066B3';
+    const fill = hexToRgba(color, 0.14);
+    const clamp = (val, minV) => (typeof maxClampPx === 'number' ? Math.min(maxClampPx, Math.max(minV, val)) : Math.max(minV, val));
+
+    let svg = '';
+    let wPx = 16;
+    let hPx = 16;
+    let dimText = gp.name;
+
+    if (gp.shape === 'sphere') {
+      const dIn = Math.max(0.5, gp.diam || 10);
+      const rPx = clamp((dIn / 2) * pxPerIn, 4);
+      wPx = rPx * 2;
+      hPx = rPx * 2;
+      svg = `<circle cx="0" cy="0" r="${rPx.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></circle>`;
+      dimText = `${gp.name} Ø${fmtLen(dIn)}`;
+    } else if (gp.shape === 'cube') {
+      const wIn = Math.max(0.5, gp.w || 10);
+      const dIn = Math.max(0.5, gp.d || 10);
+      const hIn = Math.max(0.5, gp.h || 10);
+      const dispWIn = viewType === 'side' ? dIn : wIn;
+      const dispHIn = viewType === 'top' ? dIn : hIn;
+      wPx = clamp(dispWIn * pxPerIn, 6);
+      hPx = clamp(dispHIn * pxPerIn, 6);
+      svg = `<rect x="${(-wPx / 2).toFixed(1)}" y="${(-hPx / 2).toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></rect>`;
+      dimText = `${gp.name} ${fmtLen(dispWIn)}×${fmtLen(dispHIn)}`;
+    } else if (gp.shape === 'ring') {
+      const odIn = Math.max(0.5, gp.od || 14);
+      const idIn = Math.min(odIn * 0.92, Math.max(0, gp.idiam || 10));
+      const tIn = Math.max(0.25, gp.thick || 2);
+      if (viewType === 'top') {
+        const rOut = clamp((odIn / 2) * pxPerIn, 5);
+        const rIn = rOut * (idIn / odIn);
+        wPx = rOut * 2;
+        hPx = rOut * 2;
+        svg = `
+          <circle cx="0" cy="0" r="${rOut.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></circle>
+          ${rIn > 1 ? `<circle cx="0" cy="0" r="${rIn.toFixed(1)}" fill="#FFFFFF" stroke="${color}" stroke-width="1" stroke-dasharray="2.5,2"></circle>` : ''}
+        `;
+      } else {
+        wPx = clamp(odIn * pxPerIn, 8);
+        hPx = clamp(tIn * pxPerIn, 4);
+        const halfInner = (wPx / 2) * (idIn / odIn);
+        svg = `
+          <rect x="${(-wPx / 2).toFixed(1)}" y="${(-hPx / 2).toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></rect>
+          ${halfInner > 1 ? `
+            <line x1="${(-halfInner).toFixed(1)}" y1="${(-hPx / 2).toFixed(1)}" x2="${(-halfInner).toFixed(1)}" y2="${(hPx / 2).toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+            <line x1="${halfInner.toFixed(1)}" y1="${(-hPx / 2).toFixed(1)}" x2="${halfInner.toFixed(1)}" y2="${(hPx / 2).toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+          ` : ''}
+        `;
+      }
+      dimText = `${gp.name} Ø${fmtLen(odIn)}/${fmtLen(idIn)}`;
+    } else if (gp.shape === 'pipe') {
+      const lenIn = Math.max(0.5, gp.length || 11.875);
+      const extRIn = Math.max(0.25, gp.extR || 2.25);
+      const intRIn = Math.min(extRIn * 0.94, Math.max(0, gp.intR || 2.0));
+      const orient = gp.orient || 'horizontal-x';
+
+      const isEndOn = (orient === 'vertical-z' && viewType === 'top') ||
+                      (orient === 'horizontal-x' && viewType === 'side') ||
+                      (orient === 'horizontal-y' && viewType === 'front');
+
+      if (isEndOn) {
+        const rOut = clamp(extRIn * pxPerIn, 5);
+        const rIn = rOut * (intRIn / extRIn);
+        wPx = rOut * 2;
+        hPx = rOut * 2;
+        svg = `
+          <circle cx="0" cy="0" r="${rOut.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></circle>
+          ${rIn > 1 ? `<circle cx="0" cy="0" r="${rIn.toFixed(1)}" fill="#FFFFFF" stroke="${color}" stroke-width="1" stroke-dasharray="2.5,2"></circle>` : ''}
+        `;
+      } else {
+        const isVerticalRect = (orient === 'vertical-z') || (orient === 'horizontal-y' && viewType === 'top');
+        const extDiamPx = clamp((extRIn * 2) * pxPerIn, 6);
+        const lenPx = clamp(lenIn * pxPerIn, 10);
+        const innerRatio = intRIn / extRIn;
+
+        if (isVerticalRect) {
+          wPx = extDiamPx;
+          hPx = lenPx;
+          const halfInner = (wPx / 2) * innerRatio;
+          svg = `
+            <rect x="${(-wPx / 2).toFixed(1)}" y="${(-hPx / 2).toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></rect>
+            ${halfInner > 1 ? `
+              <line x1="${(-halfInner).toFixed(1)}" y1="${(-hPx / 2).toFixed(1)}" x2="${(-halfInner).toFixed(1)}" y2="${(hPx / 2).toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+              <line x1="${halfInner.toFixed(1)}" y1="${(-hPx / 2).toFixed(1)}" x2="${halfInner.toFixed(1)}" y2="${(hPx / 2).toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+            ` : ''}
+          `;
+        } else {
+          wPx = lenPx;
+          hPx = extDiamPx;
+          const halfInner = (hPx / 2) * innerRatio;
+          svg = `
+            <rect x="${(-wPx / 2).toFixed(1)}" y="${(-hPx / 2).toFixed(1)}" width="${wPx.toFixed(1)}" height="${hPx.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="1.3"></rect>
+            ${halfInner > 1 ? `
+              <line x1="${(-wPx / 2).toFixed(1)}" y1="${(-halfInner).toFixed(1)}" x2="${(wPx / 2).toFixed(1)}" y2="${(-halfInner).toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+              <line x1="${(-wPx / 2).toFixed(1)}" y1="${halfInner.toFixed(1)}" x2="${(wPx / 2).toFixed(1)}" y2="${halfInner.toFixed(1)}" stroke="${color}" stroke-width="0.9" stroke-dasharray="2.5,2"></line>
+            ` : ''}
+          `;
+        }
+      }
+      dimText = `${gp.name} L${fmtLen(lenIn)}`;
+    }
+
+    return { svg, wPx, hPx, dimText, color };
+  }
+
+  // Version A: Corner-stacked non-interfering reference pieces
+  function renderGamePiecesCorner(vbW, vbH, pxPerIn, viewType) {
+    const visible = (state.config.gamePieces || []).filter(gp => gp.show);
+    if (!visible.length) return '';
+
+    let html = '';
+    let cursorY = 10;
+    const rightEdge = vbW - 6;
+
+    visible.forEach(gp => {
+      const built = buildGamePieceShapeCentered(gp, pxPerIn, viewType, 44);
+      const cx = rightEdge - built.wPx / 2;
+      const cy = cursorY + built.hPx / 2;
+      const labelY = cursorY + built.hPx + 7;
+      html += `
+        <g>
+          <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">${built.svg}</g>
+          ${svgPillLabel(rightEdge, labelY, built.dimText, built.color, 'end', 5.6)}
+        </g>
+      `;
+      cursorY = labelY + 9;
+    });
+
+    return html;
+  }
+
+  // Version B: True-scale, draggable game pieces (3D-linked or independent)
+  function getVerBPosition(gpId, idx) {
+    if (!state.verB.positions[gpId]) {
+      const offset = idx * 4;
+      state.verB.positions[gpId] = {
+        x: offset,
+        y: 0,
+        z: 0,
+        ind: {
+          top: { u: offset, v: 0 },
+          front: { u: offset, v: 0 },
+          side: { u: offset, v: 0 }
+        }
+      };
+    }
+    const pos = state.verB.positions[gpId];
+    if (!pos.ind) {
+      pos.ind = {
+        top: { u: pos.x || 0, v: -(pos.y || 0) },
+        front: { u: pos.x || 0, v: -(pos.z || 0) },
+        side: { u: pos.y || 0, v: -(pos.z || 0) }
+      };
+    }
+    return pos;
+  }
+
+  function renderVerBDraggablePieces(vbW, vbH, pxPerIn, viewType) {
+    if (!state.verB.showPieces) return '';
+    const visible = (state.config.gamePieces || []).filter(gp => gp.show);
+    if (!visible.length) return '';
+
+    const cx = vbW / 2;
+    const cy = vbH / 2;
+    let html = '';
+
+    visible.forEach((gp, idx) => {
+      const built = buildGamePieceShapeCentered(gp, pxPerIn, viewType, null);
+      const pos = getVerBPosition(gp.id, idx);
+
+      let uIn = 0, vIn = 0;
+      if (state.verB.linkViews) {
+        if (viewType === 'top') { uIn = pos.x; vIn = -pos.y; }
+        else if (viewType === 'front') { uIn = pos.x; vIn = -pos.z; }
+        else { uIn = pos.y; vIn = -pos.z; }
+      } else {
+        const indView = pos.ind[viewType] || { u: 0, v: 0 };
+        uIn = indView.u;
+        vIn = indView.v;
+      }
+
+      const tx = cx + uIn * pxPerIn;
+      const ty = cy + vIn * pxPerIn;
+      const haloPad = 4;
+
+      html += `
+        <g class="gp-draggable" data-gp-id="${escapeAttr(gp.id)}" data-view-type="${viewType}" transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)})">
+          <rect class="gp-drag-halo" x="${(-built.wPx / 2 - haloPad).toFixed(1)}" y="${(-built.hPx / 2 - haloPad).toFixed(1)}"
+            width="${(built.wPx + haloPad * 2).toFixed(1)}" height="${(built.hPx + haloPad * 2).toFixed(1)}" rx="3"></rect>
+          ${built.svg}
+          ${svgPillLabel(0, built.hPx / 2 + 8, built.dimText, built.color, 'middle', 5.8)}
+        </g>
+      `;
+    });
+
+    return html;
+  }
+
+  function renderTopView(svg, vbW, vbH, gridPx, pxPerIn, c, ver, idPrefix) {
+    svg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+    const base = buildGridBase(idPrefix, vbW, vbH, gridPx);
+    let html = base.defs;
+    const L = c.layers;
+
+    html += `<line x1="0" y1="${base.cy}" x2="${vbW}" y2="${base.cy}" stroke="#94A3B8" stroke-width="0.65" stroke-dasharray="5,4"></line>`;
+
+    if (ver === 'a') {
+      const fw = c.W * pxPerIn;
+      const fl = c.L * pxPerIn;
+      const fx = base.cx - fw / 2;
+      const fy = base.cy - fl / 2;
+
+      if (L.bumper.show && c.bumper > 0) {
+        const bPad = c.bumper * pxPerIn;
+        html += `<rect x="${fx - bPad}" y="${fy - bPad}" width="${fw + bPad * 2}" height="${fl + bPad * 2}" rx="${Math.min(bPad, 4)}"
+          fill="${hexToRgba(L.bumper.color, 0.12)}" stroke="${L.bumper.color}" stroke-width="1.2" ${strokeDashAttr(L.bumper.style)}></rect>`;
+      }
+
+      if (L.ext.show && c.ext > 0) {
+        const ePx = c.ext * pxPerIn;
+        const dash = strokeDashAttr(L.ext.style);
+        if (c.extAxis === 'all') {
+          const ex = fx - ePx;
+          const ey = fy - ePx;
+          const ew = fw + ePx * 2;
+          const eh = fl + ePx * 2;
+          html += `<rect x="${ex}" y="${ey}" width="${ew}" height="${eh}" rx="${ePx}" ry="${ePx}" fill="none" stroke="${L.ext.color}" stroke-width="1.6" ${dash}></rect>`;
+          html += svgPillLabel(6, Math.max(11, ey + 6), `+${fmtLen(c.ext)} EXT (R=${fmtLen(c.ext)})`, L.ext.color, 'start', 6.2);
+        } else if (c.extAxis === 'y') {
+          const ey = fy - ePx;
+          html += `<rect x="${fx}" y="${ey}" width="${fw}" height="${fl + ePx * 2}" fill="none" stroke="${L.ext.color}" stroke-width="1.6" ${dash}></rect>`;
+          html += svgPillLabel(6, Math.max(11, ey + 6), `+${fmtLen(c.ext)} EXT (Y)`, L.ext.color, 'start', 6.2);
+        } else if (c.extAxis === 'x') {
+          const ex = fx - ePx;
+          html += `<rect x="${ex}" y="${fy}" width="${fw + ePx * 2}" height="${fl}" fill="none" stroke="${L.ext.color}" stroke-width="1.6" ${dash}></rect>`;
+          html += svgPillLabel(6, Math.max(11, fy - 4), `+${fmtLen(c.ext)} EXT (X)`, L.ext.color, 'start', 6.2);
+        } else if (c.extAxis === 'front') {
+          const r = Math.min(ePx, fw / 2);
+          const topY = fy - ePx;
+          const botY = fy + fl;
+          const rightX = fx + fw;
+          const pathD = `M ${fx},${botY} L ${fx},${topY + r} A ${r},${r} 0 0 1 ${fx + r},${topY} L ${rightX - r},${topY} A ${r},${r} 0 0 1 ${rightX},${topY + r} L ${rightX},${botY} Z`;
+          html += `<path d="${pathD}" fill="none" stroke="${L.ext.color}" stroke-width="1.6" ${dash}></path>`;
+          html += svgPillLabel(6, Math.max(11, topY + 6), `+${fmtLen(c.ext)} FRONT EXT`, L.ext.color, 'start', 6.2);
+        }
+      }
+
+      if (L.spin.show) {
+        const spinRIn = 0.5 * Math.hypot(c.L, c.W);
+        const spinRPx = spinRIn * pxPerIn;
+        html += `<circle cx="${base.cx}" cy="${base.cy}" r="${spinRPx}" fill="none" stroke="${L.spin.color}" stroke-width="1.4" ${strokeDashAttr(L.spin.style)}></circle>`;
+        const ax = base.cx - spinRPx * 0.707;
+        const ay = base.cy + spinRPx * 0.707;
+        const ly = Math.min(vbH - 20, ay + 6);
+        html += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="54" y2="${ly.toFixed(1)}" stroke="${L.spin.color}" stroke-width="0.9"></line>`;
+        html += svgPillLabel(6, ly, `SPIN Ø${fmtLen(spinRIn * 2)}`, L.spin.color, 'start', 6.0);
+      }
+
+      if (L.turret.show && c.turretRadius > 0) {
+        const turRPx = c.turretRadius * pxPerIn;
+        html += `<circle cx="${base.cx}" cy="${base.cy}" r="${turRPx}" fill="none" stroke="${L.turret.color}" stroke-width="1.4" ${strokeDashAttr(L.turret.style)}></circle>`;
+        const ax = base.cx + turRPx * 0.707;
+        const ay = base.cy + turRPx * 0.707;
+        const ly = Math.min(vbH - 20, ay + 6);
+        html += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(vbW - 54).toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${L.turret.color}" stroke-width="0.9"></line>`;
+        html += svgPillLabel(vbW - 6, ly, `TURRET R=${fmtLen(c.turretRadius)}`, L.turret.color, 'end', 6.0);
+      }
+
+      if (L.frame.show) {
+        html += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fl}" fill="none" stroke="${L.frame.color}" stroke-width="2" ${strokeDashAttr(L.frame.style)}></rect>`;
+        html += svgPillLabel(base.cx, base.cy, `${fmtLen(c.W)}×${fmtLen(c.L)} FRAME`, L.frame.color, 'middle', 6.2);
+      }
+
+      html += svgPillLabel(base.cx, 9, 'FRONT (+Y) ↑', '#334155', 'middle', 6.0);
+      html += renderGamePiecesCorner(vbW, vbH, pxPerIn, 'top');
+    } else {
+      html += renderVerBDraggablePieces(vbW, vbH, pxPerIn, 'top');
+    }
+
+    html += base.notch;
+    svg.innerHTML = html;
+  }
+
+  function renderElevationView(svg, vbW, vbH, gridPx, pxPerIn, c, viewType, ver, idPrefix) {
+    svg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+    const base = buildGridBase(idPrefix, vbW, vbH, gridPx);
+    let html = base.defs;
+    const L = c.layers;
+
+    if (ver === 'a') {
+      const floorY = vbH - 20;
+      const floorText = isMetric() ? 'FLOOR (0 cm)' : 'FLOOR (0")';
+
+      html += `<line x1="0" y1="${floorY}" x2="${vbW}" y2="${floorY}" stroke="#231F20" stroke-width="1.5"></line>`;
+      html += svgPillLabel(5, floorY - 7, floorText, '#334155', 'start', 6.0);
+
+      if (viewType === 'side') {
+        html += svgPillLabel(vbW - 5, floorY - 7, 'FRONT (+Y) →', '#334155', 'end', 6.0);
+      }
+
+      const spanIn = viewType === 'front' ? c.W : c.L;
+      const fw = spanIn * pxPerIn;
+      const fx = base.cx - fw / 2;
+
+      const clearPx = c.clearance * pxPerIn;
+      const startHPx = c.startH * pxPerIn;
+      const maxHPx = c.maxH * pxPerIn;
+
+      const clearY = floorY - clearPx;
+      const startY = floorY - startHPx;
+      const maxY = floorY - maxHPx;
+      const frameH = Math.max(4, startHPx - clearPx);
+
+      const leftLabels = [];
+      const rightLabels = [];
+
+      if (L.ext.show && c.ext > 0) {
+        const ePx = c.ext * pxPerIn;
+        let eLeft = 0, eRight = 0;
+        if (viewType === 'front') {
+          if (c.extAxis === 'all' || c.extAxis === 'x') { eLeft = ePx; eRight = ePx; }
+        } else {
+          if (c.extAxis === 'all' || c.extAxis === 'y') { eLeft = ePx; eRight = ePx; }
+          else if (c.extAxis === 'front') { eRight = ePx; }
+        }
+        if (eLeft > 0 || eRight > 0) {
+          const extTopY = Math.max(8, L.maxH.show ? Math.min(startY, maxY) : startY);
+          html += `<rect x="${fx - eLeft}" y="${extTopY}" width="${fw + eLeft + eRight}" height="${floorY - extTopY}"
+            fill="none" stroke="${L.ext.color}" stroke-width="1.5" ${strokeDashAttr(L.ext.style)}></rect>`;
+        }
+      }
+
+      if (L.bumper.show && c.bumper > 0) {
+        const bPad = c.bumper * pxPerIn;
+        const bTop = floorY - 6 * pxPerIn;
+        const bH = 5 * pxPerIn;
+        html += `<rect x="${fx - bPad}" y="${bTop}" width="${fw + bPad * 2}" height="${bH}" rx="2"
+          fill="${hexToRgba(L.bumper.color, 0.16)}" stroke="${L.bumper.color}" stroke-width="1.1" ${strokeDashAttr(L.bumper.style)}></rect>`;
+      }
+
+      if (L.clearance.show && c.clearance > 0) {
+        html += `<line x1="0" y1="${clearY}" x2="${vbW}" y2="${clearY}" stroke="${L.clearance.color}" stroke-width="1.2" ${strokeDashAttr(L.clearance.style)}></line>`;
+        rightLabels.push({ lineY: clearY, text: `CLEAR: ${fmtLen(c.clearance)}`, color: L.clearance.color });
+      }
+
+      if (L.startH.show) {
+        const y = Math.max(8, startY);
+        html += `<line x1="0" y1="${y}" x2="${vbW}" y2="${y}" stroke="${L.startH.color}" stroke-width="1.7" ${strokeDashAttr(L.startH.style)}></line>`;
+        rightLabels.push({ lineY: y, text: `START H: ${fmtLen(c.startH)}`, color: L.startH.color });
+      }
+
+      if (L.maxH.show && c.maxH > c.startH) {
+        const y = Math.max(8, maxY);
+        html += `<line x1="0" y1="${y}" x2="${vbW}" y2="${y}" stroke="${L.maxH.color}" stroke-width="1.7" ${strokeDashAttr(L.maxH.style)}></line>`;
+        leftLabels.push({ lineY: y, text: `MAX EXP: ${fmtLen(c.maxH)}`, color: L.maxH.color });
+      }
+
+      let obsToggle = 0;
+      c.obstacles.forEach(obs => {
+        if (!obs.show) return;
+        const oy = Math.max(8, floorY - obs.height * pxPerIn);
+        html += `<line x1="0" y1="${oy}" x2="${vbW}" y2="${oy}" stroke="${obs.color}" stroke-width="1.5" ${strokeDashAttr(obs.style)}></line>`;
+        const item = { lineY: oy, text: `${obs.name}: ${fmtLen(obs.height)}`, color: obs.color };
+        if (obsToggle % 2 === 0) leftLabels.push(item);
+        else rightLabels.push(item);
+        obsToggle++;
+      });
+
+      if (L.frame.show) {
+        html += `<rect x="${fx}" y="${startY}" width="${fw}" height="${frameH}" fill="none" stroke="${L.frame.color}" stroke-width="2" ${strokeDashAttr(L.frame.style)}></rect>`;
+        html += svgPillLabel(base.cx, startY + frameH / 2, `${fmtLen(spanIn)} FRAME`, L.frame.color, 'middle', 6.2);
+      }
+
+      const minLabelY = 10;
+      const maxLabelY = floorY - 20;
+      const resolvedLeft = resolveLabelPositions(leftLabels, 14, minLabelY, maxLabelY);
+      const resolvedRight = resolveLabelPositions(rightLabels, 14, minLabelY, maxLabelY);
+
+      resolvedLeft.forEach(it => {
+        if (Math.abs(it.labelY - it.lineY) > 2) {
+          html += `<polyline points="1,${it.lineY.toFixed(1)} 5,${it.labelY.toFixed(1)}" fill="none" stroke="${it.color}" stroke-width="0.9"></polyline>`;
+        }
+        html += svgPillLabel(5, it.labelY, it.text, it.color, 'start', 6.0);
+      });
+
+      resolvedRight.forEach(it => {
+        if (Math.abs(it.labelY - it.lineY) > 2) {
+          html += `<polyline points="${vbW - 1},${it.lineY.toFixed(1)} ${vbW - 5},${it.labelY.toFixed(1)}" fill="none" stroke="${it.color}" stroke-width="0.9"></polyline>`;
+        }
+        html += svgPillLabel(vbW - 5, it.labelY, it.text, it.color, 'end', 6.0);
+      });
+
+      html += renderGamePiecesCorner(vbW, vbH, pxPerIn, viewType);
+    } else {
+      html += `<line x1="0" y1="${base.cy}" x2="${vbW}" y2="${base.cy}" stroke="#94A3B8" stroke-width="0.65" stroke-dasharray="5,4"></line>`;
+      html += renderVerBDraggablePieces(vbW, vbH, pxPerIn, viewType);
+    }
+
+    html += base.notch;
+    svg.innerHTML = html;
+  }
+
+  function buildDynamicLegend(c, scaleInfo, verBScaleLabel) {
+    const container = document.getElementById('dynamicLegendItems');
+    const scaleEl = document.getElementById('legendScaleReadout');
+
+    if (c.version === 'b') {
+      const notchColor = c.layers.notch.color || '#0066B3';
+      const items = [];
+      if (c.layers.notch.show) {
+        items.push(`<span class="legend-item"><span class="swatch-notch" style="background:${notchColor};"></span>Alignment Notch (Bottom Center)</span>`);
+      }
+      if (state.verB.showPieces) {
+        const vis = (c.gamePieces || []).filter(g => g.show);
+        vis.forEach(gp => {
+          items.push(`<span class="legend-item"><span class="swatch-fill" style="background:${hexToRgba(gp.color, 0.2)}; border: 1px solid ${gp.color};"></span>${escapeAttr(gp.name)}</span>`);
+        });
+      }
+      container.innerHTML = items.length ? items.join('') : '<span class="legend-item">Open Orthographic Part Grid</span>';
+      scaleEl.textContent = `Scale: ${verBScaleLabel}`;
+      return;
+    }
+
+    const L = c.layers;
+    const items = [];
+    const pushLine = (label, color, style) => {
+      const bs = style === 'solid' ? 'solid' : (style === 'dotted' ? 'dotted' : 'dashed');
+      items.push(`<span class="legend-item"><span class="swatch-line" style="border-top: 2px ${bs} ${color};"></span>${escapeAttr(label)}</span>`);
+    };
+
+    if (L.frame.show) pushLine('Frame', L.frame.color, L.frame.style);
+    if (L.bumper.show && c.bumper > 0) {
+      const bs = L.bumper.style === 'solid' ? 'solid' : (L.bumper.style === 'dotted' ? 'dotted' : 'dashed');
+      items.push(`<span class="legend-item"><span class="swatch-fill" style="background:${hexToRgba(L.bumper.color, 0.2)}; border: 1px ${bs} ${L.bumper.color};"></span>Bumpers</span>`);
+    }
+    if (L.ext.show && c.ext > 0) pushLine('Ext.', L.ext.color, L.ext.style);
+    if (L.startH.show) pushLine('Start H', L.startH.color, L.startH.style);
+    if (L.maxH.show && c.maxH > c.startH) pushLine('Max H', L.maxH.color, L.maxH.style);
+    if (L.clearance.show && c.clearance > 0) pushLine('Clear.', L.clearance.color, L.clearance.style);
+    if (L.spin.show) pushLine('Spin Ø', L.spin.color, L.spin.style);
+    if (L.turret.show) pushLine(`Turret R=${fmtLen(c.turretRadius)}`, L.turret.color, L.turret.style);
+
+    c.obstacles.forEach(obs => {
+      if (obs.show) pushLine(`${obs.name} (${fmtLen(obs.height)})`, obs.color, obs.style);
+    });
+
+    if (L.notch.show) {
+      items.push(`<span class="legend-item"><span class="swatch-notch" style="background:${L.notch.color};"></span>Notch</span>`);
+    }
+
+    container.innerHTML = items.join('');
+    scaleEl.textContent = `Scale: ${scaleInfo.label}`;
+  }
+
+  function formatAxisLabel(axis) {
+    if (axis === 'all') return 'All Sides';
+    if (axis === 'y') return 'Front & Back';
+    if (axis === 'x') return 'Left & Right';
+    return 'Front Only';
+  }
+
+  // Track current Version B pxPerIn for pointer dragging
+  let currentVerBPxPerIn = 5;
+
+  function renderAllSafe() {
+    try {
+      const c = state.config;
+
+      document.getElementById('toolbarTeamBadge').textContent = `FRC ${c.teamNum}`;
+      document.getElementById('sheetTeamName').textContent = c.teamName.toUpperCase();
+      document.getElementById('sheetTeamDesc').textContent = c.teamDesc;
+      document.getElementById('footerTeamText').innerHTML =
+        `<strong>${escapeAttr(c.teamName.toUpperCase())}</strong> &bull; FRC Team ${escapeAttr(c.teamNum)}`;
+
+      const perimIn = 2 * (c.L + c.W);
+      const perimOver = perimIn > c.maxPerim + 0.001;
+      const perimBadge = document.getElementById('setupPerimBadge');
+      perimBadge.textContent = `2(L+W) = ${fmtLen(perimIn)} ${perimOver ? 'EXCEEDS!' : '✓'}`;
+      perimBadge.classList.toggle('exceeded', perimOver);
+
+      document.getElementById('shareUrlPreview').value = buildShareUrl();
+
+      const baseGridPx = 10;
+      const vbW = c.orientation === 'portrait' ? 360 : 324;
+      const vbH = c.orientation === 'portrait' ? 220 : 240;
+      const scaleInfo = computeEffectiveScale(c, vbW, vbH, baseGridPx);
+
+      const perimTxt = perimOver
+        ? `<span class="summary-over">${fmtLen(perimIn)}/${fmtLen(c.maxPerim)}</span>`
+        : `${fmtLen(perimIn)}/${fmtLen(c.maxPerim)}`;
+      const bumperTxt = c.layers.bumper.show && c.bumper > 0 ? ` | BUMPERS: ${fmtLen(c.bumper)}` : '';
+      const unitLabel = isMetric() ? 'Metric (cm/kg)' : 'Imperial (in/lb)';
+
+      const verASummaryHTML = `
+        <span><strong>[${unitLabel.toUpperCase()}]</strong> <strong>FRAME:</strong> ${fmtLen(c.W)}&times;${fmtLen(c.L)} (Perim ${perimTxt}) | <strong>EXT:</strong> +${fmtLen(c.ext)} ${formatAxisLabel(c.extAxis)} | <strong>H:</strong> ${fmtLen(c.startH)} / ${fmtLen(c.maxH)} | <strong>CLR:</strong> ${fmtLen(c.clearance)}${bumperTxt} | <strong>WT:</strong> ${fmtWt(c.weightBudget)}/${fmtWt(c.weightLimit)}</span>
+      `;
+
+      // Version B effective zoom & scale
+      const zoom = state.verB.zoom || 1.0;
+      const baseDispPerSq = isMetric() ? c.scaleMet : c.scaleImp;
+      const effDispPerSq = baseDispPerSq / zoom;
+      const unitTag = isMetric() ? 'cm' : 'in';
+      const verBScaleLabel = `1 sq = ${fmtNum(effDispPerSq, 2)} ${unitTag}`;
+      const verBPxPerIn = (baseGridPx * zoom) / fromDispLen(baseDispPerSq);
+      currentVerBPxPerIn = verBPxPerIn;
+
+      document.getElementById('verBZoomReadout').textContent = `${zoom.toFixed(2).replace(/\.00$/, '.0')}× (${verBScaleLabel})`;
+
+      const visPieces = (c.gamePieces || []).filter(g => g.show);
+      const refPiecesTxt = state.verB.showPieces && visPieces.length
+        ? visPieces.map(g => g.name).join(', ')
+        : 'None';
+      const verBSummaryHTML = `
+        <span><strong>PART GRID SCALE:</strong> ${verBScaleLabel} (${zoom.toFixed(2).replace(/\.00$/, '.0')}&times; Zoom) | <strong>UNITS:</strong> ${unitLabel} | <strong>REFERENCE PIECES:</strong> ${escapeAttr(refPiecesTxt)}</span>
+      `;
+
+      document.getElementById('setupSummaryPreview').innerHTML = verASummaryHTML;
+      document.getElementById('previewScaleTag').textContent = scaleInfo.label;
+      document.getElementById('sheetConstraintsSummary').innerHTML = c.version === 'a' ? verASummaryHTML : verBSummaryHTML;
+
+      buildDynamicLegend(c, scaleInfo, verBScaleLabel);
+
+      // Render Setup Live Preview (Always Version A)
+      const prevScale = computeEffectiveScale(c, 360, 220, baseGridPx);
+      const prevPxPerIn = baseGridPx / prevScale.inPerSq;
+      renderTopView(document.getElementById('prevSvgTop'), 360, 220, baseGridPx, prevPxPerIn, c, 'a', 'prev-top');
+      renderElevationView(document.getElementById('prevSvgFront'), 360, 220, baseGridPx, prevPxPerIn, c, 'front', 'a', 'prev-front');
+      renderElevationView(document.getElementById('prevSvgSide'), 360, 220, baseGridPx, prevPxPerIn, c, 'side', 'a', 'prev-side');
+
+      // Render Design Worksheet Views
+      const wsGridPx = c.version === 'a' ? baseGridPx : baseGridPx * zoom;
+      const wsPxPerIn = c.version === 'a' ? (baseGridPx / scaleInfo.inPerSq) : verBPxPerIn;
+      renderTopView(document.getElementById('svgTop'), vbW, vbH, wsGridPx, wsPxPerIn, c, c.version, 'ws-top');
+      renderElevationView(document.getElementById('svgFront'), vbW, vbH, wsGridPx, wsPxPerIn, c, 'front', c.version, 'ws-front');
+      renderElevationView(document.getElementById('svgSide'), vbW, vbH, wsGridPx, wsPxPerIn, c, 'side', c.version, 'ws-side');
+
+      updateWeightSafe();
+    } catch (err) {
+      console.error('Render error:', err);
+    }
+  }
+
+  // =========================================================================
+  // VERSION B POINTER EVENTS DRAG-AND-DROP (MOUSE, TRACKPAD, TOUCH)
+  // =========================================================================
+  let activeDrag = null;
+
+  function clientToSvgPoint(svg, clientX, clientY) {
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    return ctm ? pt.matrixTransform(ctm.inverse()) : { x: clientX, y: clientY };
+  }
+
+  function attachSvgDragHandlers(svgEl, viewType) {
+    svgEl.addEventListener('pointerdown', (e) => {
+      if (state.config.version !== 'b') return;
+      const target = e.target.closest('.gp-draggable');
+      if (!target) return;
+
+      e.preventDefault();
+      const gpId = target.getAttribute('data-gp-id');
+      const startPt = clientToSvgPoint(svgEl, e.clientX, e.clientY);
+      const pos = getVerBPosition(gpId, 0);
+
+      activeDrag = {
+        svg: svgEl,
+        target,
+        pointerId: e.pointerId,
+        gpId,
+        viewType,
+        startSvgX: startPt.x,
+        startSvgY: startPt.y,
+        startPos: deepClone(pos)
+      };
+
+      target.classList.add('is-dragging');
+      try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    svgEl.addEventListener('pointermove', (e) => {
+      if (!activeDrag || activeDrag.svg !== svgEl || activeDrag.pointerId !== e.pointerId) return;
+      e.preventDefault();
+
+      const curPt = clientToSvgPoint(svgEl, e.clientX, e.clientY);
+      const dxIn = (curPt.x - activeDrag.startSvgX) / currentVerBPxPerIn;
+      const dyIn = (curPt.y - activeDrag.startSvgY) / currentVerBPxPerIn;
+
+      const pos = getVerBPosition(activeDrag.gpId, 0);
+      const sp = activeDrag.startPos;
+
+      if (state.verB.linkViews) {
+        if (activeDrag.viewType === 'top') {
+          pos.x = sp.x + dxIn;
+          pos.y = sp.y - dyIn;
+        } else if (activeDrag.viewType === 'front') {
+          pos.x = sp.x + dxIn;
+          pos.z = sp.z - dyIn;
+        } else {
+          pos.y = sp.y + dxIn;
+          pos.z = sp.z - dyIn;
+        }
+        // Keep independent cache in sync
+        pos.ind.top = { u: pos.x, v: -pos.y };
+        pos.ind.front = { u: pos.x, v: -pos.z };
+        pos.ind.side = { u: pos.y, v: -pos.z };
+      } else {
+        const spInd = sp.ind[activeDrag.viewType] || { u: 0, v: 0 };
+        pos.ind[activeDrag.viewType] = {
+          u: spInd.u + dxIn,
+          v: spInd.v + dyIn
+        };
+      }
+
+      renderAllSafe();
+    });
+
+    const endDrag = (e) => {
+      if (!activeDrag || activeDrag.svg !== svgEl || activeDrag.pointerId !== e.pointerId) return;
+      try { svgEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      activeDrag = null;
+      saveAll();
+    };
+
+    svgEl.addEventListener('pointerup', endDrag);
+    svgEl.addEventListener('pointercancel', endDrag);
+  }
+
+  // =========================================================================
+  // ATTACH ALL EVENT LISTENERS BEFORE INITIAL RENDER
+  // =========================================================================
+  function bindEvents() {
+    // Top Toolbar Navigation & Toggles
+    document.getElementById('tabBtnSetup').addEventListener('click', () => switchTab('setup'));
+    document.getElementById('tabBtnWorksheet').addEventListener('click', () => switchTab('worksheet'));
+
+    document.getElementById('btnVerA').addEventListener('click', () => setVersion('a'));
+    document.getElementById('btnVerB').addEventListener('click', () => setVersion('b'));
+
+    document.getElementById('btnPortrait').addEventListener('click', () => setOrientation('portrait'));
+    document.getElementById('btnLandscape').addEventListener('click', () => setOrientation('landscape'));
+
+    document.getElementById('btnUnitImp').addEventListener('click', () => setUnits('imperial'));
+    document.getElementById('btnUnitMet').addEventListener('click', () => setUnits('metric'));
+    document.getElementById('setupUnitImp').addEventListener('click', () => setUnits('imperial'));
+    document.getElementById('setupUnitMet').addEventListener('click', () => setUnits('metric'));
+
+    document.getElementById('btnCopyLinkSetupTop').addEventListener('click', copyTeamLink);
+    document.getElementById('btnCopyLinkWs').addEventListener('click', copyTeamLink);
+    document.getElementById('btnCopyLinkSetup').addEventListener('click', copyTeamLink);
+
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      if (state.activeTab !== 'worksheet') switchTab('worksheet');
+      setTimeout(() => window.print(), 60);
+    });
+
+    document.getElementById('btnResetStudent').addEventListener('click', () => {
+      state.student = deepClone(DEFAULT_STUDENT);
+      state.student.teamNum = state.config.teamNum;
+      syncStudentInputsFromState();
+      renderBOMTable();
+      saveAll();
+      showToast('Student fields & Parts Manifest cleared.');
+    });
+
+    const resetSeasonHandler = () => {
+      state.config = deepClone(DEFAULT_CONFIG);
+      setUnits(state.config.units, true);
+      setVersion(state.config.version);
+      setOrientation(state.config.orientation);
+      saveAll();
+      showToast('Season Setup reset to default LigerBots FRC rules.');
+    };
+    document.getElementById('btnResetSeasonTop').addEventListener('click', resetSeasonHandler);
+    document.getElementById('btnResetSeason').addEventListener('click', resetSeasonHandler);
+
+    document.getElementById('btnGoWorksheet').addEventListener('click', () => switchTab('worksheet'));
+
+    // Version B Interactive Control Bar
+    document.getElementById('verBShowPieces').addEventListener('change', (e) => {
+      state.verB.showPieces = e.target.checked;
+      saveAll();
+      renderAllSafe();
+    });
+    document.getElementById('verBZoomSlider').addEventListener('input', (e) => {
+      state.verB.zoom = safeNum(e.target.value, 1.0, 1.0);
+      saveAll();
+      renderAllSafe();
+    });
+    document.getElementById('verBLinkViews').addEventListener('change', (e) => {
+      state.verB.linkViews = e.target.checked;
+      saveAll();
+      renderAllSafe();
+    });
+    document.getElementById('btnVerBResetPos').addEventListener('click', () => {
+      state.verB.positions = {};
+      saveAll();
+      renderAllSafe();
+      showToast('Game piece positions reset to center.');
+    });
+
+    // Attach Pointer Drag Handlers to Worksheet SVGs
+    attachSvgDragHandlers(document.getElementById('svgTop'), 'top');
+    attachSvgDragHandlers(document.getElementById('svgFront'), 'front');
+    attachSvgDragHandlers(document.getElementById('svgSide'), 'side');
+
+    // Logo Upload / Reset
+    document.getElementById('btnUploadLogo').addEventListener('click', () => {
+      document.getElementById('logoFileInput').click();
+    });
+    document.getElementById('logoFileInput').addEventListener('change', handleLogoUpload);
+    document.getElementById('btnResetLogo').addEventListener('click', resetDefaultLogo);
+
+    // Team Branding Inputs
+    document.getElementById('sTeamName').addEventListener('input', (e) => {
+      state.config.teamName = e.target.value.trim() || 'LIGERBOTS';
+      saveAll();
+      renderAllSafe();
+    });
+    document.getElementById('sTeamNum').addEventListener('input', (e) => {
+      state.config.teamNum = e.target.value.trim() || '2877';
+      saveAll();
+      renderAllSafe();
+    });
+    document.getElementById('sTeamDesc').addEventListener('input', (e) => {
+      state.config.teamDesc = e.target.value.trim();
+      saveAll();
+      renderAllSafe();
+    });
+
+    // Robot Dimension Inputs
+    const bindLen = (id, key, minVal) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v) && v >= minVal) {
+          state.config[key] = fromDispLen(v);
+          saveAll();
+          renderAllSafe();
+        }
+      });
+    };
+    bindLen('sLength', 'L', 1);
+    bindLen('sWidth', 'W', 1);
+    bindLen('sMaxPerim', 'maxPerim', 10);
+    bindLen('sBumper', 'bumper', 0);
+    bindLen('sExt', 'ext', 0);
+    bindLen('sStartH', 'startH', 1);
+    bindLen('sMaxH', 'maxH', 1);
+    bindLen('sClearance', 'clearance', 0);
+
+    document.getElementById('sExtAxis').addEventListener('change', (e) => {
+      state.config.extAxis = e.target.value;
+      saveAll();
+      renderAllSafe();
+    });
+
+    const bindWt = (id, key, minVal) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v) && v >= minVal) {
+          state.config[key] = fromDispWt(v);
+          saveAll();
+          renderAllSafe();
+        }
+      });
+    };
+    bindWt('sWeightLimit', 'weightLimit', 1);
+    bindWt('sWeightBudget', 'weightBudget', 0);
+
+    document.getElementById('sScale').addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      if (Number.isFinite(v) && v > 0) {
+        if (isMetric()) state.config.scaleMet = v;
+        else state.config.scaleImp = v;
+        saveAll();
+        renderAllSafe();
+      }
+    });
+
+    // Obstacles & Game Pieces Add Buttons
+    document.getElementById('btnAddObstacle').addEventListener('click', () => {
+      state.config.obstacles.push({
+        id: 'obs_' + Date.now(),
+        name: 'Custom Target',
+        height: 36,
+        show: true,
+        color: '#0284C7',
+        style: 'dashed'
+      });
+      renderObstaclesTable();
+      saveAll();
+      renderAllSafe();
+    });
+
+    document.getElementById('btnAddGamePiece').addEventListener('click', () => {
+      state.config.gamePieces.push({
+        id: 'gp_' + Date.now(),
+        name: 'New Piece',
+        shape: 'pipe',
+        show: true,
+        color: '#2563EB',
+        length: 12, extR: 2.0, intR: 1.5, orient: 'vertical-z',
+        diam: 10, w: 10, d: 10, h: 10, od: 14, idiam: 10, thick: 2
+      });
+      renderGamePiecesManager();
+      saveAll();
+      renderAllSafe();
+    });
+
+    // GitHub & Sharing Inputs
+    document.getElementById('sGithubRepo').addEventListener('input', (e) => {
+      state.config.githubRepo = e.target.value.trim();
+      saveAll();
+      document.getElementById('shareUrlPreview').value = buildShareUrl();
+    });
+    document.getElementById('sGithubPages').addEventListener('input', (e) => {
+      state.config.githubPages = e.target.value.trim();
+      saveAll();
+      document.getElementById('shareUrlPreview').value = buildShareUrl();
+    });
+    document.getElementById('btnOpenRepo').addEventListener('click', () => {
+      const u = (state.config.githubRepo || '').trim();
+      if (!u) return showToast('Enter a GitHub Repository URL first.');
+      window.open(/^https?:\/\//i.test(u) ? u : 'https://' + u, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('btnOpenPages').addEventListener('click', () => {
+      const u = (state.config.githubPages || '').trim();
+      if (!u) return showToast('Enter a Hosted Worksheet URL first.');
+      window.open(/^https?:\/\//i.test(u) ? u : 'https://' + u, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('shareUrlPreview').addEventListener('click', (e) => e.target.select());
+
+    // Student Worksheet Inputs
+    const bindStudent = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state.student[key] = e.target.value;
+        saveAll();
+      });
+    };
+    bindStudent('inpTeamNum', 'teamNum');
+    bindStudent('inpDate', 'date');
+    bindStudent('inpRev', 'rev');
+    bindStudent('inpStudent', 'student');
+    bindStudent('inpPart', 'part');
+    bindStudent('inpTask', 'task');
+    bindStudent('inpNotes', 'notes');
+
+    // BOM +Add Row Button
+    document.getElementById('btnAddBomRow').addEventListener('click', () => {
+      if (state.student.bom.length >= 11) {
+        showToast('Maximum 11 BOM rows to preserve single-page print layout.');
+        return;
+      }
+      state.student.bom.push({ desc: '', qty: '', type: '', mfg: '', wtLb: '' });
+      renderBOMTable();
+      saveAll();
+    });
+  }
+
+  // =========================================================================
+  // STARTUP
+  // =========================================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    const openedViaSharedLink = loadAll();
+    bindEvents();
+    renderLogos();
+    syncStudentInputsFromState();
+    syncVerBControls();
+    setUnits(state.config.units, true);
+    setVersion(state.config.version);
+    setOrientation(state.config.orientation);
+    switchTab(openedViaSharedLink ? 'worksheet' : 'setup');
+
+    if (openedViaSharedLink) {
+      showToast('Loaded team season rules & units from shared link!');
+    }
+  });
+})();
+</script>
+</body>
+</html>
