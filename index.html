@@ -1002,14 +1002,13 @@ a.app-brand-link:hover {
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
-  background: transparent;
 }
 
 .notes-rule-line {
   width: 100%;
   height: 17px;
-  box-sizing: border-box;
   border-bottom: 1px solid #CBD5E1;
+  box-sizing: border-box;
 }
 
 .sheet .notes-textarea {
@@ -1150,7 +1149,7 @@ a.app-brand-link:hover {
 .bom-mfg-print-val {
   display: none;
   font-family: var(--font-sans);
-  font-size: 7.2pt;
+  font-size: 7.4pt;
   color: #111827;
   padding: 0 2px;
 }
@@ -1727,32 +1726,18 @@ a.app-brand-link:hover {
   .sheet td {
     color-scheme: light only !important;
     background-color: #FFFFFF !important;
-    color: #111827 !important;
   }
 
   .sheet input,
   .sheet textarea,
   .sheet select {
     color-scheme: light only !important;
-    background-color: #FFFFFF !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
     appearance: none !important;
     -webkit-appearance: none !important;
+    background-color: #FFFFFF !important;
     background-image: none !important;
-  }
-
-  .sheet .bom-table th {
-    background-color: #1E293B !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border-color: #1E293B !important;
-  }
-
-  .sheet .sheet-orange-pill {
-    background-color: #E7731F !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
   }
 
   .sheet .notes-textarea {
@@ -1763,6 +1748,22 @@ a.app-brand-link:hover {
     background-image: none !important;
     background-attachment: scroll !important;
     overflow: hidden !important;
+  }
+
+  .sheet .notes-rule-line {
+    border-bottom: 1px solid #CBD5E1 !important;
+  }
+
+  .sheet .sheet-orange-pill {
+    background-color: #E7731F !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+
+  .sheet .bom-table th {
+    background-color: #1E293B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
   }
 
   .sheet .bom-table tbody tr:nth-child(even) td {
@@ -1779,8 +1780,6 @@ a.app-brand-link:hover {
 
   .sheet .bom-table td .bom-mfg-print-val {
     display: inline !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
   }
 
   .sheet .bom-table tfoot td {
@@ -2419,41 +2418,41 @@ a.app-brand-link:hover {
           <label class="proj-card" data-proj="third-angle">
             <input type="radio" name="setupProjMode" value="third-angle">
             <div>
-              <div class="proj-card-title">Option B &mdash; CAD / Third-Angle Projection (Drafting Standard)</div>
-              <div class="proj-card-desc">Standard engineering &amp; CAD layout (Onshape/SolidWorks). Front faces DOWN on the Top View so Left and Right align directly with the Front View.</div>
-            </div>
+            <div class="proj-card-title">Option B &mdash; CAD / Third-Angle Projection (Drafting Standard)</div>
+            <div class="proj-card-desc">Standard engineering &amp; CAD layout (Onshape/SolidWorks). Front faces DOWN on the Top View so Left and Right align directly with the Front View.</div>
+          </div>
+        </label>
+      </div>
+      <div class="grad-panel">
+        <div class="grad-panel-title">Grid &amp; Axis Graduation (ASME Y14.5 / ISO 128)</div>
+        <div class="grad-controls-row">
+          <label class="grad-check">
+            <input type="checkbox" id="cfgShowMajorTicks" checked>
+            Major Ticks
+            <span id="lblCfgMajorTickSize" class="tick-size-badge">10 in</span>
           </label>
-        </div>
-        <div class="grad-panel">
-          <div class="grad-panel-title">Grid &amp; Axis Graduation (ASME Y14.5 / ISO 128)</div>
-          <div class="grad-controls-row">
-            <label class="grad-check">
-              <input type="checkbox" id="cfgShowMajorTicks" checked>
-              Major Ticks
-              <span id="lblCfgMajorTickSize" class="tick-size-badge">10 in</span>
-            </label>
-            <label id="lblCfgTickNumWrap" class="grad-check">
-              <input type="checkbox" id="cfgShowTickNumbers" checked>
-              Tick Numbers
-            </label>
-            <label class="grad-check">
-              <input type="checkbox" id="cfgShowMinorTicks" checked>
-              Minor Ticks
-              <span id="lblCfgMinorTickSize" class="tick-size-badge">2 in</span>
-            </label>
-            <div class="grad-style-wrap">
-              <label for="cfgGridLineStyle">Grid Line Style:</label>
-              <select id="cfgGridLineStyle">
-                <option value="both">Major + Minor Grid</option>
-                <option value="major">Major Grid Only</option>
-                <option value="none">No Grid (Ticks &amp; Centerlines Only)</option>
-              </select>
-            </div>
+          <label id="lblCfgTickNumWrap" class="grad-check">
+            <input type="checkbox" id="cfgShowTickNumbers" checked>
+            Tick Numbers
+          </label>
+          <label class="grad-check">
+            <input type="checkbox" id="cfgShowMinorTicks" checked>
+            Minor Ticks
+            <span id="lblCfgMinorTickSize" class="tick-size-badge">2 in</span>
+          </label>
+          <div class="grad-style-wrap">
+            <label for="cfgGridLineStyle">Grid Line Style:</label>
+            <select id="cfgGridLineStyle">
+              <option value="both">Major + Minor Grid</option>
+              <option value="major">Major Grid Only</option>
+              <option value="none">No Grid (Ticks &amp; Centerlines Only)</option>
+            </select>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Card 3: Constraint Display & Styling -->
+    <!-- Card 3: Constraint Display & Styling -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Constraint Display &amp; Styling</h3>
@@ -2873,8 +2872,8 @@ function initWorksheet() {
 
     if (Array.isArray(raw.bomRows) && raw.bomRows.length > 0) {
       base.bomRows = raw.bomRows.map(function(r) {
-        const mfgVal = (r.mfg !== undefined && r.mfg !== null && String(r.mfg).trim() !== '')
-          ? String(r.mfg).trim()
+        const mfgVal = (r.mfg !== undefined && r.mfg !== '')
+          ? String(r.mfg)
           : (r.type === 'COTS' ? 'COTS' : '');
         return {
           desc: r.desc || '',
@@ -3138,7 +3137,7 @@ function initWorksheet() {
       '<div class="app-brand-inline">' +
         nameHtml +
         '<span class="brand-sep" aria-hidden="true"></span>' +
-        '<span class="app-title-pill">FRC Prototyping Worksheet</span>' +
+        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v3.3</span>' +
       '</div>';
 
     if (url) {
@@ -3833,60 +3832,56 @@ function initWorksheet() {
   }
 
   function updateCalibratedScaleBar() {
-    try {
-      const svgBar = $('svgGraphicScale');
-      const svgTop = $('svgTop');
-      if (!svgBar || !svgTop) return;
+    const svgBar = $('svgGraphicScale');
+    const svgTop = $('svgTop');
+    if (!svgBar || !svgTop) return;
 
-      const isDetail = state.activeTab === 'worksheet' && state.worksheetMode === 'detail';
-      const metrics = computeScaleMetrics('top', { isDetail: isDetail, isPreview: false });
-      const rect = svgTop.getBoundingClientRect();
-      const renderedScale = (rect && rect.width > 20) ? (rect.width / metrics.vbW) : 1;
-      const pxPerMinorRendered = metrics.pxPerMinorSq * renderedScale;
+    const isDetail = state.activeTab === 'worksheet' && state.worksheetMode === 'detail';
+    const metrics = computeScaleMetrics('top', { isDetail: isDetail, isPreview: false });
+    const rect = svgTop.getBoundingClientRect();
+    const renderedScale = (rect && rect.width > 20) ? (rect.width / metrics.vbW) : 1;
+    const pxPerMinorRendered = metrics.pxPerMinorSq * renderedScale;
 
-      if (!isFinite(pxPerMinorRendered) || pxPerMinorRendered <= 0) return;
+    if (!isFinite(pxPerMinorRendered) || pxPerMinorRendered <= 0) return;
 
-      let segCount = metrics.majorMult;
-      if (segCount * pxPerMinorRendered < 28) {
-        segCount = segCount * 2;
-      }
-      while (segCount * pxPerMinorRendered > 115 && segCount > 1) {
-        if (segCount % 2 === 0) segCount = segCount / 2;
-        else if (segCount === 5) segCount = 2;
-        else segCount = Math.max(1, Math.floor(segCount / 2));
-      }
-
-      const barWidthPx = segCount * pxPerMinorRendered;
-      const spanDisp = fmtCleanNum(+(segCount * metrics.minorDisp).toFixed(3));
-      const endLabel = spanDisp + lenUnit();
-      const leftPad = 8;
-      const rightPad = Math.max(24, endLabel.length * 4.5 + 8);
-      const totalW = Math.ceil(leftPad + barWidthPx + rightPad);
-
-      svgBar.setAttribute('width', String(totalW));
-      svgBar.setAttribute('height', '14');
-      svgBar.setAttribute('viewBox', '0 0 ' + totalW + ' 14');
-
-      const segs = [];
-      for (let i = 0; i < segCount; i++) {
-        const sx = leftPad + i * pxPerMinorRendered;
-        const isDark = (i % 2 === 0);
-        segs.push(
-          '<rect x="' + sx.toFixed(2) + '" y="5" width="' + pxPerMinorRendered.toFixed(2) + '" height="4" fill="' +
-          (isDark ? '#1E293B' : '#FFFFFF') + '" stroke="#1E293B" stroke-width="0.75"/>'
-        );
-      }
-
-      const endX = leftPad + barWidthPx;
-      segs.push('<line x1="' + leftPad + '" y1="3" x2="' + leftPad + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-      segs.push('<line x1="' + endX.toFixed(2) + '" y1="3" x2="' + endX.toFixed(2) + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-      segs.push('<text x="' + (leftPad - 2) + '" y="9.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">0</text>');
-      segs.push('<text x="' + (endX + 3).toFixed(2) + '" y="9.5" text-anchor="start" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">' + escapeHtml(endLabel) + '</text>');
-
-      svgBar.innerHTML = segs.join('');
-    } catch (err) {
-      console.error('Scale bar render error:', err);
+    let segCount = metrics.majorMult;
+    if (segCount * pxPerMinorRendered < 28) {
+      segCount = segCount * 2;
     }
+    while (segCount * pxPerMinorRendered > 115 && segCount > 1) {
+      if (segCount % 2 === 0) segCount = segCount / 2;
+      else if (segCount === 5) segCount = 2;
+      else segCount = Math.max(1, Math.floor(segCount / 2));
+    }
+
+    const barWidthPx = segCount * pxPerMinorRendered;
+    const spanDisp = fmtCleanNum(+(segCount * metrics.minorDisp).toFixed(3));
+    const endLabel = spanDisp + lenUnit();
+    const leftPad = 8;
+    const rightPad = Math.max(24, endLabel.length * 4.5 + 8);
+    const totalW = Math.ceil(leftPad + barWidthPx + rightPad);
+
+    svgBar.setAttribute('width', String(totalW));
+    svgBar.setAttribute('height', '14');
+    svgBar.setAttribute('viewBox', '0 0 ' + totalW + ' 14');
+
+    const segs = [];
+    for (let i = 0; i < segCount; i++) {
+      const sx = leftPad + i * pxPerMinorRendered;
+      const isDark = (i % 2 === 0);
+      segs.push(
+        '<rect x="' + sx.toFixed(2) + '" y="5" width="' + pxPerMinorRendered.toFixed(2) + '" height="4" fill="' +
+        (isDark ? '#1E293B' : '#FFFFFF') + '" stroke="#1E293B" stroke-width="0.75"/>'
+      );
+    }
+
+    const endX = leftPad + barWidthPx;
+    segs.push('<line x1="' + leftPad + '" y1="3" x2="' + leftPad + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
+    segs.push('<line x1="' + endX.toFixed(2) + '" y1="3" x2="' + endX.toFixed(2) + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
+    segs.push('<text x="' + (leftPad - 2) + '" y="9.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">0</text>');
+    segs.push('<text x="' + (endX + 3).toFixed(2) + '" y="9.5" text-anchor="start" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">' + escapeHtml(endLabel) + '</text>');
+
+    svgBar.innerHTML = segs.join('');
   }
 
   function renderSummaryAndLegend() {
@@ -3962,22 +3957,20 @@ function initWorksheet() {
   function buildMfgOptionsHtml(selectedVal) {
     const sel = String(selectedVal || '');
     let found = (sel === '');
-    const parts = ['<option value=""' + (sel === '' ? ' selected' : '') + '>Select&hellip;</option>'];
-
+    const opts = ['<option value=""' + (sel === '' ? ' selected' : '') + '>Select&hellip;</option>'];
     BOM_MFG_GROUPS.forEach(function(grp) {
-      parts.push('<optgroup label="' + escapeHtml(grp.label) + '">');
+      opts.push('<optgroup label="' + escapeHtml(grp.label) + '">');
       grp.options.forEach(function(opt) {
         const isSel = (opt === sel);
         if (isSel) found = true;
-        parts.push('<option value="' + escapeHtml(opt) + '"' + (isSel ? ' selected' : '') + '>' + escapeHtml(opt) + '</option>');
+        opts.push('<option value="' + escapeHtml(opt) + '"' + (isSel ? ' selected' : '') + '>' + escapeHtml(opt) + '</option>');
       });
-      parts.push('</optgroup>');
+      opts.push('</optgroup>');
     });
-
-    if (sel && !found) {
-      parts.push('<option value="' + escapeHtml(sel) + '" selected>' + escapeHtml(sel) + '</option>');
+    if (!found && sel) {
+      opts.push('<option value="' + escapeHtml(sel) + '" selected>' + escapeHtml(sel) + '</option>');
     }
-    return parts.join('');
+    return opts.join('');
   }
 
   function renderBomTable() {
@@ -3998,7 +3991,7 @@ function initWorksheet() {
       html.push(
         '<tr data-bom-idx="' + idx + '">' +
         '<td class="bom-idx-cell">' + (idx + 1) + '</td>' +
-        '<td><input type="text" data-bom-field="desc" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or sub-assembly..."></td>' +
+        '<td><input type="text" data-bom-field="desc" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or COTS item..."></td>' +
         '<td><input type="number" class="mono-num" data-bom-field="qty" step="1" min="0" value="' + escapeHtml(row.qty) + '"></td>' +
         '<td>' +
           '<select class="bom-mfg-select' + (mfgVal ? '' : ' is-empty') + '" data-bom-field="mfg" aria-label="Manufacturing or source">' +
@@ -4279,14 +4272,717 @@ function initWorksheet() {
   function renderNotesRuleLines() {
     try {
       const layer = $('notesLinesLayer');
-      if (!layer) return;
+      if (!layer || layer.childElementCount > 0) return;
       const lines = [];
       for (let i = 0; i < 32; i++) {
         lines.push('<div class="notes-rule-line"></div>');
       }
       layer.innerHTML = lines.join('');
     } catch (err) {
-      console.error('Notes rule lines render error:', err);
+      console.error('Notes lines render error:', err);
     }
   }
-// ... existing code ... -->
+
+  function renderAll() {
+    renderTeamBrandBlock();
+    renderSheetHeaderBranding();
+    syncStudentMetaInputs();
+    updateChromeAndLayout();
+    renderSummaryAndLegend();
+    renderAllOrthographicViews();
+    renderNotesRuleLines();
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(renderNotesRuleLines);
+    }
+    renderBomTable();
+    syncSetupFormValues();
+    renderObstaclesTable();
+    renderGamePiecesTables();
+    renderConstraintStylesTable();
+  }
+
+  // =========================================================================
+  // POINTER DRAG-AND-DROP FOR GAME PIECES
+  // =========================================================================
+  function clientToSvgPoint(svgEl, clientX, clientY) {
+    if (!svgEl) return null;
+    try {
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm || Math.abs(ctm.a * ctm.d - ctm.b * ctm.c) < 1e-6) return null;
+      const inv = ctm.inverse();
+      return {
+        x: clientX * inv.a + clientY * inv.c + inv.e,
+        y: clientX * inv.b + clientY * inv.d + inv.f
+      };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function getPxPerInForCurrentMode(svgEl, isDetail) {
+    const viewKey = (svgEl && svgEl.id === 'svgTop') ? 'top'
+                  : (svgEl && svgEl.id === 'svgFront' ? 'front' : 'side');
+    return computeScaleMetrics(viewKey, { isDetail: isDetail, isPreview: false }).pxPerIn;
+  }
+
+  function handleSvgPointerDown(e) {
+    const target = e.target.closest('.draggable-gp');
+    if (!target) return;
+    const svgEl = target.ownerSVGElement;
+    if (!svgEl) return;
+
+    const gpId = target.getAttribute('data-gp-id');
+    const viewKey = target.getAttribute('data-view');
+    const isDetail = target.getAttribute('data-mode') === 'detail';
+    const gp = state.gamePieces.find(function(item) { return item.id === gpId; });
+    if (!gp) return;
+
+    const pt = clientToSvgPoint(svgEl, e.clientX, e.clientY);
+    if (!pt) return;
+
+    if (!isDetail && gp.robotDocked) {
+      ['top', 'front', 'side'].forEach(function(vk) {
+        const m = computeScaleMetrics(vk, { isDetail: false, isPreview: false });
+        syncDockedPositionsForView(vk, m.vbW, m.vbH, m.pxPerIn, m.originX, m.originY);
+      });
+      gp.robotDocked = false;
+    }
+
+    const posObj = isDetail ? gp.partPos : gp.robotPos;
+    dragSession = {
+      gp: gp,
+      viewKey: viewKey,
+      isDetail: isDetail,
+      svgEl: svgEl,
+      startSvgPt: pt,
+      startPos: Object.assign({}, posObj[viewKey]),
+      pxPerIn: getPxPerInForCurrentMode(svgEl, isDetail),
+      pointerId: e.pointerId
+    };
+
+    try { target.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }
+
+  function handleWindowPointerMove(e) {
+    if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+    const pt = clientToSvgPoint(dragSession.svgEl, e.clientX, e.clientY);
+    if (!pt) return;
+
+    const dxIn = (pt.x - dragSession.startSvgPt.x) / dragSession.pxPerIn;
+    const dyIn = -(pt.y - dragSession.startSvgPt.y) / dragSession.pxPerIn;
+    const newX = +(dragSession.startPos.x + dxIn).toFixed(2);
+    const newY = +(dragSession.startPos.y + dyIn).toFixed(2);
+
+    const posObj = dragSession.isDetail ? dragSession.gp.partPos : dragSession.gp.robotPos;
+    const linkViews = dragSession.isDetail ? state.partDetailOptions.linkViews : state.fullRobotOptions.linkViews;
+    const isOptionB = state.projectionMode === 'third-angle';
+
+    posObj[dragSession.viewKey] = { x: newX, y: newY };
+
+    if (linkViews) {
+      if (dragSession.viewKey === 'top') {
+        posObj.front.x = newX;
+        posObj.side.x = isOptionB ? -newY : newY;
+      } else if (dragSession.viewKey === 'front') {
+        posObj.top.x = newX;
+        posObj.side.y = newY;
+      } else if (dragSession.viewKey === 'side') {
+        posObj.front.y = newY;
+        posObj.top.y = isOptionB ? -newX : newX;
+      }
+    }
+
+    renderAllOrthographicViews();
+  }
+
+  function handleWindowPointerUp(e) {
+    if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+    dragSession = null;
+    saveState();
+  }
+
+  // =========================================================================
+  // CONFIRMATION MODAL & EVENT BINDINGS
+  // =========================================================================
+  function openConfirmModal(title, body, proceedLabel, actionName) {
+    uiState.pendingConfirmAction = actionName;
+    if ($('confirmModalTitle')) $('confirmModalTitle').textContent = title;
+    if ($('confirmModalBody')) $('confirmModalBody').textContent = body;
+    if ($('btnConfirmProceed')) $('btnConfirmProceed').textContent = proceedLabel;
+    if ($('confirmModal')) $('confirmModal').classList.remove('hidden');
+  }
+
+  function closeConfirmModal() {
+    uiState.pendingConfirmAction = null;
+    if ($('confirmModal')) $('confirmModal').classList.add('hidden');
+  }
+
+  function bind(id, evt, fn) {
+    const el = $(id);
+    if (el) el.addEventListener(evt, fn);
+  }
+
+  function bindAllEvents() {
+    bind('tabWorksheet', 'click', function() { state.activeTab = 'worksheet'; saveState(); renderAll(); });
+    bind('tabSetup', 'click', function() { state.activeTab = 'setup'; saveState(); renderAll(); });
+    bind('subtabFullRobot', 'click', function() { state.worksheetMode = 'full'; saveState(); renderAll(); });
+    bind('subtabPartDetail', 'click', function() { state.worksheetMode = 'detail'; saveState(); renderAll(); });
+    bind('subtabSeason', 'click', function() { state.setupSubTab = 'season'; saveState(); updateChromeAndLayout(); });
+    bind('subtabTeam', 'click', function() { state.setupSubTab = 'team'; saveState(); updateChromeAndLayout(); });
+
+    bind('btnUnitImp', 'click', function() { if (state.units !== 'imperial') { state.units = 'imperial'; saveState(); renderAll(); } });
+    bind('btnUnitMet', 'click', function() { if (state.units !== 'metric') { state.units = 'metric'; saveState(); renderAll(); } });
+    bind('btnPortrait', 'click', function() { if (state.orientation !== 'portrait') { state.orientation = 'portrait'; saveState(); renderAll(); } });
+    bind('btnLandscape', 'click', function() { if (state.orientation !== 'landscape') { state.orientation = 'landscape'; saveState(); renderAll(); } });
+    bind('btnPrint', 'click', function() { window.print(); });
+
+    bind('btnResetStudent', 'click', function() {
+      openConfirmModal(
+        'Reset student fields?',
+        'Clears student name, date, subsystem title, design notes, manifest rows, and custom piece positions. Season rules and team settings will not be changed.',
+        'Reset Worksheet',
+        'reset-student'
+      );
+    });
+
+    bind('btnResetSetup', 'click', function() {
+      openConfirmModal(
+        'Reset setup defaults?',
+        'Restores default 2026 FRC rules, obstacles, game pieces, and LigerBots branding.',
+        'Reset Defaults',
+        'reset-setup'
+      );
+    });
+
+    bind('btnConfirmCancel', 'click', closeConfirmModal);
+    bind('confirmModal', 'click', function(e) { if (e.target === this) closeConfirmModal(); });
+
+    bind('btnConfirmProceed', 'click', function() {
+      const act = uiState.pendingConfirmAction;
+      closeConfirmModal();
+      if (act === 'reset-student') {
+        state.studentMeta = deepClone(DEFAULT_CONFIG.studentMeta);
+        state.bomRows = deepClone(DEFAULT_CONFIG.bomRows);
+        state.gamePieces.forEach(function(gp, idx) {
+          gp.robotDocked = true;
+          gp.partPos = { top: { x: idx * 8, y: idx * 6 }, front: { x: idx * 8, y: 12 + idx * 6 }, side: { x: idx * 8, y: 12 + idx * 6 } };
+        });
+        saveState();
+        renderAll();
+        showToast('Worksheet student fields cleared.');
+      } else if (act === 'reset-setup') {
+        const keepMeta = deepClone(state.studentMeta);
+        const keepBom = deepClone(state.bomRows);
+        const keepTab = state.activeTab;
+        const keepSub = state.setupSubTab;
+        state = normalizeConfig(null);
+        state.studentMeta = keepMeta;
+        state.bomRows = keepBom;
+        state.activeTab = keepTab;
+        state.setupSubTab = keepSub;
+        customLogoDataUrl = '';
+        customWordmarkDataUrl = '';
+        try {
+          localStorage.removeItem(LOGO_STORAGE_KEY);
+          localStorage.removeItem(WORDMARK_STORAGE_KEY);
+        } catch (err) {}
+        saveState();
+        renderAll();
+        showToast('Setup defaults restored.');
+      }
+    });
+
+    // Mutually Exclusive Drawers
+    bind('btnToggleProj', 'click', function() {
+      uiState.projDrawerOpen = !uiState.projDrawerOpen;
+      if (uiState.projDrawerOpen) uiState.gpDrawerOpen = false;
+      updateDrawersVisibility();
+    });
+    bind('btnCloseProjDrawer', 'click', function() {
+      uiState.projDrawerOpen = false;
+      updateDrawersVisibility();
+    });
+    bind('btnToggleGP', 'click', function() {
+      uiState.gpDrawerOpen = !uiState.gpDrawerOpen;
+      if (uiState.gpDrawerOpen) uiState.projDrawerOpen = false;
+      updateDrawersVisibility();
+    });
+    bind('btnCloseGpDrawer', 'click', function() {
+      uiState.gpDrawerOpen = false;
+      updateDrawersVisibility();
+    });
+
+    // Drawer-internal Link Views & Reset Piece Positions
+    bind('chkDrawerLinkViews', 'change', function() {
+      if (state.worksheetMode === 'detail') state.partDetailOptions.linkViews = this.checked;
+      else state.fullRobotOptions.linkViews = this.checked;
+      saveState();
+    });
+
+    bind('btnDrawerResetGpPos', 'click', function() {
+      if (state.worksheetMode === 'detail') {
+        state.gamePieces.forEach(function(gp, idx) {
+          gp.partPos = { top: { x: idx * 8, y: idx * 6 }, front: { x: idx * 8, y: 12 + idx * 6 }, side: { x: idx * 8, y: 12 + idx * 6 } };
+        });
+        saveState();
+        renderAllOrthographicViews();
+        showToast('Subsystem piece positions reset.');
+      } else {
+        state.gamePieces.forEach(function(gp) { gp.robotDocked = true; });
+        saveState();
+        renderAllOrthographicViews();
+        showToast('Game pieces docked to top-right slots.');
+      }
+    });
+
+    // Zoom slider (Subsystem & Part Detail)
+    bind('rngDetailZoom', 'input', function() {
+      state.partDetailOptions.zoom = parseFloat(this.value) || 2.0;
+      if ($('lblDetailZoom')) $('lblDetailZoom').textContent = state.partDetailOptions.zoom.toFixed(1) + '\u00d7';
+      saveState();
+      updateProjectionButtonsAndLabels();
+      renderSummaryAndLegend();
+      renderAllOrthographicViews();
+    });
+
+    // Projection Mode & Grid Graduation Controls (Two-way synced)
+    bind('wsProjModeCards', 'change', function(e) {
+      if (e.target && e.target.name === 'wsProjMode') {
+        state.projectionMode = e.target.value;
+        saveState();
+        updateProjectionButtonsAndLabels();
+        renderSummaryAndLegend();
+        renderAllOrthographicViews();
+      }
+    });
+    bind('setupProjModeCards', 'change', function(e) {
+      if (e.target && e.target.name === 'setupProjMode') {
+        state.projectionMode = e.target.value;
+        saveState();
+        updateProjectionButtonsAndLabels();
+        renderSummaryAndLegend();
+        renderAllOrthographicViews();
+      }
+    });
+
+    function syncGridGraduationChange() {
+      saveState();
+      updateProjectionButtonsAndLabels();
+      renderAllOrthographicViews();
+    }
+
+    bind('wsShowMajorTicks', 'change', function() { state.showMajorTicks = this.checked; syncGridGraduationChange(); });
+    bind('cfgShowMajorTicks', 'change', function() { state.showMajorTicks = this.checked; syncGridGraduationChange(); });
+    bind('wsShowTickNumbers', 'change', function() { state.showTickNumbers = this.checked; syncGridGraduationChange(); });
+    bind('cfgShowTickNumbers', 'change', function() { state.showTickNumbers = this.checked; syncGridGraduationChange(); });
+    bind('wsShowMinorTicks', 'change', function() { state.showMinorTicks = this.checked; syncGridGraduationChange(); });
+    bind('cfgShowMinorTicks', 'change', function() { state.showMinorTicks = this.checked; syncGridGraduationChange(); });
+    bind('wsGridLineStyle', 'change', function() { state.gridLineStyle = this.value; syncGridGraduationChange(); });
+    bind('cfgGridLineStyle', 'change', function() { state.gridLineStyle = this.value; syncGridGraduationChange(); });
+
+    // Print Weight Totals Toggle (Two-way synced)
+    function setPrintWeightTotals(checked) {
+      state.printWeightTotals = !!checked;
+      if ($('chkPrintWt')) $('chkPrintWt').checked = state.printWeightTotals;
+      if ($('cfgPrintWeightTotals')) $('cfgPrintWeightTotals').checked = state.printWeightTotals;
+      saveState();
+      recalcBomTotals();
+    }
+    bind('chkPrintWt', 'change', function() { setPrintWeightTotals(this.checked); });
+    bind('cfgPrintWeightTotals', 'change', function() { setPrintWeightTotals(this.checked); });
+
+    // Student Meta Inputs
+    bind('metaTeam', 'input', function() {
+      state.teamNum = this.value;
+      if ($('cfgTeamNum')) $('cfgTeamNum').value = this.value;
+      renderSheetHeaderBranding();
+      saveState();
+    });
+    bind('metaDate', 'input', function() { state.studentMeta.date = this.value; saveState(); });
+    bind('metaRev', 'input', function() { state.studentMeta.rev = this.value; saveState(); });
+    bind('metaStudent', 'input', function() { state.studentMeta.student = this.value; saveState(); });
+    bind('metaSubsystem', 'input', function() { state.studentMeta.subsystem = this.value; saveState(); });
+    bind('metaTask', 'input', function() { state.studentMeta.task = this.value; saveState(); });
+    bind('notesField', 'input', function() { state.studentMeta.notes = this.value; saveState(); });
+
+    // BOM Table Delegated Events
+    bind('btnAddBomRow', 'click', function() {
+      state.bomRows.push({ desc: '', qty: '', mfg: '', notes: '', unitWt: '' });
+      saveState();
+      renderBomTable();
+    });
+    bind('bomBody', 'input', function(e) {
+      const tr = e.target.closest('tr[data-bom-idx]');
+      if (!tr) return;
+      const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
+      const field = e.target.getAttribute('data-bom-field');
+      if (state.bomRows[idx] && field && field !== 'mfg') {
+        state.bomRows[idx][field] = e.target.value;
+        saveState();
+        recalcBomTotals();
+      }
+    });
+    bind('bomBody', 'change', function(e) {
+      const tr = e.target.closest('tr[data-bom-idx]');
+      if (!tr) return;
+      const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
+      const field = e.target.getAttribute('data-bom-field');
+      if (state.bomRows[idx] && field === 'mfg') {
+        const val = e.target.value || '';
+        state.bomRows[idx].mfg = val;
+        e.target.classList.toggle('is-empty', !val);
+        const printSpan = tr.querySelector('.bom-mfg-print-val');
+        if (printSpan) printSpan.textContent = val;
+        saveState();
+      }
+    });
+    bind('bomBody', 'click', function(e) {
+      const btn = e.target.closest('[data-action="del-bom"]');
+      if (!btn) return;
+      const idx = parseInt(btn.getAttribute('data-bom-idx'), 10);
+      if (state.bomRows.length > 1) state.bomRows.splice(idx, 1);
+      else state.bomRows[0] = { desc: '', qty: '', mfg: '', notes: '', unitWt: '' };
+      saveState();
+      renderBomTable();
+    });
+
+    // Setup Season Rules Inputs
+    bind('cfgSeason', 'input', function() { state.season = this.value; saveState(); renderSummaryAndLegend(); });
+    const lenFieldMap = {
+      cfgFrameW: 'frameW',
+      cfgFrameL: 'frameL',
+      cfgMaxPerim: 'maxPerim',
+      cfgBumperT: 'bumperT',
+      cfgRobotH: 'robotH',
+      cfgStartH: 'startH',
+      cfgMaxExt: 'maxExt',
+      cfgGridScale: 'gridScale'
+    };
+    Object.keys(lenFieldMap).forEach(function(elId) {
+      bind(elId, 'input', function() {
+        state[lenFieldMap[elId]] = Math.max(0, fromDispLen(this.value));
+        saveState();
+        updateRuleValidationBadges();
+        updateProjectionButtonsAndLabels();
+        renderSummaryAndLegend();
+        renderAllOrthographicViews();
+      });
+    });
+
+    bind('cfgSubWt', 'input', function() { state.subWt = Math.max(0.1, fromDispWt(this.value)); saveState(); renderSummaryAndLegend(); renderBomTable(); });
+    bind('cfgMaxWt', 'input', function() { state.maxWt = Math.max(1, fromDispWt(this.value)); saveState(); renderSummaryAndLegend(); renderBomTable(); });
+    bind('cfgExtDir', 'change', function() { state.extDir = this.value; saveState(); renderSummaryAndLegend(); renderAllOrthographicViews(); });
+    bind('cfgUnits', 'change', function() { state.units = this.value; saveState(); renderAll(); });
+
+    // Obstacles Manager
+    bind('btnAddObstacle', 'click', function() {
+      state.obstacles.push({ id: 'obs_' + Date.now(), name: 'Field Obstacle', height: 24, color: '#7C3AED', dash: 'dashed', visible: true });
+      saveState();
+      renderObstaclesTable();
+      renderAllOrthographicViews();
+    });
+    bind('obstaclesTableBody', 'input', function(e) {
+      const tr = e.target.closest('tr[data-obs-idx]');
+      if (!tr) return;
+      const obs = state.obstacles[parseInt(tr.getAttribute('data-obs-idx'), 10)];
+      const field = e.target.getAttribute('data-obs-field');
+      if (!obs || !field) return;
+      if (field === 'height') obs.height = Math.max(0, fromDispLen(e.target.value));
+      else if (field !== 'visible') obs[field] = e.target.value;
+      saveState();
+      renderAllOrthographicViews();
+    });
+    bind('obstaclesTableBody', 'change', function(e) {
+      const tr = e.target.closest('tr[data-obs-idx]');
+      if (!tr) return;
+      const obs = state.obstacles[parseInt(tr.getAttribute('data-obs-idx'), 10)];
+      const field = e.target.getAttribute('data-obs-field');
+      if (!obs || !field) return;
+      if (field === 'visible') obs.visible = e.target.checked;
+      else if (field === 'height') obs.height = Math.max(0, fromDispLen(e.target.value));
+      else obs[field] = e.target.value;
+      saveState();
+      renderAllOrthographicViews();
+    });
+    bind('obstaclesTableBody', 'click', function(e) {
+      const btn = e.target.closest('[data-action="del-obs"]');
+      if (!btn) return;
+      state.obstacles.splice(parseInt(btn.getAttribute('data-obs-idx'), 10), 1);
+      saveState();
+      renderObstaclesTable();
+      renderAllOrthographicViews();
+    });
+
+    // Game Pieces Manager (Synced between Setup & Worksheet Drawer)
+    function addNewGamePiece() {
+      const newGp = {
+        id: 'gp_' + Date.now(),
+        name: 'Game Piece ' + (state.gamePieces.length + 1),
+        shape: 'circle',
+        w: 8, h: 8, d: 8, innerD: 0,
+        orient: 'horizontal',
+        color: '#E7731F',
+        visible: true,
+        robotDocked: false,
+        robotPos: { top: { x: 22, y: 22 }, front: { x: 22, y: 38 }, side: { x: 22, y: 38 } },
+        partPos: { top: { x: 6, y: 6 }, front: { x: 6, y: 16 }, side: { x: 6, y: 16 } }
+      };
+      spawnPieceIntoFirstOpenTopRightSlot(newGp);
+      state.gamePieces.push(newGp);
+      saveState();
+      updateProjectionButtonsAndLabels();
+      renderGamePiecesTables();
+      renderAllOrthographicViews();
+    }
+    bind('btnAddGamePiece', 'click', addNewGamePiece);
+    bind('btnWorksheetAddGamePiece', 'click', addNewGamePiece);
+
+    ['gamePiecesTableBody', 'worksheetGamePiecesBody'].forEach(function(tbodyId) {
+      const tbodyEl = $(tbodyId);
+      if (!tbodyEl) return;
+
+      tbodyEl.addEventListener('input', function(e) {
+        const tr = e.target.closest('tr[data-gp-idx]');
+        if (!tr) return;
+        const idx = parseInt(tr.getAttribute('data-gp-idx'), 10);
+        const field = e.target.getAttribute('data-gp-field');
+        const gp = state.gamePieces[idx];
+        if (!gp || !field) return;
+
+        if (field === 'w' || field === 'h' || field === 'd' || field === 'innerD') {
+          gp[field] = Math.max(0, fromDispLen(e.target.value));
+        } else if (field !== 'visible' && field !== 'shape' && field !== 'orient') {
+          gp[field] = e.target.value;
+        }
+        saveState();
+
+        const otherId = tbodyId === 'gamePiecesTableBody' ? 'worksheetGamePiecesBody' : 'gamePiecesTableBody';
+        const otherTbody = $(otherId);
+        if (otherTbody) {
+          const otherInp = otherTbody.querySelector('tr[data-gp-idx="' + idx + '"] [data-gp-field="' + field + '"]');
+          if (otherInp && otherInp !== e.target) otherInp.value = e.target.value;
+        }
+        renderAllOrthographicViews();
+      });
+
+      tbodyEl.addEventListener('change', function(e) {
+        const tr = e.target.closest('tr[data-gp-idx]');
+        if (!tr) return;
+        const idx = parseInt(tr.getAttribute('data-gp-idx'), 10);
+        const field = e.target.getAttribute('data-gp-field');
+        const gp = state.gamePieces[idx];
+        if (!gp || !field) return;
+
+        if (field === 'visible') {
+          const wasVisible = gp.visible;
+          gp.visible = e.target.checked;
+          if (!wasVisible && gp.visible && !gp.robotDocked) spawnPieceIntoFirstOpenTopRightSlot(gp);
+        } else if (field === 'shape') {
+          gp.shape = e.target.value;
+          if ((gp.shape === 'pipe' || gp.shape === 'ring') && (!gp.innerD || gp.innerD >= gp.w)) {
+            gp.innerD = +(gp.w * 0.7).toFixed(2);
+          }
+        } else if (field === 'w' || field === 'h' || field === 'd' || field === 'innerD') {
+          gp[field] = Math.max(0, fromDispLen(e.target.value));
+        } else {
+          gp[field] = e.target.value;
+        }
+        saveState();
+        renderGamePiecesTables();
+        renderAllOrthographicViews();
+      });
+
+      tbodyEl.addEventListener('click', function(e) {
+        const btn = e.target.closest('[data-action="del-gp"]');
+        if (!btn) return;
+        state.gamePieces.splice(parseInt(btn.getAttribute('data-gp-idx'), 10), 1);
+        saveState();
+        updateProjectionButtonsAndLabels();
+        renderGamePiecesTables();
+        renderAllOrthographicViews();
+      });
+    });
+
+    // Team Identity & Branding
+    bind('cfgTeamNum', 'input', function() { state.teamNum = this.value; if ($('metaTeam')) $('metaTeam').value = this.value; renderSheetHeaderBranding(); saveState(); });
+    bind('cfgTeamName', 'input', function() { state.teamName = this.value; renderTeamBrandBlock(); renderSheetHeaderBranding(); saveState(); });
+    bind('cfgTeamUrl', 'input', function() { state.teamUrl = this.value; renderTeamBrandBlock(); saveState(); });
+    bind('cfgTeamDesc', 'input', function() { state.teamDesc = this.value; renderSheetHeaderBranding(); saveState(); });
+    bind('cfgTeamNameStyle', 'change', function() { state.teamNameStyle = this.value; renderTeamBrandBlock(); renderSheetHeaderBranding(); saveState(); });
+
+    bind('inpLogoUpload', 'change', function() {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        customLogoDataUrl = ev.target.result || '';
+        try { localStorage.setItem(LOGO_STORAGE_KEY, customLogoDataUrl); } catch (err) {}
+        renderTeamBrandBlock();
+        renderSheetHeaderBranding();
+        syncSetupFormValues();
+        showToast('Custom team emblem updated.');
+      };
+      reader.readAsDataURL(file);
+    });
+    bind('btnResetLogo', 'click', function() {
+      customLogoDataUrl = '';
+      try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (err) {}
+      renderTeamBrandBlock();
+      renderSheetHeaderBranding();
+      syncSetupFormValues();
+      showToast('Default LigerBots emblem restored.');
+    });
+
+    bind('inpWordmarkUpload', 'change', function() {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        customWordmarkDataUrl = ev.target.result || '';
+        try { localStorage.setItem(WORDMARK_STORAGE_KEY, customWordmarkDataUrl); } catch (err) {}
+        renderTeamBrandBlock();
+        renderSheetHeaderBranding();
+        syncSetupFormValues();
+        showToast('Custom wordmark updated.');
+      };
+      reader.readAsDataURL(file);
+    });
+    bind('btnResetWordmark', 'click', function() {
+      customWordmarkDataUrl = '';
+      try { localStorage.removeItem(WORDMARK_STORAGE_KEY); } catch (err) {}
+      renderTeamBrandBlock();
+      renderSheetHeaderBranding();
+      syncSetupFormValues();
+      showToast('Default LigerBots wordmark restored.');
+    });
+
+    // Constraint Display & Styling Table
+    bind('constraintStylesBody', 'change', function(e) {
+      const tr = e.target.closest('tr[data-style-key]');
+      if (!tr) return;
+      const key = tr.getAttribute('data-style-key');
+      const field = e.target.getAttribute('data-style-field');
+      if (!state.styles[key] || !field) return;
+      if (field === 'show') {
+        state.styles[key].show = e.target.checked;
+        if (key === 'turret') renderConstraintStylesTable();
+      } else {
+        state.styles[key][field] = e.target.value;
+      }
+      saveState();
+      renderSummaryAndLegend();
+      renderAllOrthographicViews();
+    });
+    bind('constraintStylesBody', 'input', function(e) {
+      if (e.target && e.target.id === 'cfgTurretDia') {
+        state.turretDia = Math.max(2, fromDispLen(e.target.value));
+        saveState();
+        renderAllOrthographicViews();
+        return;
+      }
+      const tr = e.target.closest('tr[data-style-key]');
+      if (!tr) return;
+      const key = tr.getAttribute('data-style-key');
+      const field = e.target.getAttribute('data-style-field');
+      if (state.styles[key] && field === 'color') {
+        state.styles[key].color = e.target.value;
+        saveState();
+        renderSummaryAndLegend();
+        renderAllOrthographicViews();
+      }
+    });
+
+    // GitHub & Team Sharing
+    bind('cfgRepoUrl', 'input', function() { state.repoUrl = this.value; saveState(); });
+    bind('cfgPagesUrl', 'input', function() { state.pagesUrl = this.value; saveState(); });
+
+    bind('btnCopyShareLink', 'click', function() {
+      const baseUrl = sanitizeHttpUrl(state.pagesUrl) || DEFAULT_PAGES_URL;
+      const sharePayload = {
+        season: state.season,
+        units: state.units,
+        projectionMode: state.projectionMode,
+        showMajorTicks: state.showMajorTicks,
+        showTickNumbers: state.showTickNumbers,
+        showMinorTicks: state.showMinorTicks,
+        gridLineStyle: state.gridLineStyle,
+        printWeightTotals: state.printWeightTotals,
+        teamNum: state.teamNum,
+        teamName: state.teamName,
+        teamUrl: state.teamUrl,
+        teamDesc: state.teamDesc,
+        teamNameStyle: state.teamNameStyle,
+        frameW: state.frameW,
+        frameL: state.frameL,
+        maxPerim: state.maxPerim,
+        bumperT: state.bumperT,
+        robotH: state.robotH,
+        startH: state.startH,
+        maxExt: state.maxExt,
+        extDir: state.extDir,
+        subWt: state.subWt,
+        maxWt: state.maxWt,
+        gridScale: state.gridScale,
+        turretDia: state.turretDia,
+        styles: state.styles,
+        obstacles: state.obstacles,
+        gamePieces: state.gamePieces
+      };
+      const encoded = encodeSharePayload(sharePayload);
+      const fullLink = baseUrl.split('#')[0].split('?')[0] + '#cfg=' + encodeURIComponent(encoded);
+
+      const ta = document.createElement('textarea');
+      ta.value = fullLink;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied! Pre-configured team link ready for Slack.');
+        const copiedBadge = $('copiedInlineBadge');
+        if (copiedBadge) {
+          copiedBadge.classList.remove('hidden');
+          setTimeout(function() { copiedBadge.classList.add('hidden'); }, 2400);
+        }
+      } catch (err) {
+        showToast('Link generated.');
+      }
+      document.body.removeChild(ta);
+    });
+
+    // SVG Pointer Drag Listeners
+    ['svgTop', 'svgFront', 'svgSide'].forEach(function(id) {
+      bind(id, 'pointerdown', handleSvgPointerDown);
+    });
+    window.addEventListener('pointermove', handleWindowPointerMove);
+    window.addEventListener('pointerup', handleWindowPointerUp);
+    window.addEventListener('pointercancel', handleWindowPointerUp);
+    function handleLayoutSync() {
+      updateCalibratedScaleBar();
+      renderNotesRuleLines();
+    }
+    window.addEventListener('resize', handleLayoutSync);
+    window.addEventListener('beforeprint', handleLayoutSync);
+    window.addEventListener('afterprint', handleLayoutSync);
+  }
+
+  // Bootstrap inside try/catch
+  try {
+    loadInitialState();
+    bindAllEvents();
+    renderAll();
+  } catch (err) {
+    console.error('Worksheet initialization error:', err);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initWorksheet);
+} else {
+  initWorksheet();
+}
+</script>
+</body>
+</html>
