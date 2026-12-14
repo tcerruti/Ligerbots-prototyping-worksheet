@@ -623,6 +623,9 @@ a.app-brand-link:hover {
   -webkit-text-fill-color: #111827 !important;
 }
 
+#bomContinuation { display: block; height: auto; }
+#bomContinuation.hidden { display: none !important; }
+
 /* Sheet Header */
 .sheet-header {
   display: flex;
@@ -958,6 +961,7 @@ a.app-brand-link:hover {
 }
 
 .view-svg {
+  overflow: visible;
   width: 100%;
   height: 100%;
   display: block;
@@ -1711,15 +1715,12 @@ a.app-brand-link:hover {
     background-color: #FFFFFF !important;
   }
 
-  .sheet.mode-portrait {
-    width: 7.8in !important;
-    height: 10.3in !important;
-  }
-
-  .sheet.mode-landscape {
-    width: 10.3in !important;
-    height: 7.8in !important;
-  }
+  html, body, #worksheetView { height: 100% !important; }
+  #sheet { width: 100% !important; height: 100% !important; break-inside: avoid; }
+  #bomContinuation { display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; break-before: page; }
+  #bomContinuation tr { break-inside: avoid; }
+  #bomContinuation thead { display: table-header-group; }
+  .summary-strip { white-space: normal !important; }
 
   .sheet,
   .sheet .notes-body,
@@ -2098,7 +2099,6 @@ a.app-brand-link:hover {
       <div class="legend-bar area-legend">
         <div id="legendItems" class="legend-items"></div>
         <div class="legend-right">
-          <svg id="svgGraphicScale" width="66" height="14" viewBox="0 0 66 14" aria-label="Graphic Scale Bar"></svg>
           <span id="scaleReadout" class="scale-readout">Scale: 1 sq = 2 in</span>
           <span id="projSymbolSlot" title="Third-Angle Projection Symbol (ASME Y14.5)"></span>
         </div>
@@ -2134,7 +2134,7 @@ a.app-brand-link:hover {
           <span id="frontViewAxisLabel" class="view-axis">Width &times; Height</span>
         </div>
         <div class="view-svg-wrap">
-          <svg id="svgFront" class="view-svg" viewBox="0 0 380 336" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="svgFront" class="view-svg" viewBox="0 0 380 336" preserveAspectRatio="xMidYMax meet"></svg>
         </div>
       </section>
 
@@ -2145,7 +2145,7 @@ a.app-brand-link:hover {
           <span id="sideViewAxisLabel" class="view-axis">Right Profile &bull; FRONT &rarr;</span>
         </div>
         <div class="view-svg-wrap">
-          <svg id="svgSide" class="view-svg" viewBox="0 0 380 336" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="svgSide" class="view-svg" viewBox="0 0 380 336" preserveAspectRatio="xMidYMax meet"></svg>
         </div>
       </section>
 
@@ -2198,6 +2198,10 @@ a.app-brand-link:hover {
     </footer>
 
   </article>
+  <section id="bomContinuation" class="sheet mode-portrait hidden" aria-label="Parts and Weight Manifest, continued">
+    <h2 class="section-heading"><span>Parts &amp; Weight Manifest (continued)</span></h2>
+    <table class="bom-table"><thead id="bomContHead"></thead><tbody id="bomBodyCont"></tbody></table>
+  </section>
 </main>
 
 <!-- ======================================================================= -->
@@ -3009,8 +3013,12 @@ function initWorksheet() {
     const isPreview = !!(options && options.isPreview);
     const isLandscape = !isPreview && state.orientation === 'landscape';
 
-    const vbW = isLandscape ? (viewKey === 'top' ? 488 : 336) : 380;
-    const vbH = isLandscape ? 260 : 336;
+    const vbW = isLandscape ? 336 : 380;
+    let vbH = isLandscape ? 290 : 336;
+    const box = (!isPreview && $('svgTop')) ? $('svgTop').parentElement : null;
+    if (box && box.clientWidth > 20 && box.clientHeight > 20) {
+      vbH = Math.round(vbW * Math.min(1.6, Math.max(0.6, box.clientHeight / box.clientWidth)));
+    }
 
     const fw = Number(state.frameW) || 27.5;
     const fl = Number(state.frameL) || 27.5;
@@ -3024,7 +3032,7 @@ function initWorksheet() {
       64
     );
 
-    const basePxPerIn = Math.min(vbW, vbH) / targetSpanIn;
+    const basePxPerIn = Math.min(isPreview ? vbW : vbW * 336 / 380, vbH) / targetSpanIn;
     const zoom = isDetail ? (Number(state.partDetailOptions.zoom) || 2.0) : 1.0;
     const pxPerIn = basePxPerIn * zoom;
 
@@ -3137,7 +3145,7 @@ function initWorksheet() {
       '<div class="app-brand-inline">' +
         nameHtml +
         '<span class="brand-sep" aria-hidden="true"></span>' +
-        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v3.3</span>' +
+        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v3.4</span>' +
       '</div>';
 
     if (url) {
@@ -3504,10 +3512,13 @@ function initWorksheet() {
       parts.push('<rect x="0" y="0" width="' + vbW + '" height="' + vbH + '" fill="#FFFFFF"/>');
 
       // 1. Full-bleed Minor & Major Grid Lines
-      const startSqX = Math.floor(-originX / pxPerSq) - 1;
-      const endSqX = Math.ceil((vbW - originX) / pxPerSq) + 1;
-      const startSqY = Math.floor(-originY / pxPerSq) - 1;
-      const endSqY = Math.ceil((vbH - originY) / pxPerSq) + 1;
+      // Draw past the viewBox so the grid fills the box at any printed shape
+      const x0 = isPreview ? 0 : -vbW, x1 = isPreview ? vbW : 2 * vbW;
+      const y0 = isPreview ? 0 : -vbH, y1 = isPreview ? vbH : 2 * vbH;
+      const startSqX = Math.floor((x0 - originX) / pxPerSq) - 1;
+      const endSqX = Math.ceil((x1 - originX) / pxPerSq) + 1;
+      const startSqY = Math.floor((y0 - originY) / pxPerSq) - 1;
+      const endSqY = Math.ceil((y1 - originY) / pxPerSq) + 1;
 
       const gridStyle = state.gridLineStyle || 'both';
       if (gridStyle !== 'none') {
@@ -3516,15 +3527,15 @@ function initWorksheet() {
 
         for (let ix = startSqX; ix <= endSqX; ix++) {
           const gx = originX + ix * pxPerSq;
-          if (gx < 0 || gx > vbW || ix === 0) continue;
-          if (ix % majorMult === 0) majorLines.push('M' + gx.toFixed(1) + ',0 L' + gx.toFixed(1) + ',' + vbH);
-          else if (gridStyle === 'both') minorLines.push('M' + gx.toFixed(1) + ',0 L' + gx.toFixed(1) + ',' + vbH);
+          if (gx < x0 || gx > x1 || ix === 0) continue;
+          if (ix % majorMult === 0) majorLines.push('M' + gx.toFixed(1) + ',' + y0 + ' L' + gx.toFixed(1) + ',' + y1);
+          else if (gridStyle === 'both') minorLines.push('M' + gx.toFixed(1) + ',' + y0 + ' L' + gx.toFixed(1) + ',' + y1);
         }
         for (let iy = startSqY; iy <= endSqY; iy++) {
           const gy = originY + iy * pxPerSq;
-          if (gy < 0 || gy > vbH || iy === 0) continue;
-          if (iy % majorMult === 0) majorLines.push('M0,' + gy.toFixed(1) + ' L' + vbW + ',' + gy.toFixed(1));
-          else if (gridStyle === 'both') minorLines.push('M0,' + gy.toFixed(1) + ' L' + vbW + ',' + gy.toFixed(1));
+          if (gy < y0 || gy > y1 || iy === 0) continue;
+          if (iy % majorMult === 0) majorLines.push('M' + x0 + ',' + gy.toFixed(1) + ' L' + x1 + ',' + gy.toFixed(1));
+          else if (gridStyle === 'both') minorLines.push('M' + x0 + ',' + gy.toFixed(1) + ' L' + x1 + ',' + gy.toFixed(1));
         }
 
         if (minorLines.length) parts.push('<path d="' + minorLines.join(' ') + '" stroke="#E2E8F0" stroke-width="0.65"/>');
@@ -3534,15 +3545,15 @@ function initWorksheet() {
       // 2. ASME Chain-Dot Centerlines & Floor Datum A
       const clSt = state.styles.centerline || { show: true, color: '#94A3B8' };
       if (clSt.show) {
-        parts.push('<line x1="' + originX + '" y1="0" x2="' + originX + '" y2="' + vbH + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
+        parts.push('<line x1="' + originX + '" y1="' + y0 + '" x2="' + originX + '" y2="' + y1 + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
         parts.push('<text x="' + (originX + 4) + '" y="12" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="#64748B">\u2104</text>');
         if (viewKey === 'top') {
-          parts.push('<line x1="0" y1="' + originY + '" x2="' + vbW + '" y2="' + originY + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
+          parts.push('<line x1="' + x0 + '" y1="' + originY + '" x2="' + x1 + '" y2="' + originY + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
         }
       }
 
       if (viewKey !== 'top') {
-        parts.push('<line x1="0" y1="' + originY + '" x2="' + vbW + '" y2="' + originY + '" stroke="#1E293B" stroke-width="1.5"/>');
+        parts.push('<line x1="' + x0 + '" y1="' + originY + '" x2="' + x1 + '" y2="' + originY + '" stroke="#1E293B" stroke-width="1.5"/>');
         parts.push('<text x="' + (vbW - 6) + '" y="' + (originY - 3) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="7" font-weight="800" fill="#1E293B" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.5px;stroke-linejoin:round;">FLOOR (0' + lenUnit() + ')</text>');
       }
 
@@ -3649,7 +3660,7 @@ function initWorksheet() {
 
           if (st.startH.show) {
             const yStartH = originY - stH;
-            parts.push('<line x1="0" y1="' + yStartH.toFixed(1) + '" x2="' + vbW + '" y2="' + yStartH.toFixed(1) + '" stroke="' + st.startH.color + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.startH.dash) + '"/>');
+            parts.push('<line x1="' + x0 + '" y1="' + yStartH.toFixed(1) + '" x2="' + x1 + '" y2="' + yStartH.toFixed(1) + '" stroke="' + st.startH.color + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.startH.dash) + '"/>');
             parts.push('<text x="' + (vbW - 14) + '" y="' + (yStartH - 3).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.6" font-weight="700" fill="' + st.startH.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">START/MAX H: ' + toDispLen(state.startH) + lenUnit() + '</text>');
           }
 
@@ -3657,7 +3668,7 @@ function initWorksheet() {
             state.obstacles.forEach(function(obs) {
               if (!obs.visible) return;
               const yObs = originY - (Number(obs.height) || 28) * pxPerIn;
-              parts.push('<line x1="0" y1="' + yObs.toFixed(1) + '" x2="' + vbW + '" y2="' + yObs.toFixed(1) + '" stroke="' + obs.color + '" stroke-width="1.2" stroke-dasharray="' + dashArrayFor(obs.dash) + '"/>');
+              parts.push('<line x1="' + x0 + '" y1="' + yObs.toFixed(1) + '" x2="' + x1 + '" y2="' + yObs.toFixed(1) + '" stroke="' + obs.color + '" stroke-width="1.2" stroke-dasharray="' + dashArrayFor(obs.dash) + '"/>');
               parts.push('<text x="16" y="' + (yObs + 8.5).toFixed(1) + '" font-family="ui-monospace,monospace" font-size="6.4" font-weight="700" fill="' + obs.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + escapeHtml(obs.name) + ' (' + toDispLen(obs.height) + lenUnit() + ')</text>');
             });
           }
@@ -3796,6 +3807,14 @@ function initWorksheet() {
         }
       }
 
+      if (viewKey === 'top' && !isPreview) {
+        const n = majorMult, bx = 26, by = vbH - 24;
+        for (let i = 0; i < n; i++) {
+          parts.push('<rect x="' + (bx + i * pxPerSq).toFixed(2) + '" y="' + by + '" width="' + pxPerSq.toFixed(2) + '" height="4" fill="' + (i % 2 ? '#FFFFFF' : '#1E293B') + '" stroke="#1E293B" stroke-width="0.75"/>');
+        }
+        parts.push('<text x="' + (bx + n * pxPerSq + 4).toFixed(2) + '" y="' + (by + 4.5) + '" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700" fill="#1E293B" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:2.5px;">' + fmtCleanNum(metrics.majorDisp) + lenUnit() + '</text>');
+      }
+
       svgEl.innerHTML = parts.join('');
     } catch (err) {
       console.error('SVG render error:', err);
@@ -3824,64 +3843,6 @@ function initWorksheet() {
     renderViewSvg($('prevSvgTop'), 'top', { isDetail: false, isPreview: true });
     renderViewSvg($('prevSvgFront'), 'front', { isDetail: false, isPreview: true });
     renderViewSvg($('prevSvgSide'), 'side', { isDetail: false, isPreview: true });
-
-    updateCalibratedScaleBar();
-    if (typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(updateCalibratedScaleBar);
-    }
-  }
-
-  function updateCalibratedScaleBar() {
-    const svgBar = $('svgGraphicScale');
-    const svgTop = $('svgTop');
-    if (!svgBar || !svgTop) return;
-
-    const isDetail = state.activeTab === 'worksheet' && state.worksheetMode === 'detail';
-    const metrics = computeScaleMetrics('top', { isDetail: isDetail, isPreview: false });
-    const rect = svgTop.getBoundingClientRect();
-    const renderedScale = (rect && rect.width > 20) ? (rect.width / metrics.vbW) : 1;
-    const pxPerMinorRendered = metrics.pxPerMinorSq * renderedScale;
-
-    if (!isFinite(pxPerMinorRendered) || pxPerMinorRendered <= 0) return;
-
-    let segCount = metrics.majorMult;
-    if (segCount * pxPerMinorRendered < 28) {
-      segCount = segCount * 2;
-    }
-    while (segCount * pxPerMinorRendered > 115 && segCount > 1) {
-      if (segCount % 2 === 0) segCount = segCount / 2;
-      else if (segCount === 5) segCount = 2;
-      else segCount = Math.max(1, Math.floor(segCount / 2));
-    }
-
-    const barWidthPx = segCount * pxPerMinorRendered;
-    const spanDisp = fmtCleanNum(+(segCount * metrics.minorDisp).toFixed(3));
-    const endLabel = spanDisp + lenUnit();
-    const leftPad = 8;
-    const rightPad = Math.max(24, endLabel.length * 4.5 + 8);
-    const totalW = Math.ceil(leftPad + barWidthPx + rightPad);
-
-    svgBar.setAttribute('width', String(totalW));
-    svgBar.setAttribute('height', '14');
-    svgBar.setAttribute('viewBox', '0 0 ' + totalW + ' 14');
-
-    const segs = [];
-    for (let i = 0; i < segCount; i++) {
-      const sx = leftPad + i * pxPerMinorRendered;
-      const isDark = (i % 2 === 0);
-      segs.push(
-        '<rect x="' + sx.toFixed(2) + '" y="5" width="' + pxPerMinorRendered.toFixed(2) + '" height="4" fill="' +
-        (isDark ? '#1E293B' : '#FFFFFF') + '" stroke="#1E293B" stroke-width="0.75"/>'
-      );
-    }
-
-    const endX = leftPad + barWidthPx;
-    segs.push('<line x1="' + leftPad + '" y1="3" x2="' + leftPad + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-    segs.push('<line x1="' + endX.toFixed(2) + '" y1="3" x2="' + endX.toFixed(2) + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-    segs.push('<text x="' + (leftPad - 2) + '" y="9.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">0</text>');
-    segs.push('<text x="' + (endX + 3).toFixed(2) + '" y="9.5" text-anchor="start" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">' + escapeHtml(endLabel) + '</text>');
-
-    svgBar.innerHTML = segs.join('');
   }
 
   function renderSummaryAndLegend() {
@@ -3936,8 +3897,6 @@ function initWorksheet() {
         'Scale: 1 sq = ' + fmtCleanNum(metrics.minorDisp) + ' ' + uLen +
         (isDetail ? ' (' + metrics.zoom.toFixed(1) + '\u00d7)' : '');
     }
-
-    updateCalibratedScaleBar();
 
     const projSym = $('projSymbolSlot');
     if (projSym) {
@@ -4007,7 +3966,17 @@ function initWorksheet() {
       );
     });
 
-    tbody.innerHTML = html.join('');
+    const limit = state.orientation === 'landscape' ? 8 : 10;
+    tbody.innerHTML = html.slice(0, limit).join('');
+    const cont = $('bomContinuation');
+    if (cont) {
+      const more = html.length > limit;
+      $('bomBodyCont').innerHTML = html.slice(limit).join('');
+      $('bomContHead').innerHTML = more ? document.querySelector('#sheet .bom-table thead').innerHTML.replace(/ id="[^"]*"/g, '') : '';
+      cont.classList.toggle('hidden', !more);
+      cont.classList.toggle('mode-portrait', state.orientation !== 'landscape');
+      cont.classList.toggle('mode-landscape', state.orientation === 'landscape');
+    }
     recalcBomTotals();
   }
 
@@ -4016,7 +3985,7 @@ function initWorksheet() {
     let totalDisp = 0;
     let hasAnyWeight = false;
 
-    const trs = document.querySelectorAll('#bomBody tr');
+    const trs = document.querySelectorAll('#bomBody tr, #bomBodyCont tr');
     state.bomRows.forEach(function(row, idx) {
       const q = parseFloat(row.qty);
       const w = parseFloat(row.unitWt);
@@ -4289,12 +4258,12 @@ function initWorksheet() {
     syncStudentMetaInputs();
     updateChromeAndLayout();
     renderSummaryAndLegend();
+    renderBomTable();
     renderAllOrthographicViews();
     renderNotesRuleLines();
     if (typeof window.requestAnimationFrame === 'function') {
       window.requestAnimationFrame(renderNotesRuleLines);
     }
-    renderBomTable();
     syncSetupFormValues();
     renderObstaclesTable();
     renderGamePiecesTables();
@@ -4612,7 +4581,8 @@ function initWorksheet() {
       saveState();
       renderBomTable();
     });
-    bind('bomBody', 'input', function(e) {
+    ['bomBody', 'bomBodyCont'].forEach(function(bodyId) {
+    bind(bodyId, 'input', function(e) {
       const tr = e.target.closest('tr[data-bom-idx]');
       if (!tr) return;
       const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
@@ -4623,7 +4593,9 @@ function initWorksheet() {
         recalcBomTotals();
       }
     });
-    bind('bomBody', 'change', function(e) {
+    });
+    ['bomBody', 'bomBodyCont'].forEach(function(bodyId) {
+    bind(bodyId, 'change', function(e) {
       const tr = e.target.closest('tr[data-bom-idx]');
       if (!tr) return;
       const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
@@ -4637,7 +4609,9 @@ function initWorksheet() {
         saveState();
       }
     });
-    bind('bomBody', 'click', function(e) {
+    });
+    ['bomBody', 'bomBodyCont'].forEach(function(bodyId) {
+    bind(bodyId, 'click', function(e) {
       const btn = e.target.closest('[data-action="del-bom"]');
       if (!btn) return;
       const idx = parseInt(btn.getAttribute('data-bom-idx'), 10);
@@ -4645,6 +4619,7 @@ function initWorksheet() {
       else state.bomRows[0] = { desc: '', qty: '', mfg: '', notes: '', unitWt: '' };
       saveState();
       renderBomTable();
+    });
     });
 
     // Setup Season Rules Inputs
@@ -4960,8 +4935,14 @@ function initWorksheet() {
     window.addEventListener('pointerup', handleWindowPointerUp);
     window.addEventListener('pointercancel', handleWindowPointerUp);
     function handleLayoutSync() {
-      updateCalibratedScaleBar();
       renderNotesRuleLines();
+    }
+    if (typeof ResizeObserver === 'function' && $('svgTop')) {
+      new ResizeObserver(function() {
+        const b = $('svgTop').parentElement;
+        if (dragSession || b.clientWidth < 20 || window.matchMedia('print').matches) return;
+        renderAllOrthographicViews();
+      }).observe($('svgTop').parentElement);
     }
     window.addEventListener('resize', handleLayoutSync);
     window.addEventListener('beforeprint', handleLayoutSync);
