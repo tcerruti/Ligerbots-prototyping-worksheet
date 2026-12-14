@@ -616,6 +616,8 @@ a.app-brand-link:hover {
 .sheet textarea,
 .sheet select {
   color-scheme: light only;
+  appearance: none;
+  -webkit-appearance: none;
   background-color: #FFFFFF !important;
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;
@@ -978,12 +980,38 @@ a.app-brand-link:hover {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
 
-.notes-textarea {
-  color-scheme: light only;
+.notes-body {
+  position: relative;
   flex: 1 1 0;
+  min-height: 0;
+  background-color: #FFFFFF !important;
+  overflow: hidden;
+}
+
+.notes-lines-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sheet .notes-textarea {
+  color-scheme: light only;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
   border: none;
   resize: none;
   outline: none;
@@ -993,15 +1021,9 @@ a.app-brand-link:hover {
   line-height: 17px;
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;
-  background-color: #FFFFFF !important;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 16px,
-    #CBD5E1 16px,
-    #CBD5E1 17px
-  );
-  background-attachment: local;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
 }
 
 /* Parts & Weight Manifest (BOM) */
@@ -1092,6 +1114,38 @@ a.app-brand-link:hover {
 .bom-table td input.mono-num {
   font-family: var(--font-mono);
   text-align: center;
+}
+
+.sheet .bom-table td select.bom-mfg-select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background-color: transparent !important;
+  font-family: var(--font-sans);
+  font-size: 7.2pt;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  padding: 0 13px 0 2px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  background-size: 8px 5px;
+}
+
+.sheet .bom-table td select.bom-mfg-select.is-empty {
+  color: #94A3B8 !important;
+  -webkit-text-fill-color: #94A3B8 !important;
+}
+
+.bom-mfg-print-val {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: 7.2pt;
+  color: #111827;
+  padding: 0 2px;
 }
 
 .bom-idx-cell {
@@ -1662,7 +1716,7 @@ a.app-brand-link:hover {
   }
 
   .sheet,
-  .sheet textarea,
+  .sheet .notes-body,
   .sheet input,
   .sheet select,
   .sheet td {
@@ -1672,8 +1726,38 @@ a.app-brand-link:hover {
     -webkit-text-fill-color: #111827 !important;
   }
 
+  .sheet input,
+  .sheet textarea,
+  .sheet select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: none !important;
+  }
+
+  .sheet .notes-textarea {
+    color-scheme: light only !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-attachment: scroll !important;
+    overflow: hidden !important;
+  }
+
   .sheet .bom-table tbody tr:nth-child(even) td {
     background-color: #F8FAFC !important;
+  }
+
+  .sheet .bom-table td input {
+    background-color: transparent !important;
+  }
+
+  .sheet .bom-table td select.bom-mfg-select {
+    display: none !important;
+  }
+
+  .sheet .bom-table td .bom-mfg-print-val {
+    display: inline !important;
   }
 
   .sheet .bom-table tfoot td {
@@ -2015,7 +2099,10 @@ a.app-brand-link:hover {
           <span>HOW IT WORKS &amp; DESIGN NOTES</span>
           <span class="view-axis">Actuation / Interfaces</span>
         </div>
-        <textarea id="notesField" class="notes-textarea" placeholder="Describe mechanism operation, motor/pneumatic actuation, sensors, mounting points, and key tolerances..."></textarea>
+        <div id="notesBody" class="notes-body">
+          <svg id="notesLinesSvg" class="notes-lines-svg" width="100%" height="100%" overflow="hidden" aria-hidden="true"></svg>
+          <textarea id="notesField" class="notes-textarea" placeholder="Describe mechanism operation, motor/pneumatic actuation, sensors, mounting points, and key tolerances..."></textarea>
+        </div>
       </section>
 
       <!-- FRONT / BACK VIEW (X-AXIS) -->
@@ -2053,25 +2140,25 @@ a.app-brand-link:hover {
           <thead>
             <tr>
               <th style="width: 4%; text-align: center;">#</th>
-              <th style="width: 38%;">Part / Mechanism / COTS Item</th>
-              <th style="width: 7%; text-align: center;">Qty</th>
-              <th id="thUnitWt" style="width: 11%; text-align: center;">Unit Wt (lb)</th>
-              <th id="thTotalWt" style="width: 11%; text-align: center;">Total (lb)</th>
-              <th style="width: 27%;">Notes / Material</th>
+              <th style="width: 31%;">Part / Mechanism Description</th>
+              <th style="width: 6%; text-align: center;">Qty</th>
+              <th style="width: 16%;">Mfg / Source</th>
+              <th style="width: 21%;">Material / Spec</th>
+              <th id="thUnitWt" style="width: 10%; text-align: center;">Unit Wt (lb)</th>
+              <th id="thTotalWt" style="width: 10%; text-align: center;">Total Wt (lb)</th>
               <th class="bom-del-col" style="width: 2%; text-align: center;"></th>
             </tr>
           </thead>
           <tbody id="bomBody"></tbody>
           <tfoot>
             <tr>
-              <td colspan="4" style="text-align: right;">
+              <td colspan="6" style="text-align: right;">
                 Manifest Total:
                 <span id="weightStatusBadge" class="weight-status weight-ok print-blank">OK (15.00 lb left)</span>
               </td>
               <td id="bomTotalCell" style="text-align: center; font-family: var(--font-mono);">
                 <span id="bomTotalText" class="print-blank">0.00 lb</span>
               </td>
-              <td></td>
               <td class="bom-del-col"></td>
             </tr>
           </tfoot>
@@ -2309,41 +2396,41 @@ a.app-brand-link:hover {
           <label class="proj-card" data-proj="third-angle">
             <input type="radio" name="setupProjMode" value="third-angle">
             <div>
-            <div class="proj-card-title">Option B &mdash; CAD / Third-Angle Projection (Drafting Standard)</div>
-            <div class="proj-card-desc">Standard engineering &amp; CAD layout (Onshape/SolidWorks). Front faces DOWN on the Top View so Left and Right align directly with the Front View.</div>
-          </div>
-        </label>
-      </div>
-      <div class="grad-panel">
-        <div class="grad-panel-title">Grid &amp; Axis Graduation (ASME Y14.5 / ISO 128)</div>
-        <div class="grad-controls-row">
-          <label class="grad-check">
-            <input type="checkbox" id="cfgShowMajorTicks" checked>
-            Major Ticks
-            <span id="lblCfgMajorTickSize" class="tick-size-badge">10 in</span>
+              <div class="proj-card-title">Option B &mdash; CAD / Third-Angle Projection (Drafting Standard)</div>
+              <div class="proj-card-desc">Standard engineering &amp; CAD layout (Onshape/SolidWorks). Front faces DOWN on the Top View so Left and Right align directly with the Front View.</div>
+            </div>
           </label>
-          <label id="lblCfgTickNumWrap" class="grad-check">
-            <input type="checkbox" id="cfgShowTickNumbers" checked>
-            Tick Numbers
-          </label>
-          <label class="grad-check">
-            <input type="checkbox" id="cfgShowMinorTicks" checked>
-            Minor Ticks
-            <span id="lblCfgMinorTickSize" class="tick-size-badge">2 in</span>
-          </label>
-          <div class="grad-style-wrap">
-            <label for="cfgGridLineStyle">Grid Line Style:</label>
-            <select id="cfgGridLineStyle">
-              <option value="both">Major + Minor Grid</option>
-              <option value="major">Major Grid Only</option>
-              <option value="none">No Grid (Ticks &amp; Centerlines Only)</option>
-            </select>
+        </div>
+        <div class="grad-panel">
+          <div class="grad-panel-title">Grid &amp; Axis Graduation (ASME Y14.5 / ISO 128)</div>
+          <div class="grad-controls-row">
+            <label class="grad-check">
+              <input type="checkbox" id="cfgShowMajorTicks" checked>
+              Major Ticks
+              <span id="lblCfgMajorTickSize" class="tick-size-badge">10 in</span>
+            </label>
+            <label id="lblCfgTickNumWrap" class="grad-check">
+              <input type="checkbox" id="cfgShowTickNumbers" checked>
+              Tick Numbers
+            </label>
+            <label class="grad-check">
+              <input type="checkbox" id="cfgShowMinorTicks" checked>
+              Minor Ticks
+              <span id="lblCfgMinorTickSize" class="tick-size-badge">2 in</span>
+            </label>
+            <div class="grad-style-wrap">
+              <label for="cfgGridLineStyle">Grid Line Style:</label>
+              <select id="cfgGridLineStyle">
+                <option value="both">Major + Minor Grid</option>
+                <option value="major">Major Grid Only</option>
+                <option value="none">No Grid (Ticks &amp; Centerlines Only)</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Card 3: Constraint Display & Styling -->
+      <!-- Card 3: Constraint Display & Styling -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Constraint Display &amp; Styling</h3>
@@ -2456,7 +2543,7 @@ a.app-brand-link:hover {
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+function initWorksheet() {
   'use strict';
 
   const $ = function(id) { return document.getElementById(id); };
@@ -2476,6 +2563,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const IN_TO_CM = 2.54;
   const LB_TO_KG = 0.45359237;
+
+  const BOM_MFG_GROUPS = [
+    { label: 'Acquisition', options: ['COTS', 'Team Stock'] },
+    { label: 'Machining', options: ['CNC', 'Mill', 'Lathe'] },
+    { label: 'Additive & Sheet Cutting', options: ['3D Print', 'Laser Cut', 'Waterjet'] },
+    { label: 'Shop Fab & Prototyping', options: ['Woodshop', 'Sheet Metal', 'Hand Fab', 'Welded'] },
+    { label: 'External / Other', options: ['Outsourced', 'Other'] }
+  ];
 
   // Roaring black-and-white LigerBots head emblem (locked 240x205 aspect ratio)
   const DEFAULT_LIGERBOTS_LOGO_SVG =
@@ -2616,12 +2711,12 @@ document.addEventListener('DOMContentLoaded', function() {
       notes: ''
     },
     bomRows: [
-      { desc: '', qty: '', unitWt: '', notes: '' },
-      { desc: '', qty: '', unitWt: '', notes: '' },
-      { desc: '', qty: '', unitWt: '', notes: '' },
-      { desc: '', qty: '', unitWt: '', notes: '' },
-      { desc: '', qty: '', unitWt: '', notes: '' },
-      { desc: '', qty: '', unitWt: '', notes: '' }
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
+      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' }
     ]
   };
 
@@ -2755,11 +2850,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (Array.isArray(raw.bomRows) && raw.bomRows.length > 0) {
       base.bomRows = raw.bomRows.map(function(r) {
+        const mfgVal = (r.mfg !== undefined && r.mfg !== null && String(r.mfg).trim() !== '')
+          ? String(r.mfg).trim()
+          : (r.type === 'COTS' ? 'COTS' : '');
         return {
           desc: r.desc || '',
           qty: r.qty !== undefined ? r.qty : '',
-          unitWt: r.unitWt !== undefined ? r.unitWt : '',
-          notes: r.notes !== undefined ? r.notes : (r.mfg ? (r.type ? r.type + ' / ' + r.mfg : r.mfg) : '')
+          mfg: mfgVal,
+          notes: r.notes !== undefined ? r.notes : '',
+          unitWt: r.unitWt !== undefined ? r.unitWt : ''
         };
       });
     }
@@ -3711,56 +3810,60 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function updateCalibratedScaleBar() {
-    const svgBar = $('svgGraphicScale');
-    const svgTop = $('svgTop');
-    if (!svgBar || !svgTop) return;
+    try {
+      const svgBar = $('svgGraphicScale');
+      const svgTop = $('svgTop');
+      if (!svgBar || !svgTop) return;
 
-    const isDetail = state.activeTab === 'worksheet' && state.worksheetMode === 'detail';
-    const metrics = computeScaleMetrics('top', { isDetail: isDetail, isPreview: false });
-    const rect = svgTop.getBoundingClientRect();
-    const renderedScale = (rect && rect.width > 20) ? (rect.width / metrics.vbW) : 1;
-    const pxPerMinorRendered = metrics.pxPerMinorSq * renderedScale;
+      const isDetail = state.activeTab === 'worksheet' && state.worksheetMode === 'detail';
+      const metrics = computeScaleMetrics('top', { isDetail: isDetail, isPreview: false });
+      const rect = svgTop.getBoundingClientRect();
+      const renderedScale = (rect && rect.width > 20) ? (rect.width / metrics.vbW) : 1;
+      const pxPerMinorRendered = metrics.pxPerMinorSq * renderedScale;
 
-    if (!isFinite(pxPerMinorRendered) || pxPerMinorRendered <= 0) return;
+      if (!isFinite(pxPerMinorRendered) || pxPerMinorRendered <= 0) return;
 
-    let segCount = metrics.majorMult;
-    if (segCount * pxPerMinorRendered < 28) {
-      segCount = segCount * 2;
+      let segCount = metrics.majorMult;
+      if (segCount * pxPerMinorRendered < 28) {
+        segCount = segCount * 2;
+      }
+      while (segCount * pxPerMinorRendered > 115 && segCount > 1) {
+        if (segCount % 2 === 0) segCount = segCount / 2;
+        else if (segCount === 5) segCount = 2;
+        else segCount = Math.max(1, Math.floor(segCount / 2));
+      }
+
+      const barWidthPx = segCount * pxPerMinorRendered;
+      const spanDisp = fmtCleanNum(+(segCount * metrics.minorDisp).toFixed(3));
+      const endLabel = spanDisp + lenUnit();
+      const leftPad = 8;
+      const rightPad = Math.max(24, endLabel.length * 4.5 + 8);
+      const totalW = Math.ceil(leftPad + barWidthPx + rightPad);
+
+      svgBar.setAttribute('width', String(totalW));
+      svgBar.setAttribute('height', '14');
+      svgBar.setAttribute('viewBox', '0 0 ' + totalW + ' 14');
+
+      const segs = [];
+      for (let i = 0; i < segCount; i++) {
+        const sx = leftPad + i * pxPerMinorRendered;
+        const isDark = (i % 2 === 0);
+        segs.push(
+          '<rect x="' + sx.toFixed(2) + '" y="5" width="' + pxPerMinorRendered.toFixed(2) + '" height="4" fill="' +
+          (isDark ? '#1E293B' : '#FFFFFF') + '" stroke="#1E293B" stroke-width="0.75"/>'
+        );
+      }
+
+      const endX = leftPad + barWidthPx;
+      segs.push('<line x1="' + leftPad + '" y1="3" x2="' + leftPad + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
+      segs.push('<line x1="' + endX.toFixed(2) + '" y1="3" x2="' + endX.toFixed(2) + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
+      segs.push('<text x="' + (leftPad - 2) + '" y="9.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">0</text>');
+      segs.push('<text x="' + (endX + 3).toFixed(2) + '" y="9.5" text-anchor="start" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">' + escapeHtml(endLabel) + '</text>');
+
+      svgBar.innerHTML = segs.join('');
+    } catch (err) {
+      console.error('Scale bar render error:', err);
     }
-    while (segCount * pxPerMinorRendered > 115 && segCount > 1) {
-      if (segCount % 2 === 0) segCount = segCount / 2;
-      else if (segCount === 5) segCount = 2;
-      else segCount = Math.max(1, Math.floor(segCount / 2));
-    }
-
-    const barWidthPx = segCount * pxPerMinorRendered;
-    const spanDisp = fmtCleanNum(+(segCount * metrics.minorDisp).toFixed(3));
-    const endLabel = spanDisp + lenUnit();
-    const leftPad = 8;
-    const rightPad = Math.max(24, endLabel.length * 4.5 + 8);
-    const totalW = Math.ceil(leftPad + barWidthPx + rightPad);
-
-    svgBar.setAttribute('width', String(totalW));
-    svgBar.setAttribute('height', '14');
-    svgBar.setAttribute('viewBox', '0 0 ' + totalW + ' 14');
-
-    const segs = [];
-    for (let i = 0; i < segCount; i++) {
-      const sx = leftPad + i * pxPerMinorRendered;
-      const isDark = (i % 2 === 0);
-      segs.push(
-        '<rect x="' + sx.toFixed(2) + '" y="5" width="' + pxPerMinorRendered.toFixed(2) + '" height="4" fill="' +
-        (isDark ? '#1E293B' : '#FFFFFF') + '" stroke="#1E293B" stroke-width="0.75"/>'
-      );
-    }
-
-    const endX = leftPad + barWidthPx;
-    segs.push('<line x1="' + leftPad + '" y1="3" x2="' + leftPad + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-    segs.push('<line x1="' + endX.toFixed(2) + '" y1="3" x2="' + endX.toFixed(2) + '" y2="11" stroke="#1E293B" stroke-width="0.9"/>');
-    segs.push('<text x="' + (leftPad - 2) + '" y="9.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">0</text>');
-    segs.push('<text x="' + (endX + 3).toFixed(2) + '" y="9.5" text-anchor="start" font-family="ui-monospace,monospace" font-size="6" font-weight="700" fill="#1E293B">' + escapeHtml(endLabel) + '</text>');
-
-    svgBar.innerHTML = segs.join('');
   }
 
   function renderSummaryAndLegend() {
@@ -3833,10 +3936,31 @@ document.addEventListener('DOMContentLoaded', function() {
   // =========================================================================
   // PARTS & WEIGHT MANIFEST + SMART PRINTED WEIGHT TOTALS
   // =========================================================================
+  function buildMfgOptionsHtml(selectedVal) {
+    const sel = String(selectedVal || '');
+    let found = (sel === '');
+    const parts = ['<option value=""' + (sel === '' ? ' selected' : '') + '>Select&hellip;</option>'];
+
+    BOM_MFG_GROUPS.forEach(function(grp) {
+      parts.push('<optgroup label="' + escapeHtml(grp.label) + '">');
+      grp.options.forEach(function(opt) {
+        const isSel = (opt === sel);
+        if (isSel) found = true;
+        parts.push('<option value="' + escapeHtml(opt) + '"' + (isSel ? ' selected' : '') + '>' + escapeHtml(opt) + '</option>');
+      });
+      parts.push('</optgroup>');
+    });
+
+    if (sel && !found) {
+      parts.push('<option value="' + escapeHtml(sel) + '" selected>' + escapeHtml(sel) + '</option>');
+    }
+    return parts.join('');
+  }
+
   function renderBomTable() {
     const uWt = wtUnit();
     if ($('thUnitWt')) $('thUnitWt').textContent = 'Unit Wt (' + uWt + ')';
-    if ($('thTotalWt')) $('thTotalWt').textContent = 'Total (' + uWt + ')';
+    if ($('thTotalWt')) $('thTotalWt').textContent = 'Total Wt (' + uWt + ')';
     if ($('bomBudgetLabel')) {
       $('bomBudgetLabel').textContent =
         'BUDGET: ' + toDispWt(state.subWt) + ' ' + uWt.toUpperCase() + ' / ROBOT: ' + toDispWt(state.maxWt) + ' ' + uWt.toUpperCase();
@@ -3847,14 +3971,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const html = [];
 
     state.bomRows.forEach(function(row, idx) {
+      const mfgVal = row.mfg || '';
       html.push(
         '<tr data-bom-idx="' + idx + '">' +
         '<td class="bom-idx-cell">' + (idx + 1) + '</td>' +
-        '<td><input type="text" data-bom-field="desc" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or COTS item..."></td>' +
+        '<td><input type="text" data-bom-field="desc" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or sub-assembly..."></td>' +
         '<td><input type="number" class="mono-num" data-bom-field="qty" step="1" min="0" value="' + escapeHtml(row.qty) + '"></td>' +
+        '<td>' +
+          '<select class="bom-mfg-select' + (mfgVal ? '' : ' is-empty') + '" data-bom-field="mfg" aria-label="Manufacturing or source">' +
+            buildMfgOptionsHtml(mfgVal) +
+          '</select>' +
+          '<span class="bom-mfg-print-val">' + escapeHtml(mfgVal) + '</span>' +
+        '</td>' +
+        '<td><input type="text" data-bom-field="notes" value="' + escapeHtml(row.notes) + '" placeholder="Material, stock size, or P/N..."></td>' +
         '<td><input type="number" class="mono-num" data-bom-field="unitWt" step="0.01" min="0" value="' + escapeHtml(row.unitWt) + '"></td>' +
         '<td class="bom-row-total"><span class="empty-dash print-blank">&mdash;</span></td>' +
-        '<td><input type="text" data-bom-field="notes" value="' + escapeHtml(row.notes) + '" placeholder="Material / COTS / mfg..."></td>' +
         '<td class="bom-del-col"><button type="button" class="bom-del-btn" data-action="del-bom" data-bom-idx="' + idx + '" title="Remove row">&times;</button></td>' +
         '</tr>'
       );
@@ -4122,6 +4253,27 @@ document.addEventListener('DOMContentLoaded', function() {
     if ($('notesField')) $('notesField').value = state.studentMeta.notes || '';
   }
 
+  function renderNotesRuleLines() {
+    try {
+      const svg = $('notesLinesSvg');
+      const body = $('notesBody');
+      if (!svg) return;
+      const h = (body && body.clientHeight > 20)
+        ? body.clientHeight
+        : (state.orientation === 'landscape' ? 140 : 300);
+      const lines = [];
+      for (let y = 17; y <= h - 3; y += 17) {
+        lines.push(
+          '<line x1="0" y1="' + y + '" x2="100%" y2="' + y +
+          '" stroke="#CBD5E1" stroke-width="0.9"/>'
+        );
+      }
+      svg.innerHTML = lines.join('');
+    } catch (err) {
+      console.error('Notes rule lines render error:', err);
+    }
+  }
+
   function renderAll() {
     renderTeamBrandBlock();
     renderSheetHeaderBranding();
@@ -4129,6 +4281,10 @@ document.addEventListener('DOMContentLoaded', function() {
     updateChromeAndLayout();
     renderSummaryAndLegend();
     renderAllOrthographicViews();
+    renderNotesRuleLines();
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(renderNotesRuleLines);
+    }
     renderBomTable();
     syncSetupFormValues();
     renderObstaclesTable();
@@ -4443,7 +4599,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // BOM Table Delegated Events
     bind('btnAddBomRow', 'click', function() {
-      state.bomRows.push({ desc: '', qty: '', unitWt: '', notes: '' });
+      state.bomRows.push({ desc: '', qty: '', mfg: '', notes: '', unitWt: '' });
+      saveState();
+      renderBomTable();
+    });
+    bind('bomBody', 'input', function(e) {
+      const tr = e.target.closest('tr[data-bom-idx]');
+      if (!tr) return;
+      const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
+      const field = e.target.getAttribute('data-bom-field');
+      if (state.bomRows[idx] && field) {
+        state.bomRows[idx][field] = e.target.value;
+        saveState();
+        recalcBomTotals();
+      }
+    });
+    bind('bomBody', 'change', function(e) {
+      const tr = e.target.closest('tr[data-bom-idx]');
+      if (!tr) return;
+      const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
+      const field = e.target.getAttribute('data-bom-field');
+      if (state.bomRows[idx] && field === 'mfg') {
+        const val = e.target.value || '';
+        state.bomRows[idx].mfg = val;
+        e.target.classList.toggle('is-empty', !val);
+        const printSpan = tr.querySelector('.bom-mfg-print-val');
+        if (printSpan) printSpan.textContent = val;
+        saveState();
+      }
+    });
+    bind('bomBody', 'click', function(e) {
+      const btn = e.target.closest('[data-action="del-bom"]');
+      if (!btn) return;
+      const idx = parseInt(btn.getAttribute('data-bom-idx'), 10);
+      if (state.bomRows.length > 1) state.bomRows.splice(idx, 1);
+      else state.bomRows[0] = { desc: '', qty: '', mfg: '', notes: '', unitWt: '' };
       saveState();
       renderBomTable();
     });
@@ -4780,9 +4970,14 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('pointermove', handleWindowPointerMove);
     window.addEventListener('pointerup', handleWindowPointerUp);
     window.addEventListener('pointercancel', handleWindowPointerUp);
-    window.addEventListener('resize', updateCalibratedScaleBar);
-    window.addEventListener('beforeprint', updateCalibratedScaleBar);
-    window.addEventListener('afterprint', updateCalibratedScaleBar);
+
+    function handleLayoutSync() {
+      updateCalibratedScaleBar();
+      renderNotesRuleLines();
+    }
+    window.addEventListener('resize', handleLayoutSync);
+    window.addEventListener('beforeprint', handleLayoutSync);
+    window.addEventListener('afterprint', handleLayoutSync);
   }
 
   // Bootstrap inside try/catch
@@ -4793,7 +4988,13 @@ document.addEventListener('DOMContentLoaded', function() {
   } catch (err) {
     console.error('Worksheet initialization error:', err);
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initWorksheet);
+} else {
+  initWorksheet();
+}
 </script>
 </body>
 </html>
