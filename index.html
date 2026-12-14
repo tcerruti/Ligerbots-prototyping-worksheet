@@ -2368,7 +2368,7 @@ a.app-brand-link:hover {
           <div class="field">
             <label>Team Name Display Style</label>
             <select id="cfgTeamNameStyle">
-              <option value="wordmark">Official Wordmark Graphic</option>
+              <option value="wordmark">Official Wordmark</option>
               <option value="sans">Standard Sans-Serif</option>
               <option value="geometric">Geometric Display (Avant Garde)</option>
             </select>
@@ -2393,7 +2393,7 @@ a.app-brand-link:hover {
           <div class="asset-upload-card">
             <div id="setupWordmarkPreview" class="wordmark-preview-box"></div>
             <div class="asset-upload-actions">
-              <span class="asset-upload-label">Wordmark Graphic</span>
+              <span class="asset-upload-label">Wordmark</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <label class="btn btn-outline" style="cursor:pointer;padding:4px 8px;font-size:11px;">
                   Upload Wordmark
@@ -2617,24 +2617,19 @@ function initWorksheet() {
     '<path fill="#FFFFFF" d="M 74 149 L 81 164 C 91 167 103 167 113 164 L 120 148 L 126 169 C 110 177 84 177 68 169 Z"/>' +
     '</svg>';
 
-  // Custom LIGERBOTS vector wordmark matching geometric stencil cuts & 45-deg terminals
+  // LigerBots wordmark: one path per letter, viewBox cropped to the artwork so it centers exactly
   const DEFAULT_LIGERBOTS_WORDMARK_SVG =
-    '<svg viewBox="0 0 540 96" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="LIGERBOTS">' +
-    '<g fill="#E7731F">' +
-    '<polygon points="4,22 22,4 22,74 52,74 52,92 4,92"/>' +
-    '<polygon points="58,40 74,24 74,92 58,92"/>' +
-    '<polygon points="104,24 142,24 128,38 92,38"/>' +
-    '<path d="M 88,42 L 102,42 L 102,68 C 102,74 106,77 113,77 L 124,77 L 124,63 L 112,63 L 112,49 L 140,49 L 140,92 L 109,92 C 93,92 84,82 84,67 L 84,46 Z"/>' +
-    '<polygon points="164,24 202,24 188,38 152,38"/>' +
-    '<polygon points="148,42 164,42 164,51 190,51 190,64 164,64 164,77 198,77 198,92 148,92"/>' +
-    '<polygon points="222,24 256,24 242,38 210,38"/>' +
-    '<path d="M 206,42 L 222,42 L 222,92 L 206,92 Z M 225,42 L 252,42 C 266,42 273,49 273,60 C 273,68 268,74 260,77 L 275,92 L 254,92 L 240,76 L 225,76 L 225,63 L 249,63 C 254,63 257,61 257,57 C 257,54 254,52 249,52 L 225,52 Z"/>' +
-    '<polygon points="282,22 300,4 300,92 282,92"/>' +
-    '<path d="M 305,4 L 335,4 C 351,4 360,12 360,25 C 360,34 355,41 347,44 C 358,47 364,55 364,67 C 364,82 353,92 335,92 L 305,92 L 305,75 L 333,75 C 341,75 346,71 346,65 C 346,59 341,55 333,55 L 305,55 L 305,38 L 331,38 C 338,38 342,34 342,28 C 342,22 338,19 331,19 L 305,19 Z"/>' +
-    '<path fill-rule="evenodd" d="M 404,23 C 425,23 440,38 440,58 C 440,78 425,93 404,93 C 383,93 368,78 368,58 C 368,38 383,23 404,23 Z M 404,38 C 392,38 384,46 384,58 C 384,70 392,78 404,78 C 416,78 424,70 424,58 C 424,46 416,38 404,38 Z"/>' +
-    '<polygon points="454,24 494,24 480,38 440,38"/>' +
-    '<polygon points="459,41 475,41 475,92 459,92"/>' +
-    '<path d="M 512,24 L 538,24 L 524,38 L 511,38 C 506,38 503,40 503,44 C 503,48 507,50 516,52 C 531,55 538,62 538,73 C 538,85 528,92 511,92 L 484,92 L 494,78 L 512,78 C 518,78 522,76 522,72 C 522,68 518,65 509,63 C 494,60 487,53 487,43 C 487,31 497,24 512,24 Z"/>' +
+    '<svg viewBox="76 7 1856 302" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LigerBots">' +
+    '<g fill="#E7731F" fill-rule="evenodd">' +
+    '<path d="M76,89 L158,7 V231 H266 V307 H76 Z"/>' +
+    '<path d="M287,133 L353,67 V307 H287 Z"/>' +
+    '<path d="M637,68 L575,130 H500 C464,130 436,157 436,189 C436,220 460,246 490,246 H515 V158 H575 V307 H485 C422,307 372,253 372,190 C372,122 432,68 505,68 Z"/>' +
+    '<path d="M669,68 H816 L754,130 H669 V158 H755 V218 H669 V246 H755 V307 H603 V133 Z"/>' +
+    '<path d="M850,68 H915 C963,68 993,98 993,143 C993,168 983,189 964,204 L991,231 V309 L863,181 H897 C915,181 925,171 925,156 C925,140 915,130 897,130 H850 V307 H784 V133 Z"/>' +
+    '<path d="M1097,8 H1180 C1238,8 1276,45 1276,102 C1276,122 1270,141 1260,156 C1270,172 1276,191 1276,212 C1276,268 1236,307 1180,307 H1117 V231 H1177 C1188,231 1196,222 1196,213 C1196,203 1188,196 1177,196 L1117,195 V122 L1177,121 C1188,121 1196,113 1196,103 C1196,94 1188,86 1177,86 H1097 V307 H1014 V90 Z"/>' +
+    '<path d="M1413.5,63 C1484,63 1537,115 1537,186 C1537,256 1484,309 1413.5,309 C1343,309 1290,256 1290,186 C1290,115 1343,63 1413.5,63 Z M1412.5,126.5 C1378,126.5 1353,152 1353,186 C1353,220 1378,245.5 1412.5,245.5 C1447,245.5 1472,220 1472,186 C1472,152 1447,126.5 1412.5,126.5 Z"/>' +
+    '<path d="M1590,68 H1737 L1675,130 H1654 V307 H1588 V130 H1527 Z"/>' +
+    '<path d="M1932,68 L1870,130 H1783 C1773,130 1768,136 1768,143 C1768,152 1775,158 1790,158 C1838,158 1872,188 1872,231 C1872,274 1842,307 1800,307 H1704 V246 H1790 C1800,246 1805,240 1805,232 C1805,224 1800,218 1785,218 C1740,217 1707,184 1707,141 C1707,98 1740,68 1783,68 Z"/>' +
     '</g>' +
     '</svg>';
 
@@ -3145,7 +3140,7 @@ function initWorksheet() {
       '<div class="app-brand-inline">' +
         nameHtml +
         '<span class="brand-sep" aria-hidden="true"></span>' +
-        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v3.4</span>' +
+        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v3.5</span>' +
       '</div>';
 
     if (url) {
