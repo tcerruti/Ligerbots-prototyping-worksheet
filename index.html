@@ -58,9 +58,7 @@ html, body {
   display: none !important;
 }
 
-/* ========================================================================= */
-/* ROW 1: GLOBAL APPLICATION HEADER (.no-print, sticky top)                  */
-/* ========================================================================= */
+/* App header (screen only) */
 .app-header {
   position: sticky;
   top: 0;
@@ -205,9 +203,7 @@ a.app-brand-link:hover {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* ========================================================================= */
-/* ROW 2: CONTEXTUAL WORKSPACE BAR & CONNECTED FOLDER SUB-TABS (.no-print)   */
-/* ========================================================================= */
+/* Tab bar and actions (screen only) */
 .workspace-bar {
   background-color: var(--slate-100);
   border-bottom: 1px solid var(--slate-300);
@@ -413,9 +409,7 @@ a.app-brand-link:hover {
   display: inline-block;
 }
 
-/* ========================================================================= */
-/* CUSTOM CONFIRMATION MODAL & TOAST (.no-print)                             */
-/* ========================================================================= */
+/* Confirmation dialog and toast (screen only) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -482,16 +476,38 @@ a.app-brand-link:hover {
   transform: translateY(0);
 }
 
-/* ========================================================================= */
-/* WORKSPACE & ROW 3 UNIFIED CONTROL STRIP                                   */
-/* ========================================================================= */
+/* Workspace and the control strip above the sheet */
 .workspace {
   padding: 14px 16px 36px 16px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   overflow-x: auto;
+}
+
+/* Centre with auto margins rather than align-items:center, so a sheet wider than the
+   window can still be scrolled to its left edge. */
+.workspace > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+label.btn:focus-within {
+  outline: 2px solid var(--liger-blue);
+  outline-offset: 2px;
 }
 
 .detail-controls-wrap {
@@ -593,9 +609,7 @@ a.app-brand-link:hover {
   font-size: 12px;
 }
 
-/* ========================================================================= */
-/* PRINTABLE SHEET                                                           */
-/* ========================================================================= */
+/* The printable sheet */
 .sheet {
   color-scheme: light only;
   background-color: #FFFFFF !important;
@@ -973,6 +987,7 @@ a.app-brand-link:hover {
   width: 100%;
   height: 100%;
   display: block;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1260,9 +1275,7 @@ a.app-brand-link:hover {
   font-weight: 700;
 }
 
-/* ========================================================================= */
-/* WORKSHEET SETUP PANEL (TWO-COLUMN + STICKY LIVE PREVIEW)                  */
-/* ========================================================================= */
+/* Setup tab: two columns, with a live preview that stays in view */
 .setup-layout {
   max-width: 1380px;
   margin: 16px auto 48px auto;
@@ -1680,9 +1693,7 @@ a.app-brand-link:hover {
   background: #FFFFFF;
 }
 
-/* ========================================================================= */
-/* PRINT STYLES (1-PAGE + UNCONDITIONAL LIGHT MODE + CLEAN HANDWRITING)      */
-/* ========================================================================= */
+/* Print: one page, light colours; inputs print as plain text so they can be written on */
 @media print {
   *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
@@ -1823,9 +1834,7 @@ a.app-brand-link:hover {
 </head>
 <body>
 
-<!-- ======================================================================= -->
-<!-- ROW 1: GLOBAL APPLICATION HEADER (.no-print)                            -->
-<!-- ======================================================================= -->
+<!-- App header (screen only) -->
 <header class="app-header no-print">
   <div id="appBrandContainer" class="app-brand-wrap"></div>
 
@@ -1841,9 +1850,7 @@ a.app-brand-link:hover {
   </nav>
 </header>
 
-<!-- ======================================================================= -->
-<!-- ROW 2: CONTEXTUAL WORKSPACE BAR & CONNECTED FOLDER SUB-TABS (.no-print) -->
-<!-- ======================================================================= -->
+<!-- Tab bar and actions (screen only) -->
 <div class="workspace-bar no-print">
   <div class="workspace-bar-inner">
 
@@ -1915,9 +1922,7 @@ a.app-brand-link:hover {
   </div>
 </div>
 
-<!-- ======================================================================= -->
-<!-- TAB 1: DESIGN WORKSHEET VIEW                                            -->
-<!-- ======================================================================= -->
+<!-- Worksheet tab -->
 <main id="worksheetView" class="workspace">
 
   <!-- ROW 3: UNIFIED WORKSHEET CONTROL STRIP & COLLAPSIBLE DRAWERS (.no-print) -->
@@ -1936,7 +1941,7 @@ a.app-brand-link:hover {
           <span id="lblToggleGP">Edit Game Pieces (2) &#9662;</span>
         </button>
 
-        <!-- Subsystem & Part Detail Zoom Slider ONLY -->
+        <!-- Zoom slider (part detail mode only) -->
         <div id="detailZoomGroup" class="detail-group hidden" style="gap:6px;margin-left:4px;">
           <label for="rngDetailZoom" style="font-weight:700;color:var(--navy);">Zoom:</label>
           <input type="range" id="rngDetailZoom" min="1" max="4" step="0.25" value="2" style="width:95px;accent-color:var(--liger-orange);cursor:pointer;">
@@ -2013,7 +2018,6 @@ a.app-brand-link:hover {
         </div>
       </div>
 
-      <!-- Top Action Bar INSIDE Expanded Drawer ONLY -->
       <div class="drawer-action-strip">
         <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);cursor:pointer;" title="Sync X/Y/Z piece coordinates across Top, Front, and Side views while dragging">
           <input type="checkbox" id="chkDrawerLinkViews" checked style="accent-color:var(--liger-blue);">
@@ -2084,15 +2088,15 @@ a.app-brand-link:hover {
     <!-- Student & Subsystem Metadata Row -->
     <section class="meta-grid" aria-label="Project Metadata">
       <div class="meta-cell">
-        <span class="field-label">Student Name</span>
+        <label class="field-label" for="metaStudent">Student Name</label>
         <input id="metaStudent" class="draft-input" type="text" placeholder="Enter student name...">
       </div>
       <div class="meta-cell">
-        <span class="field-label">Part / Subsystem</span>
+        <label class="field-label" for="metaSubsystem">Part / Subsystem</label>
         <input id="metaSubsystem" class="draft-input" type="text" placeholder="e.g., Over-Bumper Intake">
       </div>
       <div class="meta-cell">
-        <span class="field-label">Task / Function</span>
+        <label class="field-label" for="metaTask">Task / Function</label>
         <input id="metaTask" class="draft-input" type="text" placeholder="What game piece or mechanism task does this perform?">
       </div>
     </section>
@@ -2131,7 +2135,7 @@ a.app-brand-link:hover {
         </div>
         <div id="notesBody" class="notes-body">
           <div id="notesLinesLayer" class="notes-lines-layer" aria-hidden="true"></div>
-          <textarea id="notesField" class="notes-textarea" placeholder="Describe mechanism operation, motor/pneumatic actuation, sensors, mounting points, and key tolerances..."></textarea>
+          <textarea id="notesField" class="notes-textarea" aria-label="Design notes" placeholder="Describe mechanism operation, motor/pneumatic actuation, sensors, mounting points, and key tolerances..."></textarea>
         </div>
       </section>
 
@@ -2186,7 +2190,7 @@ a.app-brand-link:hover {
                 Manifest Total:
                 <span id="weightStatusBadge" class="weight-status weight-ok print-blank">OK (15.00 lb left)</span>
               </td>
-              <td id="bomTotalCell" style="text-align: center; font-family: var(--font-mono);">
+              <td style="text-align: center; font-family: var(--font-mono);">
                 <span id="bomTotalText" class="print-blank">0.00 lb</span>
               </td>
               <td class="bom-del-col"></td>
@@ -2212,9 +2216,7 @@ a.app-brand-link:hover {
   </section>
 </main>
 
-<!-- ======================================================================= -->
-<!-- TAB 2: WORKSHEET SETUP (2 SUB-TABS + STICKY LIVE PREVIEW)               -->
-<!-- ======================================================================= -->
+<!-- Setup tab -->
 <section id="setupView" class="setup-layout hidden" aria-label="Worksheet Setup">
 
   <!-- Left Column: Sub-Tab Panels -->
@@ -2223,7 +2225,7 @@ a.app-brand-link:hover {
     <!-- SUB-TAB 1: SEASON RULES -->
     <div id="setupSeasonPanel" class="setup-subpanel">
 
-      <!-- Card 1: Robot Dimensions & Limits (2026 FRC Rules) -->
+      <!-- Robot Dimensions & Limits (2026 FRC Rules) -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Robot Dimensions &amp; Limits (2026 FRC Rules)</h3>
@@ -2234,58 +2236,58 @@ a.app-brand-link:hover {
         </div>
         <div class="form-grid-4">
           <div class="field">
-            <label>Season Year</label>
+            <label for="cfgSeason">Season Year</label>
             <input type="text" id="cfgSeason" value="2026">
           </div>
           <div class="field">
-            <label id="lblSetupFrameW">Frame Width X (in)</label>
+            <label id="lblSetupFrameW" for="cfgFrameW">Frame Width X (in)</label>
             <input type="number" id="cfgFrameW" step="0.5" min="10" max="60">
           </div>
           <div class="field">
-            <label id="lblSetupFrameL">Frame Length Y (in)</label>
+            <label id="lblSetupFrameL" for="cfgFrameL">Frame Length Y (in)</label>
             <input type="number" id="cfgFrameL" step="0.5" min="10" max="60">
           </div>
           <div class="field">
-            <label id="lblSetupMaxPerim">Max Frame Perim (in)</label>
+            <label id="lblSetupMaxPerim" for="cfgMaxPerim">Max Frame Perim (in)</label>
             <input type="number" id="cfgMaxPerim" step="1" min="40" max="200">
           </div>
           <div class="field">
-            <label id="lblSetupBumperT">Bumper Thickness (in)</label>
+            <label id="lblSetupBumperT" for="cfgBumperT">Bumper Thickness (in)</label>
             <input type="number" id="cfgBumperT" step="0.1" min="1" max="8">
           </div>
           <div class="field">
-            <label id="lblSetupRobotH">Planned Height (in)</label>
+            <label id="lblSetupRobotH" for="cfgRobotH">Planned Height (in)</label>
             <input type="number" id="cfgRobotH" step="0.5" min="6" max="84">
           </div>
           <div class="field">
-            <label id="lblSetupStartH">Starting / Max H (in)</label>
+            <label id="lblSetupStartH" for="cfgStartH">Starting / Max H (in)</label>
             <input type="number" id="cfgStartH" step="0.5" min="12" max="84">
           </div>
           <div class="field">
-            <label id="lblSetupMaxExt">Max Extension (in)</label>
+            <label id="lblSetupMaxExt" for="cfgMaxExt">Max Extension (in)</label>
             <input type="number" id="cfgMaxExt" step="0.5" min="0" max="48">
           </div>
           <div class="field">
-            <label>Extension Mode</label>
+            <label for="cfgExtDir">Extension Mode</label>
             <select id="cfgExtDir">
               <option value="all">All Sides</option>
               <option value="front">Front-Only</option>
             </select>
           </div>
           <div class="field">
-            <label id="lblSetupSubWt">Subsystem Wt Budget (lb)</label>
+            <label id="lblSetupSubWt" for="cfgSubWt">Subsystem Wt Budget (lb)</label>
             <input type="number" id="cfgSubWt" step="0.5" min="0.5" max="115">
           </div>
           <div class="field">
-            <label id="lblSetupMaxWt">Max Robot Weight (lb)</label>
+            <label id="lblSetupMaxWt" for="cfgMaxWt">Max Robot Weight (lb)</label>
             <input type="number" id="cfgMaxWt" step="1" min="50" max="150">
           </div>
           <div class="field">
-            <label id="lblSetupGridScale">Grid Size (in)</label>
+            <label id="lblSetupGridScale" for="cfgGridScale">Grid Size (in)</label>
             <input type="number" id="cfgGridScale" step="0.5" min="0.5" max="10">
           </div>
           <div class="field">
-            <label>Default Units</label>
+            <label for="cfgUnits">Default Units</label>
             <select id="cfgUnits">
               <option value="imperial">Imperial (in / lb)</option>
               <option value="metric">Metric (cm / kg)</option>
@@ -2294,7 +2296,7 @@ a.app-brand-link:hover {
         </div>
       </div>
 
-      <!-- Card 2: Field Obstacles & Reference Heights -->
+      <!-- Field Obstacles & Reference Heights -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Field Obstacles &amp; Reference Heights</h3>
@@ -2317,7 +2319,7 @@ a.app-brand-link:hover {
         </div>
       </div>
 
-      <!-- Card 3: Multi-Game Piece Reference Manager -->
+      <!-- Multi-Game Piece Reference Manager -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Multi-Game Piece Reference Manager</h3>
@@ -2349,32 +2351,32 @@ a.app-brand-link:hover {
     <!-- SUB-TAB 2: TEAM & DISPLAY SETTINGS -->
     <div id="setupTeamPanel" class="setup-subpanel hidden">
 
-      <!-- Card 1: Team Identity & Branding -->
+      <!-- Team Identity & Branding -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Team Identity &amp; Branding</h3>
         </div>
         <div class="form-grid-3">
           <div class="field">
-            <label>Team Number</label>
+            <label for="cfgTeamNum">Team Number</label>
             <input type="text" id="cfgTeamNum">
           </div>
           <div class="field">
-            <label>Team Name</label>
+            <label for="cfgTeamName">Team Name</label>
             <input type="text" id="cfgTeamName">
           </div>
           <div class="field">
-            <label>Team Website URL</label>
+            <label for="cfgTeamUrl">Team Website URL</label>
             <input type="url" id="cfgTeamUrl" placeholder="https://ligerbots.org">
           </div>
         </div>
         <div class="form-grid-2" style="margin-top:10px;">
           <div class="field">
-            <label>Subtitle</label>
+            <label for="cfgTeamDesc">Subtitle</label>
             <input type="text" id="cfgTeamDesc">
           </div>
           <div class="field">
-            <label>Team Name Display Style</label>
+            <label for="cfgTeamNameStyle">Team Name Display Style</label>
             <select id="cfgTeamNameStyle">
               <option value="wordmark">Official Wordmark</option>
               <option value="sans">Standard Sans-Serif</option>
@@ -2391,7 +2393,7 @@ a.app-brand-link:hover {
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <label class="btn btn-outline" style="cursor:pointer;padding:4px 8px;font-size:11px;">
                   Upload Emblem
-                  <input type="file" id="inpLogoUpload" accept="image/png,image/jpeg,image/svg+xml" style="display:none;">
+                  <input type="file" id="inpLogoUpload" accept="image/png,image/jpeg,image/svg+xml" class="visually-hidden">
                 </label>
                 <button type="button" id="btnResetLogo" class="btn btn-outline" style="padding:4px 8px;font-size:11px;">Restore Default</button>
               </div>
@@ -2405,7 +2407,7 @@ a.app-brand-link:hover {
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <label class="btn btn-outline" style="cursor:pointer;padding:4px 8px;font-size:11px;">
                   Upload Wordmark
-                  <input type="file" id="inpWordmarkUpload" accept="image/png,image/jpeg,image/svg+xml" style="display:none;">
+                  <input type="file" id="inpWordmarkUpload" accept="image/png,image/jpeg,image/svg+xml" class="visually-hidden">
                 </label>
                 <button type="button" id="btnResetWordmark" class="btn btn-outline" style="padding:4px 8px;font-size:11px;">Restore Default</button>
               </div>
@@ -2414,7 +2416,7 @@ a.app-brand-link:hover {
         </div>
       </div>
 
-      <!-- Card 2: Drafting & Projection Convention -->
+      <!-- Drafting & Projection Convention -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Drafting &amp; Projection Convention</h3>
@@ -2464,7 +2466,7 @@ a.app-brand-link:hover {
       </div>
     </div>
 
-    <!-- Card 3: Constraint Display & Styling -->
+    <!-- Constraint Display & Styling -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Constraint Display &amp; Styling</h3>
@@ -2482,7 +2484,7 @@ a.app-brand-link:hover {
         </table>
       </div>
 
-      <!-- Card 4: Manifest & Print Behavior -->
+      <!-- Manifest & Print Behavior -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">Manifest &amp; Print Behavior</h3>
@@ -2496,7 +2498,7 @@ a.app-brand-link:hover {
         </p>
       </div>
 
-      <!-- Card 5: GitHub & Team Sharing -->
+      <!-- GitHub & Team Sharing -->
       <div class="setup-card">
         <div class="setup-card-header">
           <h3 class="setup-card-title">GitHub &amp; Team Sharing</h3>
@@ -2510,11 +2512,7 @@ a.app-brand-link:hover {
         </div>
         <div class="form-grid-2">
           <div class="field">
-            <label>GitHub Repository URL</label>
-            <input type="url" id="cfgRepoUrl" placeholder="https://github.com/tcerruti/Ligerbots-prototyping-worksheet">
-          </div>
-          <div class="field">
-            <label>Hosted Live URL</label>
+            <label for="cfgPagesUrl">Hosted Live URL</label>
             <input type="url" id="cfgPagesUrl" placeholder="https://tcerruti.github.io/Ligerbots-prototyping-worksheet/">
           </div>
         </div>
@@ -2561,7 +2559,7 @@ a.app-brand-link:hover {
 
 </section>
 
-<!-- Custom In-Page Confirmation Modal (.no-print) -->
+<!-- Confirmation dialog -->
 <div id="confirmModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
   <div class="modal-dialog">
     <h3 id="confirmModalTitle" class="modal-title">Confirm Reset</h3>
@@ -2582,6 +2580,7 @@ function initWorksheet() {
 
   const $ = function(id) { return document.getElementById(id); };
 
+  // Storage key versions track the saved-data format, not the app version.
   const STORAGE_KEY = 'ligerbots_frc_worksheet_v13';
   const LEGACY_STORAGE_KEYS = [
     'ligerbots_frc_worksheet_v12',
@@ -2592,7 +2591,6 @@ function initWorksheet() {
   const LOGO_STORAGE_KEY = 'ligerbots_frc_custom_logo_v2';
   const WORDMARK_STORAGE_KEY = 'ligerbots_frc_custom_wordmark_v1';
   const DEFAULT_PAGES_URL = 'https://tcerruti.github.io/Ligerbots-prototyping-worksheet/';
-  const DEFAULT_REPO_URL = 'https://github.com/tcerruti/Ligerbots-prototyping-worksheet';
   const DEFAULT_TEAM_URL = 'https://ligerbots.org';
 
   const IN_TO_CM = 2.54;
@@ -2606,7 +2604,7 @@ function initWorksheet() {
     { label: 'External / Other', options: ['Outsourced', 'Other'] }
   ];
 
-  // Roaring black-and-white LigerBots head emblem (locked 240x205 aspect ratio)
+  // Default team emblem, viewBox 240x205.
   const DEFAULT_LIGERBOTS_LOGO_SVG =
     '<svg viewBox="0 0 240 205" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="LigerBots Emblem">' +
     '<path fill="#231F20" d="M 46 6 L 56 26 C 85 12 122 10 152 17 C 168 11 182 10 186 19 C 190 27 183 41 174 51 C 197 53 218 65 232 82 L 214 78 C 226 91 234 106 238 122 L 212 108 C 219 122 223 137 224 152 L 194 128 C 197 142 197 156 194 169 L 176 144 C 175 158 171 171 165 182 L 157 158 C 151 171 142 181 131 188 L 128 166 C 110 176 89 178 72 172 C 67 182 66 192 69 201 C 56 190 48 175 45 159 C 38 172 34 186 33 201 C 26 184 24 166 26 148 C 17 159 10 171 5 184 C 7 167 13 151 22 137 L 4 148 C 9 133 17 120 28 109 L 8 114 C 13 99 22 87 34 78 C 33 70 27 65 18 63 C 31 55 41 42 46 26 C 46 18 46 11 46 6 Z"/>' +
@@ -2728,7 +2726,6 @@ function initWorksheet() {
     fullRobotOptions: { linkViews: true },
     partDetailOptions: { zoom: 2.0, linkViews: true },
 
-    repoUrl: DEFAULT_REPO_URL,
     pagesUrl: DEFAULT_PAGES_URL,
 
     studentMeta: {
@@ -2740,12 +2737,12 @@ function initWorksheet() {
       notes: ''
     },
     bomRows: [
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' },
-      { desc: '', qty: '', mfg: '', notes: '', unitWt: '' }
+      emptyBomRow(),
+      emptyBomRow(),
+      emptyBomRow(),
+      emptyBomRow(),
+      emptyBomRow(),
+      emptyBomRow()
     ]
   };
 
@@ -2753,12 +2750,14 @@ function initWorksheet() {
   let customLogoDataUrl = '';
   let customWordmarkDataUrl = '';
   let toastTimer = null;
+  let pendingLoadMessage = '';
   let dragSession = null;
 
   const uiState = {
     projDrawerOpen: false,
     gpDrawerOpen: false,
-    pendingConfirmAction: null
+    pendingConfirmAction: null,
+    focusBeforeModal: null
   };
 
   function deepClone(obj) {
@@ -2770,8 +2769,60 @@ function initWorksheet() {
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
+
+  // Colours come from saved settings and shared links, so only #rrggbb is accepted.
+  function safeColor(c, fallback) {
+    return /^#[0-9a-fA-F]{6}$/.test(String(c)) ? String(c) : fallback;
+  }
+
+  // Use the default only when the value is blank or not a number. 0 is a real value.
+  function numOr(v, def) {
+    if (v === '' || v == null) return def;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : def;
+  }
+
+  // Allowed range of each numeric setting, in inches or pounds (the stored units).
+  // These match the min/max of the Setup inputs.
+  const NUM_LIMITS = {
+    frameW: [10, 60], frameL: [10, 60], maxPerim: [40, 200], bumperT: [1, 8],
+    bumperH: [1, 12], robotH: [6, 84], startH: [12, 84], maxExt: [0, 48],
+    clearance: [0, 12], subWt: [0.5, 115], maxWt: [50, 150], gridScale: [0.5, 10],
+    turretDia: [4, 60]
+  };
+  const PIECE_LIMITS = { w: [0.1, 120], h: [0.1, 120], d: [0.1, 120], innerD: [0, 120] };
+  const OBSTACLE_HEIGHT_LIMITS = [0, 120];
+
+  function clampNum(v, range, def) {
+    const n = numOr(v, def);
+    return Math.min(range[1], Math.max(range[0], n));
+  }
+
+  // Short unique ids for new rows (Date.now alone can repeat within one millisecond).
+  let idCounter = 0;
+  function newId(prefix) {
+    idCounter += 1;
+    return prefix + Date.now().toString(36) + '_' + idCounter;
+  }
+
+  function emptyBomRow() {
+    return { desc: '', qty: '', mfg: '', notes: '', unitWt: '' };
+  }
+
+  // Uploaded images are kept in browser storage (about 5 MB per site), so keep them small.
+  const MAX_UPLOAD_BYTES = 500 * 1024;
+
+  // Settings a pre-configured team link may carry. Anything else in a link is ignored.
+  const SHARE_KEYS = [
+    'season', 'units', 'projectionMode', 'showMajorTicks', 'showTickNumbers',
+    'showMinorTicks', 'gridLineStyle', 'printWeightTotals', 'teamNum', 'teamName',
+    'teamUrl', 'teamDesc', 'teamNameStyle', 'frameW', 'frameL', 'maxPerim', 'bumperT',
+    'robotH', 'startH', 'maxExt', 'extDir', 'subWt', 'maxWt', 'gridScale', 'turretDia',
+    'styles', 'obstacles', 'gamePieces'
+  ];
 
   function sanitizeHttpUrl(url) {
     const s = String(url || '').trim();
@@ -2780,6 +2831,12 @@ function initWorksheet() {
     return 'https://' + s;
   }
 
+  function isPlainObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  // Builds a complete, valid settings object from saved data or a share link.
+  // Missing or invalid values fall back to the defaults.
   function normalizeConfig(raw) {
     const base = deepClone(DEFAULT_CONFIG);
     if (!raw || typeof raw !== 'object') return base;
@@ -2790,14 +2847,25 @@ function initWorksheet() {
       'showMinorTicks', 'gridLineStyle', 'printWeightTotals', 'teamNum', 'teamName',
       'teamUrl', 'teamDesc', 'teamNameStyle', 'frameW', 'frameL', 'maxPerim',
       'bumperT', 'bumperH', 'robotH', 'startH', 'maxExt', 'extDir', 'clearance',
-      'subWt', 'maxWt', 'gridScale', 'turretDia', 'repoUrl', 'pagesUrl'
+      'subWt', 'maxWt', 'gridScale', 'turretDia', 'pagesUrl'
     ];
+    // Each value must have the same type as its default; numbers are kept in range.
     scalarKeys.forEach(function(k) {
-      if (raw[k] !== undefined && raw[k] !== null) {
-        base[k] = raw[k];
+      const v = raw[k];
+      if (v === undefined || v === null) return;
+      const def = DEFAULT_CONFIG[k];
+      if (typeof def === 'number') {
+        const n = Number(v);
+        if (v === '' || !Number.isFinite(n)) return;
+        base[k] = NUM_LIMITS[k] ? Math.min(NUM_LIMITS[k][1], Math.max(NUM_LIMITS[k][0], n)) : n;
+      } else if (typeof def === 'boolean') {
+        if (typeof v === 'boolean') base[k] = v;
+      } else if (typeof v === 'string' || typeof v === 'number') {
+        base[k] = String(v).slice(0, 300);
       }
     });
 
+    // Older saves had one gridTickMode setting instead of three checkboxes.
     if (raw.showMajorTicks === undefined && raw.gridTickMode !== undefined) {
       if (raw.gridTickMode === 'off') {
         base.showMajorTicks = false;
@@ -2817,40 +2885,48 @@ function initWorksheet() {
     if (raw.styles && typeof raw.styles === 'object') {
       Object.keys(base.styles).forEach(function(sk) {
         if (raw.styles[sk] && typeof raw.styles[sk] === 'object') {
-          base.styles[sk] = Object.assign({}, base.styles[sk], raw.styles[sk]);
+          const def = base.styles[sk];
+          const r = raw.styles[sk];
+          base.styles[sk] = {
+            show: typeof r.show === 'boolean' ? r.show : def.show,
+            color: safeColor(r.color, def.color),
+            dash: ['solid', 'dashed', 'dotted'].indexOf(r.dash) !== -1 ? r.dash : def.dash
+          };
         }
       });
     }
 
     if (Array.isArray(raw.obstacles)) {
-      base.obstacles = raw.obstacles.map(function(o, idx) {
+      base.obstacles = raw.obstacles.filter(isPlainObject).map(function(o, idx) {
         return {
-          id: o.id || ('obs_' + idx),
+          id: o.id ? String(o.id) : ('obs_' + idx),
           name: o.name !== undefined ? String(o.name) : 'Obstacle',
-          height: Number(o.height) >= 0 ? Number(o.height) : 28,
-          color: o.color || '#0F766E',
-          dash: o.dash || 'dashed',
+          height: clampNum(o.height, OBSTACLE_HEIGHT_LIMITS, 28),
+          color: safeColor(o.color, '#0F766E'),
+          dash: ['solid', 'dashed', 'dotted'].indexOf(o.dash) !== -1 ? o.dash : 'dashed',
           visible: o.visible !== false
         };
       });
     }
 
     if (Array.isArray(raw.gamePieces)) {
-      base.gamePieces = raw.gamePieces.map(function(gp, idx) {
+      base.gamePieces = raw.gamePieces.filter(isPlainObject).map(function(gp, idx) {
         const defRobot = { top: { x: 22, y: 22 - idx * 8 }, front: { x: 22, y: 38 - idx * 8 }, side: { x: 22, y: 38 - idx * 8 } };
         const defPart = { top: { x: idx * 8, y: idx * 6 }, front: { x: idx * 8, y: 12 + idx * 6 }, side: { x: idx * 8, y: 12 + idx * 6 } };
         let sh = gp.shape || 'circle';
+        // Older saves called the ring shape "polygon".
         if (sh === 'polygon') sh = 'ring';
+        if (['circle', 'ring', 'pipe', 'rectangle'].indexOf(sh) === -1) sh = 'circle';
         return {
-          id: gp.id || ('gp_' + idx),
+          id: gp.id ? String(gp.id) : ('gp_' + idx),
           name: gp.name !== undefined ? String(gp.name) : 'Game Piece',
           shape: sh,
-          w: Number(gp.w) > 0 ? Number(gp.w) : 10,
-          h: Number(gp.h) > 0 ? Number(gp.h) : 10,
-          d: Number(gp.d) > 0 ? Number(gp.d) : 10,
-          innerD: Number(gp.innerD) >= 0 ? Number(gp.innerD) : 0,
+          w: clampNum(gp.w, PIECE_LIMITS.w, 10),
+          h: clampNum(gp.h, PIECE_LIMITS.h, 10),
+          d: clampNum(gp.d, PIECE_LIMITS.d, 10),
+          innerD: clampNum(gp.innerD, PIECE_LIMITS.innerD, 0),
           orient: gp.orient === 'vertical' ? 'vertical' : 'horizontal',
-          color: gp.color || '#0066B3',
+          color: safeColor(gp.color, '#0066B3'),
           visible: gp.visible !== false,
           robotDocked: gp.robotDocked !== false,
           robotPos: {
@@ -2867,30 +2943,46 @@ function initWorksheet() {
       });
     }
 
-    if (raw.fullRobotOptions && typeof raw.fullRobotOptions === 'object') {
-      base.fullRobotOptions = Object.assign({}, base.fullRobotOptions, raw.fullRobotOptions);
+    if (isPlainObject(raw.fullRobotOptions)) {
+      base.fullRobotOptions.linkViews = raw.fullRobotOptions.linkViews !== false;
     }
-    if (raw.partDetailOptions && typeof raw.partDetailOptions === 'object') {
-      base.partDetailOptions = Object.assign({}, base.partDetailOptions, raw.partDetailOptions);
+    if (isPlainObject(raw.partDetailOptions)) {
+      base.partDetailOptions.linkViews = raw.partDetailOptions.linkViews !== false;
+      base.partDetailOptions.zoom = clampNum(raw.partDetailOptions.zoom, [1, 4], 2.0);
     }
-    if (raw.studentMeta && typeof raw.studentMeta === 'object') {
-      base.studentMeta = Object.assign({}, base.studentMeta, raw.studentMeta);
+    if (isPlainObject(raw.studentMeta)) {
+      Object.keys(base.studentMeta).forEach(function(k) {
+        const v = raw.studentMeta[k];
+        if (typeof v === 'string' || typeof v === 'number') base.studentMeta[k] = String(v);
+      });
     }
 
-    if (Array.isArray(raw.bomRows) && raw.bomRows.length > 0) {
-      base.bomRows = raw.bomRows.map(function(r) {
+    const bomRows = Array.isArray(raw.bomRows) ? raw.bomRows.filter(isPlainObject) : [];
+    if (bomRows.length > 0) {
+      base.bomRows = bomRows.map(function(r) {
+        // Older saves had a "type" column; COTS rows become the COTS source.
         const mfgVal = (r.mfg !== undefined && r.mfg !== '')
           ? String(r.mfg)
           : (r.type === 'COTS' ? 'COTS' : '');
         return {
-          desc: r.desc || '',
-          qty: r.qty !== undefined ? r.qty : '',
+          desc: r.desc != null ? String(r.desc) : '',
+          qty: r.qty != null ? String(r.qty) : '',
           mfg: mfgVal,
-          notes: r.notes !== undefined ? r.notes : '',
-          unitWt: r.unitWt !== undefined ? r.unitWt : ''
+          notes: r.notes != null ? String(r.notes) : '',
+          unitWt: r.unitWt != null ? String(r.unitWt) : ''
         };
       });
     }
+
+    // Manifest weights are stored in pounds from v0.3 on. Earlier versions stored
+    // them as typed, in whichever unit was shown, so metric rows are converted once.
+    if (raw.bomWtUnit !== 'lb' && raw.units === 'metric') {
+      base.bomRows.forEach(function(r) {
+        const kg = parseFloat(r.unitWt);
+        if (!isNaN(kg)) r.unitWt = String(+(kg / LB_TO_KG).toFixed(4));
+      });
+    }
+    base.bomWtUnit = 'lb';
 
     return base;
   }
@@ -2939,7 +3031,12 @@ function initWorksheet() {
       if (rawStr) saved = JSON.parse(rawStr);
     } catch (e) {}
 
-    state = normalizeConfig(saved);
+    try {
+      state = normalizeConfig(saved);
+    } catch (e) {
+      console.error('Saved settings could not be read; using defaults.', e);
+      state = normalizeConfig(null);
+    }
 
     try {
       customLogoDataUrl = localStorage.getItem(LOGO_STORAGE_KEY) || '';
@@ -2958,21 +3055,46 @@ function initWorksheet() {
         cfgParam = new URLSearchParams(window.location.search).get('cfg') || '';
       }
       if (cfgParam) {
+        // Settings in a team link are laid over the saved ones, then the link is removed
+        // from the address bar so a reload does not apply them again over later changes.
         const shared = decodeSharePayload(cfgParam);
-        if (shared && typeof shared === 'object') {
-          const merged = Object.assign({}, state, shared);
+        if (isPlainObject(shared)) {
+          const merged = Object.assign({}, state);
+          SHARE_KEYS.forEach(function(k) {
+            if (shared[k] !== undefined) merged[k] = shared[k];
+          });
           merged.activeTab = 'worksheet';
           state = normalizeConfig(merged);
           saveState();
+          pendingLoadMessage = 'Team settings loaded from link.';
         }
+        clearShareLinkFromAddress();
       }
+    } catch (e) {
+      console.error('Team link could not be read.', e);
+    }
+  }
+
+  function clearShareLinkFromAddress() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      qs.delete('cfg');
+      const q = qs.toString();
+      history.replaceState(null, '', window.location.pathname + (q ? '?' + q : ''));
     } catch (e) {}
   }
 
+  let saveErrorShown = false;
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
+      saveErrorShown = false;
+    } catch (e) {
+      if (!saveErrorShown) {
+        saveErrorShown = true;
+        showToast('Could not save: browser storage is full or blocked. Changes will be lost on reload.');
+      }
+    }
   }
 
   function isMetric() { return state.units === 'metric'; }
@@ -2994,6 +3116,11 @@ function initWorksheet() {
     if (isNaN(num)) return 0;
     return isMetric() ? num / LB_TO_KG : num;
   }
+  // Four decimals, so small part weights (screws, nuts) are not shown as 0.
+  function toDispWtFine(lbs) {
+    const val = Number(lbs) || 0;
+    return +(isMetric() ? val * LB_TO_KG : val).toFixed(4);
+  }
   function lenUnit() { return isMetric() ? 'cm' : 'in'; }
   function wtUnit() { return isMetric() ? 'kg' : 'lb'; }
   function dashArrayFor(style) {
@@ -3008,14 +3135,14 @@ function initWorksheet() {
     return Number(n.toFixed(3)).toString();
   }
 
-  // =========================================================================
-  // UNIFIED SCALE ENGINE (SINGLE SOURCE OF TRUTH FOR ALL VIEWS & CONTROLS)
-  // =========================================================================
+  // Scale: pixels per inch and grid spacing for a view
   function computeScaleMetrics(viewKey, options) {
     const isDetail = !!(options && options.isDetail);
     const isPreview = !!(options && options.isPreview);
     const isLandscape = !isPreview && state.orientation === 'landscape';
 
+    // Drawing size in SVG units (landscape views are narrower). The height follows the
+    // box the view sits in, kept between 0.6 and 1.6 times the width.
     const vbW = isLandscape ? 336 : 380;
     let vbH = isLandscape ? 290 : 336;
     const box = (!isPreview && $('svgTop')) ? $('svgTop').parentElement : null;
@@ -3025,10 +3152,12 @@ function initWorksheet() {
 
     const fw = Number(state.frameW) || 27.5;
     const fl = Number(state.frameL) || 27.5;
-    const ext = Number(state.maxExt) || 12;
+    const ext = numOr(state.maxExt, 12);
     const stH = Number(state.startH) || 30;
     const robH = Number(state.robotH) || 24;
 
+    // The view must fit the robot plus extension on both sides with 18 in to spare,
+    // the tallest height plus 22 in for labels, and never less than 64 in.
     const targetSpanIn = Math.max(
       Math.max(fw, fl) + ext * 2 + 18,
       Math.max(stH, robH) + 22,
@@ -3112,7 +3241,7 @@ function initWorksheet() {
       pxPerMinorSq: pxPerMinorSq,
       pxPerMajorSq: pxPerMajorSq,
       originX: vbW / 2,
-      originY: viewKey === 'top' ? vbH / 2 : vbH - 22
+      originY: viewKey === 'top' ? vbH / 2 : vbH - 22 // floor line 22 units above the bottom edge
     };
   }
 
@@ -3148,7 +3277,7 @@ function initWorksheet() {
       '<div class="app-brand-inline">' +
         nameHtml +
         '<span class="brand-sep" aria-hidden="true"></span>' +
-        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v0.2</span>' +
+        '<span class="app-title-pill">FRC Prototyping Worksheet &bull; v0.3</span>' +
       '</div>';
 
     if (url) {
@@ -3184,7 +3313,7 @@ function initWorksheet() {
     if ($('sheetTeamDesc')) $('sheetTeamDesc').textContent = state.teamDesc || '';
     if ($('footerTeamTag')) {
       $('footerTeamTag').innerHTML =
-        '<strong>' + escapeHtml(teamName) + '</strong> &bull; FRC Team ' + escapeHtml(state.teamNum || '2877');
+        '<strong>' + escapeHtml(teamName) + '</strong>' + (state.teamNum ? ' &bull; FRC Team ' + escapeHtml(state.teamNum) : '');
     }
   }
 
@@ -3354,9 +3483,7 @@ function initWorksheet() {
     updateDrawersVisibility();
   }
 
-  // =========================================================================
-  // GAME PIECE GEOMETRY & TOP-RIGHT COLUMN SLOT-OCCUPANCY SPAWNING
-  // =========================================================================
+  // Game piece sizes, and parking slots at the top right of each view
   function getGpDisplayDimensions(gp, viewKey) {
     const w = Number(gp.w) || 6;
     const h = Number(gp.h) || 6;
@@ -3490,9 +3617,7 @@ function initWorksheet() {
     });
   }
 
-  // =========================================================================
-  // ORTHOGRAPHIC SVG RENDERING (FULL-BLEED ASME Y14.5 / ISO 128)
-  // =========================================================================
+  // Draw one view (top, front or side) as SVG
   function renderViewSvg(svgEl, viewKey, options) {
     if (!svgEl) return;
     try {
@@ -3514,7 +3639,7 @@ function initWorksheet() {
       const parts = [];
       parts.push('<rect x="0" y="0" width="' + vbW + '" height="' + vbH + '" fill="#FFFFFF"/>');
 
-      // 1. Full-bleed Minor & Major Grid Lines
+      // Grid lines
       // Draw past the viewBox so the grid fills the box at any printed shape
       const x0 = isPreview ? 0 : -vbW, x1 = isPreview ? vbW : 2 * vbW;
       const y0 = isPreview ? 0 : -vbH, y1 = isPreview ? vbH : 2 * vbH;
@@ -3545,13 +3670,13 @@ function initWorksheet() {
         if (majorLines.length) parts.push('<path d="' + majorLines.join(' ') + '" stroke="#CBD5E1" stroke-width="1.05"/>');
       }
 
-      // 2. ASME Chain-Dot Centerlines & Floor Datum A
+      // Centerlines (and the floor line in front and side views)
       const clSt = state.styles.centerline || { show: true, color: '#94A3B8' };
       if (clSt.show) {
-        parts.push('<line x1="' + originX + '" y1="' + y0 + '" x2="' + originX + '" y2="' + y1 + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
+        parts.push('<line x1="' + originX + '" y1="' + y0 + '" x2="' + originX + '" y2="' + y1 + '" stroke="' + escapeHtml(clSt.color) + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
         parts.push('<text x="' + (originX + 4) + '" y="12" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="#64748B">\u2104</text>');
         if (viewKey === 'top') {
-          parts.push('<line x1="' + x0 + '" y1="' + originY + '" x2="' + x1 + '" y2="' + originY + '" stroke="' + clSt.color + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
+          parts.push('<line x1="' + x0 + '" y1="' + originY + '" x2="' + x1 + '" y2="' + originY + '" stroke="' + escapeHtml(clSt.color) + '" stroke-width="1" stroke-dasharray="10,3,2,3"/>');
         }
       }
 
@@ -3560,7 +3685,7 @@ function initWorksheet() {
         parts.push('<text x="' + (vbW - 6) + '" y="' + (originY - 3) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="7" font-weight="800" fill="#1E293B" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.5px;stroke-linejoin:round;">FLOOR (0' + lenUnit() + ')</text>');
       }
 
-      // 3. Graduated Border Ticks (Major + Minor) with White-Haloed Tabular Numerals
+      // Edge ticks and numbers (white outline keeps them readable over lines)
       const drawMajor = !!state.showMajorTicks;
       const drawNums = drawMajor && !!state.showTickNumbers;
       const drawMinor = !!state.showMinorTicks && pxPerSq >= 5.5;
@@ -3621,14 +3746,14 @@ function initWorksheet() {
         if (tickTexts.length) parts.push(tickTexts.join(''));
       }
 
-      // 4. Full Robot Layout Boundaries
+      // Frame, bumpers, extension and height limits (full robot mode only)
       if (!isDetail) {
         const fw = (Number(state.frameW) || 27.5) * pxPerIn;
         const fl = (Number(state.frameL) || 27.5) * pxPerIn;
         const bt = (Number(state.bumperT) || 3.5) * pxPerIn;
         const bh = (Number(state.bumperH) || 5.0) * pxPerIn;
-        const ext = (Number(state.maxExt) || 12) * pxPerIn;
-        const clr = (Number(state.clearance) || 2) * pxPerIn;
+        const ext = numOr(state.maxExt, 12) * pxPerIn;
+        const clr = numOr(state.clearance, 2) * pxPerIn;
         const robH = (Number(state.robotH) || 24) * pxPerIn;
         const stH = (Number(state.startH) || 30) * pxPerIn;
         const st = state.styles;
@@ -3641,38 +3766,38 @@ function initWorksheet() {
             const extTop = originY - fl / 2 - (!isOptionB ? ext : (!isFrontOnly ? ext : 0));
             const extBot = originY + fl / 2 + (isOptionB ? ext : (!isFrontOnly ? ext : 0));
             const rx = !isFrontOnly ? Math.min(ext, 18) : 4;
-            parts.push('<rect x="' + extLeft.toFixed(1) + '" y="' + extTop.toFixed(1) + '" width="' + (extRight - extLeft).toFixed(1) + '" height="' + (extBot - extTop).toFixed(1) + '" rx="' + rx + '" fill="none" stroke="' + st.extension.color + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.extension.dash) + '"/>');
-            parts.push('<text x="' + (extLeft + 4) + '" y="' + (extTop - 3) + '" font-family="ui-monospace,monospace" font-size="6.8" font-weight="700" fill="' + st.extension.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">+' + toDispLen(state.maxExt) + lenUnit() + (isFrontOnly ? ' FRONT' : ' EXT') + '</text>');
+            parts.push('<rect x="' + extLeft.toFixed(1) + '" y="' + extTop.toFixed(1) + '" width="' + (extRight - extLeft).toFixed(1) + '" height="' + (extBot - extTop).toFixed(1) + '" rx="' + rx + '" fill="none" stroke="' + escapeHtml(st.extension.color) + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.extension.dash) + '"/>');
+            parts.push('<text x="' + (extLeft + 4) + '" y="' + (extTop - 3) + '" font-family="ui-monospace,monospace" font-size="6.8" font-weight="700" fill="' + escapeHtml(st.extension.color) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">+' + toDispLen(state.maxExt) + lenUnit() + (isFrontOnly ? ' FRONT' : ' EXT') + '</text>');
           }
 
           if (st.bumper.show) {
-            parts.push('<rect x="' + (originX - fw / 2 - bt).toFixed(1) + '" y="' + (originY - fl / 2 - bt).toFixed(1) + '" width="' + (fw + bt * 2).toFixed(1) + '" height="' + (fl + bt * 2).toFixed(1) + '" rx="4" fill="' + st.bumper.color + '" fill-opacity="0.12" stroke="' + st.bumper.color + '" stroke-width="1.4" stroke-dasharray="' + dashArrayFor(st.bumper.dash) + '"/>');
+            parts.push('<rect x="' + (originX - fw / 2 - bt).toFixed(1) + '" y="' + (originY - fl / 2 - bt).toFixed(1) + '" width="' + (fw + bt * 2).toFixed(1) + '" height="' + (fl + bt * 2).toFixed(1) + '" rx="4" fill="' + escapeHtml(st.bumper.color) + '" fill-opacity="0.12" stroke="' + escapeHtml(st.bumper.color) + '" stroke-width="1.4" stroke-dasharray="' + dashArrayFor(st.bumper.dash) + '"/>');
           }
 
           if (st.frame.show) {
-            parts.push('<rect x="' + (originX - fw / 2).toFixed(1) + '" y="' + (originY - fl / 2).toFixed(1) + '" width="' + fw.toFixed(1) + '" height="' + fl.toFixed(1) + '" fill="#FFFFFF" fill-opacity="0.72" stroke="' + st.frame.color + '" stroke-width="1.8" stroke-dasharray="' + dashArrayFor(st.frame.dash) + '"/>');
-            parts.push('<text x="' + originX + '" y="' + (originY + 2.5) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.8" font-weight="800" fill="' + st.frame.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + toDispLen(state.frameW) + '\u00d7' + toDispLen(state.frameL) + lenUnit() + '</text>');
+            parts.push('<rect x="' + (originX - fw / 2).toFixed(1) + '" y="' + (originY - fl / 2).toFixed(1) + '" width="' + fw.toFixed(1) + '" height="' + fl.toFixed(1) + '" fill="#FFFFFF" fill-opacity="0.72" stroke="' + escapeHtml(st.frame.color) + '" stroke-width="1.8" stroke-dasharray="' + dashArrayFor(st.frame.dash) + '"/>');
+            parts.push('<text x="' + originX + '" y="' + (originY + 2.5) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.8" font-weight="800" fill="' + escapeHtml(st.frame.color) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + toDispLen(state.frameW) + '\u00d7' + toDispLen(state.frameL) + lenUnit() + '</text>');
           }
 
           if (st.turret && st.turret.show) {
             const tRad = ((Number(state.turretDia) || 18) / 2) * pxPerIn;
-            parts.push('<circle cx="' + originX + '" cy="' + originY + '" r="' + tRad.toFixed(1) + '" fill="none" stroke="' + st.turret.color + '" stroke-width="1.25" stroke-dasharray="' + dashArrayFor(st.turret.dash) + '"/>');
+            parts.push('<circle cx="' + originX + '" cy="' + originY + '" r="' + tRad.toFixed(1) + '" fill="none" stroke="' + escapeHtml(st.turret.color) + '" stroke-width="1.25" stroke-dasharray="' + dashArrayFor(st.turret.dash) + '"/>');
           }
         } else {
           const spanPx = (viewKey === 'front') ? fw : fl;
 
           if (st.startH.show) {
             const yStartH = originY - stH;
-            parts.push('<line x1="' + x0 + '" y1="' + yStartH.toFixed(1) + '" x2="' + x1 + '" y2="' + yStartH.toFixed(1) + '" stroke="' + st.startH.color + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.startH.dash) + '"/>');
-            parts.push('<text x="' + (vbW - 14) + '" y="' + (yStartH - 3).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.6" font-weight="700" fill="' + st.startH.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">START/MAX H: ' + toDispLen(state.startH) + lenUnit() + '</text>');
+            parts.push('<line x1="' + x0 + '" y1="' + yStartH.toFixed(1) + '" x2="' + x1 + '" y2="' + yStartH.toFixed(1) + '" stroke="' + escapeHtml(st.startH.color) + '" stroke-width="1.35" stroke-dasharray="' + dashArrayFor(st.startH.dash) + '"/>');
+            parts.push('<text x="' + (vbW - 14) + '" y="' + (yStartH - 3).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.6" font-weight="700" fill="' + escapeHtml(st.startH.color) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">START/MAX H: ' + toDispLen(state.startH) + lenUnit() + '</text>');
           }
 
           if (st.obstacles && st.obstacles.show) {
             state.obstacles.forEach(function(obs) {
               if (!obs.visible) return;
-              const yObs = originY - (Number(obs.height) || 28) * pxPerIn;
-              parts.push('<line x1="' + x0 + '" y1="' + yObs.toFixed(1) + '" x2="' + x1 + '" y2="' + yObs.toFixed(1) + '" stroke="' + obs.color + '" stroke-width="1.2" stroke-dasharray="' + dashArrayFor(obs.dash) + '"/>');
-              parts.push('<text x="16" y="' + (yObs + 8.5).toFixed(1) + '" font-family="ui-monospace,monospace" font-size="6.4" font-weight="700" fill="' + obs.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + escapeHtml(obs.name) + ' (' + toDispLen(obs.height) + lenUnit() + ')</text>');
+              const yObs = originY - numOr(obs.height, 28) * pxPerIn;
+              parts.push('<line x1="' + x0 + '" y1="' + yObs.toFixed(1) + '" x2="' + x1 + '" y2="' + yObs.toFixed(1) + '" stroke="' + escapeHtml(obs.color) + '" stroke-width="1.2" stroke-dasharray="' + dashArrayFor(obs.dash) + '"/>');
+              parts.push('<text x="16" y="' + (yObs + 8.5).toFixed(1) + '" font-family="ui-monospace,monospace" font-size="6.4" font-weight="700" fill="' + escapeHtml(obs.color) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + escapeHtml(obs.name) + ' (' + toDispLen(obs.height) + lenUnit() + ')</text>');
             });
           }
 
@@ -3687,24 +3812,25 @@ function initWorksheet() {
             }
             const yExtTop = originY - stH;
             const hExt = Math.max(10, stH - clr);
-            parts.push('<rect x="' + eLeft.toFixed(1) + '" y="' + yExtTop.toFixed(1) + '" width="' + (eRight - eLeft).toFixed(1) + '" height="' + hExt.toFixed(1) + '" fill="none" stroke="' + st.extension.color + '" stroke-width="1.25" stroke-dasharray="' + dashArrayFor(st.extension.dash) + '"/>');
+            parts.push('<rect x="' + eLeft.toFixed(1) + '" y="' + yExtTop.toFixed(1) + '" width="' + (eRight - eLeft).toFixed(1) + '" height="' + hExt.toFixed(1) + '" fill="none" stroke="' + escapeHtml(st.extension.color) + '" stroke-width="1.25" stroke-dasharray="' + dashArrayFor(st.extension.dash) + '"/>');
           }
 
           if (st.plannedH && st.plannedH.show) {
             const yFrameTop = originY - robH;
             const hFrame = Math.max(8, robH - clr);
-            parts.push('<rect x="' + (originX - spanPx / 2).toFixed(1) + '" y="' + yFrameTop.toFixed(1) + '" width="' + spanPx.toFixed(1) + '" height="' + hFrame.toFixed(1) + '" fill="#FFFFFF" fill-opacity="0.72" stroke="' + st.plannedH.color + '" stroke-width="1.7" stroke-dasharray="' + dashArrayFor(st.plannedH.dash) + '"/>');
-            parts.push('<text x="' + originX + '" y="' + (yFrameTop + hFrame / 2 + 2.5).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.8" font-weight="800" fill="' + st.plannedH.color + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + toDispLen(viewKey === 'front' ? state.frameW : state.frameL) + '\u00d7' + toDispLen(state.robotH) + lenUnit() + '</text>');
+            parts.push('<rect x="' + (originX - spanPx / 2).toFixed(1) + '" y="' + yFrameTop.toFixed(1) + '" width="' + spanPx.toFixed(1) + '" height="' + hFrame.toFixed(1) + '" fill="#FFFFFF" fill-opacity="0.72" stroke="' + escapeHtml(st.plannedH.color) + '" stroke-width="1.7" stroke-dasharray="' + dashArrayFor(st.plannedH.dash) + '"/>');
+            parts.push('<text x="' + originX + '" y="' + (yFrameTop + hFrame / 2 + 2.5).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.8" font-weight="800" fill="' + escapeHtml(st.plannedH.color) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;">' + toDispLen(viewKey === 'front' ? state.frameW : state.frameL) + '\u00d7' + toDispLen(state.robotH) + lenUnit() + '</text>');
           }
 
           if (st.bumper.show) {
             const yBumpTop = originY - clr - bh;
-            parts.push('<rect x="' + (originX - spanPx / 2 - bt).toFixed(1) + '" y="' + yBumpTop.toFixed(1) + '" width="' + (spanPx + bt * 2).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="' + st.bumper.color + '" fill-opacity="0.18" stroke="' + st.bumper.color + '" stroke-width="1.4" stroke-dasharray="' + dashArrayFor(st.bumper.dash) + '"/>');
+            parts.push('<rect x="' + (originX - spanPx / 2 - bt).toFixed(1) + '" y="' + yBumpTop.toFixed(1) + '" width="' + (spanPx + bt * 2).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="' + escapeHtml(st.bumper.color) + '" fill-opacity="0.18" stroke="' + escapeHtml(st.bumper.color) + '" stroke-width="1.4" stroke-dasharray="' + dashArrayFor(st.bumper.dash) + '"/>');
           }
         }
       }
 
-      // 5. Draggable Game Pieces
+      // Game pieces. Docked pieces are re-parked here, so drawing also updates their saved
+      // positions; the drag code relies on this.
       if (!isDetail) {
         syncDockedPositionsForView(viewKey, vbW, vbH, pxPerIn, originX, originY);
       }
@@ -3718,7 +3844,7 @@ function initWorksheet() {
         const dims = getGpDisplayDimensions(gp, viewKey);
         const wPx = dims.bw * pxPerIn;
         const hPx = dims.bh * pxPerIn;
-        const col = gp.color || '#0066B3';
+        const col = safeColor(gp.color, '#0066B3');
         const isVert = gp.orient === 'vertical';
 
         const dragAttr = isPreview
@@ -3728,41 +3854,41 @@ function initWorksheet() {
         parts.push('<g' + dragAttr + '>');
 
         if (gp.shape === 'circle') {
-          parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (wPx / 2).toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-width="1.5"/>');
+          parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (wPx / 2).toFixed(1) + '" fill="' + escapeHtml(col) + '" fill-opacity="0.18" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
         } else if (gp.shape === 'ring') {
           const showFace = isVert ? (viewKey === 'front') : (viewKey === 'top');
           if (showFace) {
             const rOut = wPx / 2;
-            const rIn = ((Number(gp.innerD) || (gp.w * 0.65)) / 2) * pxPerIn;
-            parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rOut.toFixed(1) + '" fill="' + col + '" fill-opacity="0.2" stroke="' + col + '" stroke-width="1.5"/>');
+            const rIn = (numOr(gp.innerD, gp.w * 0.65) / 2) * pxPerIn;
+            parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rOut.toFixed(1) + '" fill="' + escapeHtml(col) + '" fill-opacity="0.2" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
             if (rIn > 0 && rIn < rOut) {
-              parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rIn.toFixed(1) + '" fill="#FFFFFF" stroke="' + col + '" stroke-width="1.2"/>');
+              parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rIn.toFixed(1) + '" fill="#FFFFFF" stroke="' + escapeHtml(col) + '" stroke-width="1.2"/>');
             }
           } else {
-            parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="' + (Math.min(wPx, hPx) / 2).toFixed(1) + '" fill="' + col + '" fill-opacity="0.2" stroke="' + col + '" stroke-width="1.5"/>');
+            parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="' + (Math.min(wPx, hPx) / 2).toFixed(1) + '" fill="' + escapeHtml(col) + '" fill-opacity="0.2" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
           }
         } else if (gp.shape === 'pipe') {
           const showEnd = isVert ? (viewKey === 'top') : (viewKey === 'side');
           if (showEnd) {
             const rOut = wPx / 2;
-            const rIn = ((Number(gp.innerD) || (gp.w * 0.8)) / 2) * pxPerIn;
-            parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rOut.toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-width="1.5"/>');
+            const rIn = (numOr(gp.innerD, gp.w * 0.8) / 2) * pxPerIn;
+            parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rOut.toFixed(1) + '" fill="' + escapeHtml(col) + '" fill-opacity="0.18" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
             if (rIn > 0 && rIn < rOut) {
-              parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rIn.toFixed(1) + '" fill="#FFFFFF" stroke="' + col + '" stroke-width="1" stroke-dasharray="3,2"/>');
+              parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rIn.toFixed(1) + '" fill="#FFFFFF" stroke="' + escapeHtml(col) + '" stroke-width="1" stroke-dasharray="3,2"/>');
             }
           } else {
-            parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="2" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-width="1.5"/>');
+            parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="2" fill="' + escapeHtml(col) + '" fill-opacity="0.18" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
           }
         } else {
-          parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="2" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-width="1.5"/>');
+          parts.push('<rect x="' + (cx - wPx / 2).toFixed(1) + '" y="' + (cy - hPx / 2).toFixed(1) + '" width="' + wPx.toFixed(1) + '" height="' + hPx.toFixed(1) + '" rx="2" fill="' + escapeHtml(col) + '" fill-opacity="0.18" stroke="' + escapeHtml(col) + '" stroke-width="1.5"/>');
         }
 
         const dimText = gp.name + ' (' + toDispLen(gp.w) + (gp.shape === 'pipe' ? '\u00d7' + toDispLen(gp.h) : '') + lenUnit() + ')';
-        parts.push('<text x="' + cx.toFixed(1) + '" y="' + (cy + hPx / 2 + 8.5).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.1" font-weight="700" fill="' + col + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:2.8px;">' + escapeHtml(dimText) + '</text>');
+        parts.push('<text x="' + cx.toFixed(1) + '" y="' + (cy + hPx / 2 + 8.5).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.1" font-weight="700" fill="' + escapeHtml(col) + '" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:2.8px;">' + escapeHtml(dimText) + '</text>');
         parts.push('</g>');
       });
 
-      // 6. Dual-Coded 3D Orientation Perimeter Markers
+      // F/B/L/R side markers; shape and colour both identify the side
       function drawBadge(bx, by, bg, shape, letter) {
         if (shape === 'tri-up') {
           parts.push('<polygon points="' + bx + ',' + (by - 7) + ' ' + (bx - 7) + ',' + (by + 6) + ' ' + (bx + 7) + ',' + (by + 6) + '" fill="' + bg + '"/>');
@@ -3877,7 +4003,7 @@ function initWorksheet() {
     function swatch(color, dash, label) {
       const da = dash === 'dashed' ? '4,2' : (dash === 'dotted' ? '1.5,2' : 'none');
       return '<span class="legend-item">' +
-        '<svg width="16" height="8" viewBox="0 0 16 8"><line x1="0" y1="4" x2="16" y2="4" stroke="' + color + '" stroke-width="2" stroke-dasharray="' + da + '"/></svg>' +
+        '<svg width="16" height="8" viewBox="0 0 16 8"><line x1="0" y1="4" x2="16" y2="4" stroke="' + escapeHtml(color) + '" stroke-width="2" stroke-dasharray="' + da + '"/></svg>' +
         escapeHtml(label) + '</span>';
     }
 
@@ -3913,9 +4039,7 @@ function initWorksheet() {
     }
   }
 
-  // =========================================================================
-  // PARTS & WEIGHT MANIFEST + SMART PRINTED WEIGHT TOTALS
-  // =========================================================================
+  // Parts list and weight totals
   function buildMfgOptionsHtml(selectedVal) {
     const sel = String(selectedVal || '');
     let found = (sel === '');
@@ -3953,22 +4077,23 @@ function initWorksheet() {
       html.push(
         '<tr data-bom-idx="' + idx + '">' +
         '<td class="bom-idx-cell">' + (idx + 1) + '</td>' +
-        '<td><input type="text" data-bom-field="desc" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or COTS item..."></td>' +
-        '<td><input type="number" class="mono-num" data-bom-field="qty" step="1" min="0" value="' + escapeHtml(row.qty) + '"></td>' +
+        '<td><input type="text" data-bom-field="desc" aria-label="Description, row ' + (idx + 1) + '" value="' + escapeHtml(row.desc) + '" placeholder="Part, mechanism, or COTS item..."></td>' +
+        '<td><input type="number" class="mono-num" data-bom-field="qty" step="1" min="0" aria-label="Quantity, row ' + (idx + 1) + '" value="' + escapeHtml(row.qty) + '"></td>' +
         '<td>' +
           '<select class="bom-mfg-select' + (mfgVal ? '' : ' is-empty') + '" data-bom-field="mfg" aria-label="Manufacturing or source">' +
             buildMfgOptionsHtml(mfgVal) +
           '</select>' +
           '<span class="bom-mfg-print-val">' + escapeHtml(mfgVal) + '</span>' +
         '</td>' +
-        '<td><input type="text" data-bom-field="notes" value="' + escapeHtml(row.notes) + '" placeholder="Material, stock size, or P/N..."></td>' +
-        '<td><input type="number" class="mono-num" data-bom-field="unitWt" step="0.01" min="0" value="' + escapeHtml(row.unitWt) + '"></td>' +
+        '<td><input type="text" data-bom-field="notes" aria-label="Notes, row ' + (idx + 1) + '" value="' + escapeHtml(row.notes) + '" placeholder="Material, stock size, or P/N..."></td>' +
+        '<td><input type="number" class="mono-num" data-bom-field="unitWt" step="0.01" min="0" aria-label="Unit weight, row ' + (idx + 1) + '" value="' + (row.unitWt === '' ? '' : toDispWtFine(row.unitWt)) + '"></td>' +
         '<td class="bom-row-total"><span class="empty-dash print-blank">&mdash;</span></td>' +
-        '<td class="bom-del-col"><button type="button" class="bom-del-btn" data-action="del-bom" data-bom-idx="' + idx + '" title="Remove row">&times;</button></td>' +
+        '<td class="bom-del-col"><button type="button" class="bom-del-btn" data-action="del-bom" data-bom-idx="' + idx + '" title="Remove row" aria-label="Remove row ' + (idx + 1) + '">&times;</button></td>' +
         '</tr>'
       );
     });
 
+    // Rows that fit on the printed sheet; the rest go to a continuation page.
     const limit = state.orientation === 'landscape' ? 8 : 10;
     tbody.innerHTML = html.slice(0, limit).join('');
     const cont = $('bomContinuation');
@@ -3985,7 +4110,7 @@ function initWorksheet() {
 
   function recalcBomTotals() {
     const uWt = wtUnit();
-    let totalDisp = 0;
+    let totalLb = 0;
     let hasAnyWeight = false;
 
     const trs = document.querySelectorAll('#bomBody tr, #bomBodyCont tr');
@@ -3999,8 +4124,8 @@ function initWorksheet() {
       if (hasRowWeight && effQty > 0) {
         hasAnyWeight = true;
         const rt = effQty * w;
-        totalDisp += rt;
-        if (cell) cell.textContent = rt.toFixed(2);
+        totalLb += rt;
+        if (cell) cell.textContent = toDispWt(rt).toFixed(2);
       } else {
         if (cell) cell.innerHTML = '<span class="empty-dash print-blank">&mdash;</span>';
       }
@@ -4010,8 +4135,8 @@ function initWorksheet() {
     const isSuppressedOnScreen = hasAnyWeight && !state.printWeightTotals;
     const suppressTitle = isSuppressedOnScreen ? 'Hidden on print' : '';
 
-    const budgetDisp = toDispWt(state.subWt);
-    const diff = budgetDisp - totalDisp;
+    const totalDisp = toDispWt(totalLb);
+    const diff = toDispWt(state.subWt - totalLb);
     const badge = $('weightStatusBadge');
     const totText = $('bomTotalText');
     const footerWt = $('footerWeightTag');
@@ -4038,9 +4163,7 @@ function initWorksheet() {
     });
   }
 
-  // =========================================================================
-  // SETUP PANEL SYNC & DYNAMIC TABLES
-  // =========================================================================
+  // Setup tab: copy settings into the inputs and build its tables
   function syncSetupFormValues() {
     const uLen = lenUnit();
     const uWt = wtUnit();
@@ -4070,6 +4193,25 @@ function initWorksheet() {
       if ($(id)) $(id).textContent = labelMap[id];
     });
 
+    // The inputs' min/max are in the units shown, so they change with the unit toggle.
+    const limitInputs = {
+      cfgFrameW: 'frameW', cfgFrameL: 'frameL', cfgMaxPerim: 'maxPerim', cfgBumperT: 'bumperT',
+      cfgRobotH: 'robotH', cfgStartH: 'startH', cfgMaxExt: 'maxExt', cfgGridScale: 'gridScale',
+      cfgSubWt: 'subWt', cfgMaxWt: 'maxWt'
+    };
+    Object.keys(limitInputs).forEach(function(id) {
+      const el = $(id);
+      if (!el) return;
+      const key = limitInputs[id];
+      const conv = (key === 'subWt' || key === 'maxWt') ? toDispWt : toDispLen;
+      el.min = conv(NUM_LIMITS[key][0]);
+      el.max = conv(NUM_LIMITS[key][1]);
+      // The spin-arrow steps are in inches or pounds; converted limits would make
+      // round metric values look invalid, so metric allows any step.
+      if (!el.dataset.step) el.dataset.step = el.step;
+      el.step = isMetric() ? 'any' : el.dataset.step;
+    });
+
     if ($('cfgSeason')) $('cfgSeason').value = state.season || '2026';
     if ($('cfgFrameW')) $('cfgFrameW').value = toDispLen(state.frameW);
     if ($('cfgFrameL')) $('cfgFrameL').value = toDispLen(state.frameL);
@@ -4089,7 +4231,6 @@ function initWorksheet() {
     if ($('cfgTeamUrl')) $('cfgTeamUrl').value = state.teamUrl;
     if ($('cfgTeamDesc')) $('cfgTeamDesc').value = state.teamDesc;
     if ($('cfgTeamNameStyle')) $('cfgTeamNameStyle').value = state.teamNameStyle || 'wordmark';
-    if ($('cfgRepoUrl')) $('cfgRepoUrl').value = state.repoUrl;
     if ($('cfgPagesUrl')) $('cfgPagesUrl').value = state.pagesUrl;
 
     if ($('setupLogoPreview')) $('setupLogoPreview').innerHTML = renderLogoHtml();
@@ -4128,12 +4269,12 @@ function initWorksheet() {
         return '<option value="' + d + '"' + (obs.dash === d ? ' selected' : '') + '>' + d + '</option>';
       }).join('');
       return '<tr data-obs-idx="' + idx + '">' +
-        '<td><input type="checkbox" data-obs-field="visible"' + (obs.visible ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
-        '<td><input type="text" data-obs-field="name" value="' + escapeHtml(obs.name) + '"></td>' +
-        '<td><input type="number" data-obs-field="height" step="0.5" min="0" value="' + toDispLen(obs.height) + '"></td>' +
-        '<td><select data-obs-field="dash">' + dashOpts + '</select></td>' +
-        '<td><input type="color" data-obs-field="color" value="' + escapeHtml(obs.color) + '"></td>' +
-        '<td><button type="button" class="btn-danger-sm" data-action="del-obs" data-obs-idx="' + idx + '" title="Delete">&times;</button></td>' +
+        '<td><input type="checkbox" data-obs-field="visible" aria-label="Show, obstacle ' + (idx + 1) + '"' + (obs.visible ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
+        '<td><input type="text" data-obs-field="name" aria-label="Name, obstacle ' + (idx + 1) + '" value="' + escapeHtml(obs.name) + '"></td>' +
+        '<td><input type="number" data-obs-field="height" aria-label="Height, obstacle ' + (idx + 1) + '" step="0.5" min="0" value="' + toDispLen(obs.height) + '"></td>' +
+        '<td><select data-obs-field="dash" aria-label="Line style, obstacle ' + (idx + 1) + '">' + dashOpts + '</select></td>' +
+        '<td><input type="color" data-obs-field="color" aria-label="Colour, obstacle ' + (idx + 1) + '" value="' + escapeHtml(obs.color) + '"></td>' +
+        '<td><button type="button" class="btn-danger-sm" data-action="del-obs" data-obs-idx="' + idx + '" title="Delete" aria-label="Delete obstacle ' + escapeHtml(obs.name) + '">&times;</button></td>' +
         '</tr>';
     }).join('');
   }
@@ -4162,16 +4303,16 @@ function initWorksheet() {
       const needsInner = isPipe || isRing;
 
       return '<tr data-gp-idx="' + idx + '">' +
-        '<td><input type="checkbox" data-gp-field="visible"' + (gp.visible ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
-        '<td><input type="text" data-gp-field="name" value="' + escapeHtml(gp.name) + '"></td>' +
-        '<td><select data-gp-field="shape">' + shapeOpts + '</select></td>' +
-        '<td><input type="number" data-gp-field="w" step="0.1" min="0.1" value="' + toDispLen(gp.w) + '"></td>' +
-        '<td><input type="number" data-gp-field="h" step="0.1" min="0.1" value="' + toDispLen(gp.h) + '"' + (isCircle ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
-        '<td><input type="number" data-gp-field="d" step="0.1" min="0.1" value="' + toDispLen(gp.d) + '"' + ((isCircle || isPipe || isRing) ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
-        '<td><input type="number" data-gp-field="innerD" step="0.1" min="0" value="' + toDispLen(gp.innerD) + '"' + (!needsInner ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
-        '<td><select data-gp-field="orient"' + (isCircle ? ' disabled style="opacity:0.45;"' : '') + '>' + orientOpts + '</select></td>' +
-        '<td><input type="color" data-gp-field="color" value="' + escapeHtml(gp.color) + '"></td>' +
-        '<td><button type="button" class="btn-danger-sm" data-action="del-gp" data-gp-idx="' + idx + '" title="Delete">&times;</button></td>' +
+        '<td><input type="checkbox" data-gp-field="visible" aria-label="Show, game piece ' + (idx + 1) + '"' + (gp.visible ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
+        '<td><input type="text" data-gp-field="name" aria-label="Name, game piece ' + (idx + 1) + '" value="' + escapeHtml(gp.name) + '"></td>' +
+        '<td><select data-gp-field="shape" aria-label="Shape, game piece ' + (idx + 1) + '">' + shapeOpts + '</select></td>' +
+        '<td><input type="number" data-gp-field="w" aria-label="Width or diameter, game piece ' + (idx + 1) + '" step="0.1" min="0.1" value="' + toDispLen(gp.w) + '"></td>' +
+        '<td><input type="number" data-gp-field="h" aria-label="Height or length, game piece ' + (idx + 1) + '" step="0.1" min="0.1" value="' + toDispLen(gp.h) + '"' + (isCircle ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
+        '<td><input type="number" data-gp-field="d" aria-label="Depth, game piece ' + (idx + 1) + '" step="0.1" min="0.1" value="' + toDispLen(gp.d) + '"' + ((isCircle || isPipe || isRing) ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
+        '<td><input type="number" data-gp-field="innerD" aria-label="Inner diameter, game piece ' + (idx + 1) + '" step="0.1" min="0" value="' + toDispLen(gp.innerD) + '"' + (!needsInner ? ' disabled style="opacity:0.45;"' : '') + '></td>' +
+        '<td><select data-gp-field="orient" aria-label="Orientation, game piece ' + (idx + 1) + '"' + (isCircle ? ' disabled style="opacity:0.45;"' : '') + '>' + orientOpts + '</select></td>' +
+        '<td><input type="color" data-gp-field="color" aria-label="Colour, game piece ' + (idx + 1) + '" value="' + escapeHtml(gp.color) + '"></td>' +
+        '<td><button type="button" class="btn-danger-sm" data-action="del-gp" data-gp-idx="' + idx + '" title="Delete" aria-label="Delete game piece ' + escapeHtml(gp.name) + '">&times;</button></td>' +
         '</tr>';
     }).join('');
   }
@@ -4206,10 +4347,10 @@ function initWorksheet() {
 
       rows.push(
         '<tr data-style-key="' + item.key + '">' +
-        '<td><input type="checkbox" data-style-field="show"' + (st.show ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
+        '<td><input type="checkbox" data-style-field="show" aria-label="Show, ' + escapeHtml(item.label) + '"' + (st.show ? ' checked' : '') + ' style="accent-color:var(--liger-blue);"></td>' +
         '<td><strong>' + escapeHtml(item.label) + '</strong></td>' +
-        '<td><select data-style-field="dash">' + dashOpts + '</select></td>' +
-        '<td><input type="color" data-style-field="color" value="' + escapeHtml(st.color) + '"></td>' +
+        '<td><select data-style-field="dash" aria-label="Line style, ' + escapeHtml(item.label) + '">' + dashOpts + '</select></td>' +
+        '<td><input type="color" data-style-field="color" aria-label="Colour, ' + escapeHtml(item.label) + '" value="' + escapeHtml(st.color) + '"></td>' +
         '</tr>'
       );
 
@@ -4220,7 +4361,7 @@ function initWorksheet() {
           '<td colspan="3" style="padding-left:18px;">' +
             '<div style="display:inline-flex;align-items:center;gap:8px;">' +
               '<span style="font-size:11px;font-weight:700;color:var(--slate-700);">\u2514 Turret / Sweep Diameter (' + lenUnit() + '):</span>' +
-              '<input type="number" id="cfgTurretDia" step="0.5" min="4" max="60" value="' + toDispLen(state.turretDia) + '"' + (st.show ? '' : ' disabled') + ' style="width:90px;">' +
+              '<input type="number" id="cfgTurretDia" step="0.5" min="' + toDispLen(NUM_LIMITS.turretDia[0]) + '" max="' + toDispLen(NUM_LIMITS.turretDia[1]) + '" aria-label="Turret or sweep diameter" value="' + toDispLen(state.turretDia) + '"' + (st.show ? '' : ' disabled') + ' style="width:90px;">' +
             '</div>' +
           '</td>' +
           '</tr>'
@@ -4232,7 +4373,7 @@ function initWorksheet() {
   }
 
   function syncStudentMetaInputs() {
-    if ($('metaTeam')) $('metaTeam').value = state.teamNum || '2877';
+    if ($('metaTeam')) $('metaTeam').value = state.teamNum;
     if ($('metaDate')) $('metaDate').value = state.studentMeta.date || '';
     if ($('metaRev')) $('metaRev').value = state.studentMeta.rev || 'A';
     if ($('metaStudent')) $('metaStudent').value = state.studentMeta.student || '';
@@ -4241,18 +4382,15 @@ function initWorksheet() {
     if ($('notesField')) $('notesField').value = state.studentMeta.notes || '';
   }
 
+  // Ruled lines behind the notes box; drawn once.
   function renderNotesRuleLines() {
-    try {
-      const layer = $('notesLinesLayer');
-      if (!layer || layer.childElementCount > 0) return;
-      const lines = [];
-      for (let i = 0; i < 32; i++) {
-        lines.push('<div class="notes-rule-line"></div>');
-      }
-      layer.innerHTML = lines.join('');
-    } catch (err) {
-      console.error('Notes lines render error:', err);
+    const layer = $('notesLinesLayer');
+    if (!layer || layer.childElementCount > 0) return;
+    const lines = [];
+    for (let i = 0; i < 32; i++) {
+      lines.push('<div class="notes-rule-line"></div>');
     }
+    layer.innerHTML = lines.join('');
   }
 
   function renderAll() {
@@ -4264,18 +4402,13 @@ function initWorksheet() {
     renderBomTable();
     renderAllOrthographicViews();
     renderNotesRuleLines();
-    if (typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(renderNotesRuleLines);
-    }
     syncSetupFormValues();
     renderObstaclesTable();
     renderGamePiecesTables();
     renderConstraintStylesTable();
   }
 
-  // =========================================================================
-  // POINTER DRAG-AND-DROP FOR GAME PIECES
-  // =========================================================================
+  // Dragging game pieces
   function clientToSvgPoint(svgEl, clientX, clientY) {
     if (!svgEl) return null;
     try {
@@ -4352,6 +4485,9 @@ function initWorksheet() {
 
     posObj[dragSession.viewKey] = { x: newX, y: newY };
 
+    // Linked views: a move in one view moves the piece in the others. Front and top share
+    // the width axis (x); front and side share height (y); top's depth (y) is the side
+    // view's x. In option B (third-angle) the side view is mirrored, so depth flips sign.
     if (linkViews) {
       if (dragSession.viewKey === 'top') {
         posObj.front.x = newX;
@@ -4374,20 +4510,27 @@ function initWorksheet() {
     saveState();
   }
 
-  // =========================================================================
-  // CONFIRMATION MODAL & EVENT BINDINGS
-  // =========================================================================
+  // Confirmation dialog and event handlers
   function openConfirmModal(title, body, proceedLabel, actionName) {
     uiState.pendingConfirmAction = actionName;
     if ($('confirmModalTitle')) $('confirmModalTitle').textContent = title;
     if ($('confirmModalBody')) $('confirmModalBody').textContent = body;
     if ($('btnConfirmProceed')) $('btnConfirmProceed').textContent = proceedLabel;
+    uiState.focusBeforeModal = document.activeElement;
     if ($('confirmModal')) $('confirmModal').classList.remove('hidden');
+    if ($('btnConfirmCancel')) $('btnConfirmCancel').focus();
   }
 
   function closeConfirmModal() {
     uiState.pendingConfirmAction = null;
     if ($('confirmModal')) $('confirmModal').classList.add('hidden');
+    const back = uiState.focusBeforeModal;
+    uiState.focusBeforeModal = null;
+    if (back && typeof back.focus === 'function' && document.contains(back)) back.focus();
+  }
+
+  function isModalOpen() {
+    return !!$('confirmModal') && !$('confirmModal').classList.contains('hidden');
   }
 
   function bind(id, evt, fn) {
@@ -4429,6 +4572,20 @@ function initWorksheet() {
 
     bind('btnConfirmCancel', 'click', closeConfirmModal);
     bind('confirmModal', 'click', function(e) { if (e.target === this) closeConfirmModal(); });
+    // Escape closes the dialog; Tab stays between its two buttons while it is open.
+    document.addEventListener('keydown', function(e) {
+      if (!isModalOpen()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeConfirmModal();
+      } else if (e.key === 'Tab') {
+        const first = $('btnConfirmCancel');
+        const last = $('btnConfirmProceed');
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (document.activeElement !== first && document.activeElement !== last) { e.preventDefault(); first.focus(); }
+      }
+    });
 
     bind('btnConfirmProceed', 'click', function() {
       const act = uiState.pendingConfirmAction;
@@ -4518,7 +4675,7 @@ function initWorksheet() {
       renderAllOrthographicViews();
     });
 
-    // Projection Mode & Grid Graduation Controls (Two-way synced)
+    // These controls appear on both tabs; keep the two copies in step.
     bind('wsProjModeCards', 'change', function(e) {
       if (e.target && e.target.name === 'wsProjMode') {
         state.projectionMode = e.target.value;
@@ -4553,7 +4710,7 @@ function initWorksheet() {
     bind('wsGridLineStyle', 'change', function() { state.gridLineStyle = this.value; syncGridGraduationChange(); });
     bind('cfgGridLineStyle', 'change', function() { state.gridLineStyle = this.value; syncGridGraduationChange(); });
 
-    // Print Weight Totals Toggle (Two-way synced)
+    // Print-weight-totals checkbox appears on both tabs; keep them in step.
     function setPrintWeightTotals(checked) {
       state.printWeightTotals = !!checked;
       if ($('chkPrintWt')) $('chkPrintWt').checked = state.printWeightTotals;
@@ -4580,7 +4737,7 @@ function initWorksheet() {
 
     // BOM Table Delegated Events
     bind('btnAddBomRow', 'click', function() {
-      state.bomRows.push({ desc: '', qty: '', mfg: '', notes: '', unitWt: '' });
+      state.bomRows.push(emptyBomRow());
       saveState();
       renderBomTable();
     });
@@ -4591,7 +4748,10 @@ function initWorksheet() {
       const idx = parseInt(tr.getAttribute('data-bom-idx'), 10);
       const field = e.target.getAttribute('data-bom-field');
       if (state.bomRows[idx] && field && field !== 'mfg') {
-        state.bomRows[idx][field] = e.target.value;
+        // Weights are stored in pounds whatever unit is shown.
+        state.bomRows[idx][field] = (field === 'unitWt' && e.target.value.trim() !== '')
+          ? String(fromDispWt(e.target.value))
+          : e.target.value;
         saveState();
         recalcBomTotals();
       }
@@ -4619,7 +4779,7 @@ function initWorksheet() {
       if (!btn) return;
       const idx = parseInt(btn.getAttribute('data-bom-idx'), 10);
       if (state.bomRows.length > 1) state.bomRows.splice(idx, 1);
-      else state.bomRows[0] = { desc: '', qty: '', mfg: '', notes: '', unitWt: '' };
+      else state.bomRows[0] = emptyBomRow();
       saveState();
       renderBomTable();
     });
@@ -4637,25 +4797,39 @@ function initWorksheet() {
       cfgMaxExt: 'maxExt',
       cfgGridScale: 'gridScale'
     };
+    // While typing, a blank or unfinished entry leaves the setting unchanged and values
+    // are held inside their allowed range. When the field is left, it shows the value used.
     Object.keys(lenFieldMap).forEach(function(elId) {
+      const key = lenFieldMap[elId];
       bind(elId, 'input', function() {
-        state[lenFieldMap[elId]] = Math.max(0, fromDispLen(this.value));
+        if (this.value.trim() === '' || isNaN(parseFloat(this.value))) return;
+        state[key] = clampNum(fromDispLen(this.value), NUM_LIMITS[key], DEFAULT_CONFIG[key]);
         saveState();
         updateRuleValidationBadges();
         updateProjectionButtonsAndLabels();
         renderSummaryAndLegend();
         renderAllOrthographicViews();
       });
+      bind(elId, 'change', function() { this.value = toDispLen(state[key]); });
     });
 
-    bind('cfgSubWt', 'input', function() { state.subWt = Math.max(0.1, fromDispWt(this.value)); saveState(); renderSummaryAndLegend(); renderBomTable(); });
-    bind('cfgMaxWt', 'input', function() { state.maxWt = Math.max(1, fromDispWt(this.value)); saveState(); renderSummaryAndLegend(); renderBomTable(); });
+    ['subWt', 'maxWt'].forEach(function(key) {
+      const elId = key === 'subWt' ? 'cfgSubWt' : 'cfgMaxWt';
+      bind(elId, 'input', function() {
+        if (this.value.trim() === '' || isNaN(parseFloat(this.value))) return;
+        state[key] = clampNum(fromDispWt(this.value), NUM_LIMITS[key], DEFAULT_CONFIG[key]);
+        saveState();
+        renderSummaryAndLegend();
+        renderBomTable();
+      });
+      bind(elId, 'change', function() { this.value = toDispWt(state[key]); });
+    });
     bind('cfgExtDir', 'change', function() { state.extDir = this.value; saveState(); renderSummaryAndLegend(); renderAllOrthographicViews(); });
     bind('cfgUnits', 'change', function() { state.units = this.value; saveState(); renderAll(); });
 
     // Obstacles Manager
     bind('btnAddObstacle', 'click', function() {
-      state.obstacles.push({ id: 'obs_' + Date.now(), name: 'Field Obstacle', height: 24, color: '#7C3AED', dash: 'dashed', visible: true });
+      state.obstacles.push({ id: newId('obs_'), name: 'Field Obstacle', height: 24, color: '#7C3AED', dash: 'dashed', visible: true });
       saveState();
       renderObstaclesTable();
       renderAllOrthographicViews();
@@ -4666,8 +4840,14 @@ function initWorksheet() {
       const obs = state.obstacles[parseInt(tr.getAttribute('data-obs-idx'), 10)];
       const field = e.target.getAttribute('data-obs-field');
       if (!obs || !field) return;
-      if (field === 'height') obs.height = Math.max(0, fromDispLen(e.target.value));
-      else if (field !== 'visible') obs[field] = e.target.value;
+      if (field === 'height') {
+        if (e.target.value.trim() === '' || isNaN(parseFloat(e.target.value))) return;
+        obs.height = clampNum(fromDispLen(e.target.value), OBSTACLE_HEIGHT_LIMITS, obs.height);
+      } else if (field === 'color') {
+        obs.color = safeColor(e.target.value, obs.color);
+      } else if (field !== 'visible') {
+        obs[field] = e.target.value;
+      }
       saveState();
       renderAllOrthographicViews();
     });
@@ -4678,7 +4858,8 @@ function initWorksheet() {
       const field = e.target.getAttribute('data-obs-field');
       if (!obs || !field) return;
       if (field === 'visible') obs.visible = e.target.checked;
-      else if (field === 'height') obs.height = Math.max(0, fromDispLen(e.target.value));
+      else if (field === 'height') e.target.value = toDispLen(obs.height);
+      else if (field === 'color') obs.color = safeColor(e.target.value, obs.color);
       else obs[field] = e.target.value;
       saveState();
       renderAllOrthographicViews();
@@ -4695,7 +4876,7 @@ function initWorksheet() {
     // Game Pieces Manager (Synced between Setup & Worksheet Drawer)
     function addNewGamePiece() {
       const newGp = {
-        id: 'gp_' + Date.now(),
+        id: newId('gp_'),
         name: 'Game Piece ' + (state.gamePieces.length + 1),
         shape: 'circle',
         w: 8, h: 8, d: 8, innerD: 0,
@@ -4729,7 +4910,10 @@ function initWorksheet() {
         if (!gp || !field) return;
 
         if (field === 'w' || field === 'h' || field === 'd' || field === 'innerD') {
-          gp[field] = Math.max(0, fromDispLen(e.target.value));
+          if (e.target.value.trim() === '' || isNaN(parseFloat(e.target.value))) return;
+          gp[field] = clampNum(fromDispLen(e.target.value), PIECE_LIMITS[field], gp[field]);
+        } else if (field === 'color') {
+          gp.color = safeColor(e.target.value, gp.color);
         } else if (field !== 'visible' && field !== 'shape' && field !== 'orient') {
           gp[field] = e.target.value;
         }
@@ -4762,7 +4946,9 @@ function initWorksheet() {
             gp.innerD = +(gp.w * 0.7).toFixed(2);
           }
         } else if (field === 'w' || field === 'h' || field === 'd' || field === 'innerD') {
-          gp[field] = Math.max(0, fromDispLen(e.target.value));
+          // Value was stored while typing; re-render below shows the value used.
+        } else if (field === 'color') {
+          gp.color = safeColor(e.target.value, gp.color);
         } else {
           gp[field] = e.target.value;
         }
@@ -4791,11 +4977,22 @@ function initWorksheet() {
 
     bind('inpLogoUpload', 'change', function() {
       const file = this.files && this.files[0];
+      this.value = '';
       if (!file) return;
+      if (file.size > MAX_UPLOAD_BYTES) {
+        showToast('Image is too large (' + Math.round(file.size / 1024) + ' KB). Use one under ' + Math.round(MAX_UPLOAD_BYTES / 1024) + ' KB.');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = function(ev) {
-        customLogoDataUrl = ev.target.result || '';
-        try { localStorage.setItem(LOGO_STORAGE_KEY, customLogoDataUrl); } catch (err) {}
+        const dataUrl = ev.target.result || '';
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+        } catch (err) {
+          showToast('Could not save the image: browser storage is full.');
+          return;
+        }
+        customLogoDataUrl = dataUrl;
         renderTeamBrandBlock();
         renderSheetHeaderBranding();
         syncSetupFormValues();
@@ -4814,11 +5011,22 @@ function initWorksheet() {
 
     bind('inpWordmarkUpload', 'change', function() {
       const file = this.files && this.files[0];
+      this.value = '';
       if (!file) return;
+      if (file.size > MAX_UPLOAD_BYTES) {
+        showToast('Image is too large (' + Math.round(file.size / 1024) + ' KB). Use one under ' + Math.round(MAX_UPLOAD_BYTES / 1024) + ' KB.');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = function(ev) {
-        customWordmarkDataUrl = ev.target.result || '';
-        try { localStorage.setItem(WORDMARK_STORAGE_KEY, customWordmarkDataUrl); } catch (err) {}
+        const dataUrl = ev.target.result || '';
+        try {
+          localStorage.setItem(WORDMARK_STORAGE_KEY, dataUrl);
+        } catch (err) {
+          showToast('Could not save the image: browser storage is full.');
+          return;
+        }
+        customWordmarkDataUrl = dataUrl;
         renderTeamBrandBlock();
         renderSheetHeaderBranding();
         syncSetupFormValues();
@@ -4837,6 +5045,10 @@ function initWorksheet() {
 
     // Constraint Display & Styling Table
     bind('constraintStylesBody', 'change', function(e) {
+      if (e.target && e.target.id === 'cfgTurretDia') {
+        e.target.value = toDispLen(state.turretDia);
+        return;
+      }
       const tr = e.target.closest('tr[data-style-key]');
       if (!tr) return;
       const key = tr.getAttribute('data-style-key');
@@ -4845,8 +5057,10 @@ function initWorksheet() {
       if (field === 'show') {
         state.styles[key].show = e.target.checked;
         if (key === 'turret') renderConstraintStylesTable();
-      } else {
-        state.styles[key][field] = e.target.value;
+      } else if (field === 'color') {
+        state.styles[key].color = safeColor(e.target.value, state.styles[key].color);
+      } else if (field === 'dash') {
+        state.styles[key].dash = e.target.value;
       }
       saveState();
       renderSummaryAndLegend();
@@ -4854,7 +5068,8 @@ function initWorksheet() {
     });
     bind('constraintStylesBody', 'input', function(e) {
       if (e.target && e.target.id === 'cfgTurretDia') {
-        state.turretDia = Math.max(2, fromDispLen(e.target.value));
+        if (e.target.value.trim() === '' || isNaN(parseFloat(e.target.value))) return;
+        state.turretDia = clampNum(fromDispLen(e.target.value), NUM_LIMITS.turretDia, DEFAULT_CONFIG.turretDia);
         saveState();
         renderAllOrthographicViews();
         return;
@@ -4864,7 +5079,7 @@ function initWorksheet() {
       const key = tr.getAttribute('data-style-key');
       const field = e.target.getAttribute('data-style-field');
       if (state.styles[key] && field === 'color') {
-        state.styles[key].color = e.target.value;
+        state.styles[key].color = safeColor(e.target.value, state.styles[key].color);
         saveState();
         renderSummaryAndLegend();
         renderAllOrthographicViews();
@@ -4872,63 +5087,56 @@ function initWorksheet() {
     });
 
     // GitHub & Team Sharing
-    bind('cfgRepoUrl', 'input', function() { state.repoUrl = this.value; saveState(); });
     bind('cfgPagesUrl', 'input', function() { state.pagesUrl = this.value; saveState(); });
 
     bind('btnCopyShareLink', 'click', function() {
       const baseUrl = sanitizeHttpUrl(state.pagesUrl) || DEFAULT_PAGES_URL;
-      const sharePayload = {
-        season: state.season,
-        units: state.units,
-        projectionMode: state.projectionMode,
-        showMajorTicks: state.showMajorTicks,
-        showTickNumbers: state.showTickNumbers,
-        showMinorTicks: state.showMinorTicks,
-        gridLineStyle: state.gridLineStyle,
-        printWeightTotals: state.printWeightTotals,
-        teamNum: state.teamNum,
-        teamName: state.teamName,
-        teamUrl: state.teamUrl,
-        teamDesc: state.teamDesc,
-        teamNameStyle: state.teamNameStyle,
-        frameW: state.frameW,
-        frameL: state.frameL,
-        maxPerim: state.maxPerim,
-        bumperT: state.bumperT,
-        robotH: state.robotH,
-        startH: state.startH,
-        maxExt: state.maxExt,
-        extDir: state.extDir,
-        subWt: state.subWt,
-        maxWt: state.maxWt,
-        gridScale: state.gridScale,
-        turretDia: state.turretDia,
-        styles: state.styles,
-        obstacles: state.obstacles,
-        gamePieces: state.gamePieces
-      };
+      const sharePayload = {};
+      SHARE_KEYS.forEach(function(k) { sharePayload[k] = state[k]; });
       const encoded = encodeSharePayload(sharePayload);
       const fullLink = baseUrl.split('#')[0].split('?')[0] + '#cfg=' + encodeURIComponent(encoded);
 
+      copyText(fullLink).then(function(ok) {
+        if (ok) {
+          showToast('Copied! Pre-configured team link ready for Slack.');
+          const copiedBadge = $('copiedInlineBadge');
+          if (copiedBadge) {
+            copiedBadge.classList.remove('hidden');
+            setTimeout(function() { copiedBadge.classList.add('hidden'); }, 2400);
+          }
+        } else {
+          // Copying was blocked: show the link so it can be copied by hand.
+          window.prompt('Copy this team link:', fullLink);
+        }
+      });
+    });
+
+    // Resolves true only if the text reached the clipboard.
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function() { return true; },
+          function() { return legacyCopy(text); }
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    // Fallback for browsers without the Clipboard API.
+    function legacyCopy(text) {
       const ta = document.createElement('textarea');
-      ta.value = fullLink;
+      ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied! Pre-configured team link ready for Slack.');
-        const copiedBadge = $('copiedInlineBadge');
-        if (copiedBadge) {
-          copiedBadge.classList.remove('hidden');
-          setTimeout(function() { copiedBadge.classList.add('hidden'); }, 2400);
-        }
-      } catch (err) {
-        showToast('Link generated.');
-      }
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(ta);
-    });
+      return ok;
+    }
 
     // SVG Pointer Drag Listeners
     ['svgTop', 'svgFront', 'svgSide'].forEach(function(id) {
@@ -4937,9 +5145,6 @@ function initWorksheet() {
     window.addEventListener('pointermove', handleWindowPointerMove);
     window.addEventListener('pointerup', handleWindowPointerUp);
     window.addEventListener('pointercancel', handleWindowPointerUp);
-    function handleLayoutSync() {
-      renderNotesRuleLines();
-    }
     if (typeof ResizeObserver === 'function' && $('svgTop')) {
       new ResizeObserver(function() {
         const b = $('svgTop').parentElement;
@@ -4947,16 +5152,13 @@ function initWorksheet() {
         renderAllOrthographicViews();
       }).observe($('svgTop').parentElement);
     }
-    window.addEventListener('resize', handleLayoutSync);
-    window.addEventListener('beforeprint', handleLayoutSync);
-    window.addEventListener('afterprint', handleLayoutSync);
   }
 
-  // Bootstrap inside try/catch
   try {
     loadInitialState();
     bindAllEvents();
     renderAll();
+    if (pendingLoadMessage) showToast(pendingLoadMessage);
   } catch (err) {
     console.error('Worksheet initialization error:', err);
   }
